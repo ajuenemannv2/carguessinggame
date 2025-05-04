@@ -8,7 +8,7 @@ const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
 
 async function setDailyCar() {
   const today = new Date();
-  const dateString = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+  const dateString = today.toISOString().slice(0, 10); // "YYYY-MM-DD"
 
   // 1. Check if today's car is already set
   const { data: todaySelection } = await supabase

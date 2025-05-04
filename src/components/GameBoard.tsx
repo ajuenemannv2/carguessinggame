@@ -96,7 +96,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
       setError(null);
       try {
         const today = new Date();
-        const dateString = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+        const dateString = today.toISOString().slice(0, 10); // "YYYY-MM-DD"
 
         // 1. Check if there's already a selection for today
         const { data: todaySelection, error: todayError } = await supabase
