@@ -1,3 +1,4 @@
+// TEST: Verifying git identity for commit author
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -44,11 +45,16 @@ async function setDailyCar() {
   const randomCar = filteredCars[randomIndex];
 
   // 5. Save today's selection in Supabase
-  await supabase.from('daily_selection').insert([
+  const { data: insertData, error: insertError } = await supabase.from('daily_selection').insert([
     { date: dateString, car_id: randomCar.id, brand: randomCar.brand }
   ]);
 
-  console.log(`Set car of the day: ${randomCar.brand} ${randomCar.model}`);
+  if (insertError) {
+    console.error('Supabase insert error:', insertError);
+  } else {
+    console.log('Supabase insert result:', insertData);
+    console.log(`Set car of the day: ${randomCar.brand} ${randomCar.model}`);
+  }
 }
 
 setDailyCar(); 
