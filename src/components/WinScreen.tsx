@@ -119,7 +119,7 @@ const WinScreen = ({ carData, onPlayAgain, guessCount }: WinScreenProps) => {
           <div>{carData.make}</div>
           
           <div className="font-semibold">Model:</div>
-          <div>{carData.model.replace(new RegExp(`^${carData.make}\s+`, 'i'), '').trim()}</div>
+          <div>{carData.model.replace(new RegExp(`^${carData.make}\\s+`, 'i'), '').trim()}</div>
           
           <div className="font-semibold">Year:</div>
           <div>{carData.year}</div>
