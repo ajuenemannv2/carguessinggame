@@ -116,7 +116,7 @@ const WinScreen = ({ carData, onPlayAgain, guessCount }: WinScreenProps) => {
           <div>{carData.make}</div>
           
           <div className="font-semibold">Model:</div>
-          <div>{carData.model}</div>
+          <div>{carData.model.replace(new RegExp(`^${carData.make}\s+`, 'i'), '').trim()}</div>
           
           <div className="font-semibold">Year:</div>
           <div>{carData.year}</div>
@@ -159,7 +159,7 @@ const WinScreen = ({ carData, onPlayAgain, guessCount }: WinScreenProps) => {
         </div>
       </motion.div>
       
-      {/* Play again button with animation */}
+      {/* Home button with animation */}
       <motion.div
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -169,7 +169,7 @@ const WinScreen = ({ carData, onPlayAgain, guessCount }: WinScreenProps) => {
           onClick={onPlayAgain} 
           className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2"
         >
-          Play Again
+          Home
         </Button>
       </motion.div>
     </motion.div>

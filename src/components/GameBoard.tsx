@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { motion } from "framer-motion";
 
 /**
  * Type definition for a car guess made by the player
@@ -83,6 +84,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
   const [gameWon, setGameWon] = useState(false);          // Whether the game has been won
   const [carData, setCarData] = useState<CarData | null>(null);  // The car to be guessed
   const { toast } = useToast();                           // Toast notification system
+  const [showHelp, setShowHelp] = useState(false);
   
   /**
    * Fetches a random car from the database when the component mounts
@@ -93,68 +95,102 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
       setLoading(true);
       setError(null);
       try {
-        // Fetch all cars first
-        // @ts-ignore: bypass Supabase strict table type checking
-        const { data: allCars, error: countError } = await supabase
-          .from('cars')
-          .select('id');
-
-        if (countError) {
-          throw new Error('Could not fetch cars list');
-        }
-
-        if (!allCars?.length) {
-          throw new Error('No cars available in the database');
-        }
-
-        // Use current date as seed for random selection
         const today = new Date();
         const dateString = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
-        const seed = Array.from(dateString).reduce((acc, char) => acc + char.charCodeAt(0), 0);
-        const randomIndex = seed % allCars.length;
-        const randomCar = allCars[randomIndex];
 
-        // Fetch the specific car
-        // @ts-ignore: bypass Supabase strict table type checking
-        const { data: rawData, error } = await supabase
-          .from('cars')
-          .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls')
-          .eq('id', randomCar.id)
+        // 1. Check if there's already a selection for today
+        const { data: todaySelection, error: todayError } = await supabase
+          .from('daily_selection')
+          .select('*')
+          .eq('date', dateString)
           .single();
 
-        if (error) {
-          throw new Error(`Failed to fetch car details: ${error.message}`);
+        if (todaySelection && todaySelection.car_id) {
+          // Use the car_id from today's selection
+          const { data: rawData, error } = await supabase
+            .from('cars')
+            .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls')
+            .eq('id', todaySelection.car_id)
+            .single();
+          if (error || !rawData) throw new Error('Failed to fetch today\'s car');
+
+          const year = rawData.from_year?.toString() || rawData.production_years?.split(',')[0]?.trim();
+          const imageUrl = rawData.image_urls
+            ? rawData.image_urls.split(',')[0].trim()
+            : undefined;
+
+          const selectedCar = {
+            id: rawData.id.toString(),
+            make: rawData.brand,
+            model: rawData.model,
+            year,
+            carClass: rawData.Class,
+            cylinders: rawData.cylinders,
+            country: rawData.Country,
+            drivetrain: rawData.Drivetrain,
+            bodyStyle: rawData.body_style,
+            imageUrl,
+          };
+
+          setCarData(selectedCar);
+          setLoading(false);
+          setRetryCount(0);
+          return;
         }
 
-        if (!rawData) {
-          throw new Error('Selected car not found');
+        // 2. Get yesterday's brand
+        const { data: lastSelection, error: lastError } = await supabase
+          .from('daily_selection')
+          .select('*')
+          .order('date', { ascending: false })
+          .limit(1)
+          .single();
+        const lastBrand = lastSelection ? lastSelection.brand : null;
+
+        // 3. Fetch all cars, filter out lastBrand
+        const { data: allCars, error: countError } = await supabase
+          .from('cars')
+          .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls');
+        if (countError || !allCars?.length) throw new Error('No cars available in the database');
+
+        let filteredCars = allCars;
+        if (lastBrand) {
+          filteredCars = allCars.filter(car => car.brand !== lastBrand);
         }
 
-        const year = rawData.from_year?.toString() || rawData.production_years?.split(',')[0]?.trim();
-        const imageUrl = rawData.image_urls
-          ? rawData.image_urls.split(',')[0].trim()
+        // 4. Pick a random car from filtered list
+        const randomIndex = Math.floor(Math.random() * filteredCars.length);
+        const randomCar = filteredCars[randomIndex];
+
+        // 5. Save today's selection in Supabase
+        await supabase.from('daily_selection').insert([
+          { date: dateString, car_id: randomCar.id, brand: randomCar.brand }
+        ]);
+
+        const year = randomCar.from_year?.toString() || randomCar.production_years?.split(',')[0]?.trim();
+        const imageUrl = randomCar.image_urls
+          ? randomCar.image_urls.split(',')[0].trim()
           : undefined;
 
         const selectedCar = {
-          id: rawData.id.toString(),
-          make: rawData.brand,
-          model: rawData.model,
+          id: randomCar.id.toString(),
+          make: randomCar.brand,
+          model: randomCar.model,
           year,
-          carClass: rawData.Class,
-          cylinders: rawData.cylinders,
-          country: rawData.Country,
-          drivetrain: rawData.Drivetrain,
-          bodyStyle: rawData.body_style,
+          carClass: randomCar.Class,
+          cylinders: randomCar.cylinders,
+          country: randomCar.Country,
+          drivetrain: randomCar.Drivetrain,
+          bodyStyle: randomCar.body_style,
           imageUrl,
         };
 
         setCarData(selectedCar);
         setLoading(false);
-        setRetryCount(0); // Reset retry count on success
+        setRetryCount(0);
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'An unexpected error occurred';
         setError(errorMessage);
-        
         // Implement retry logic
         if (retryCount < MAX_RETRIES) {
           setRetryCount(prev => prev + 1);
@@ -401,7 +437,13 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
       ) : (
         <>
           <div className="mb-6 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold text-white">CARTEXTO</h1>
+            <h1
+              className="text-3xl md:text-5xl font-bold text-white cursor-pointer hover:underline"
+              onClick={onResetGame}
+              title="Back to Home"
+            >
+              CARTEXTO
+            </h1>
             <p className="text-gray-400 mt-2">
               GUESSES: {guesses.length}
             </p>
@@ -414,17 +456,38 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
               <GuessHistory guesses={guesses} />
             </div>
           )}
+
+          <div className="mt-8 text-center">
+            <Button
+              onClick={() => setShowHelp((v) => !v)}
+              className="bg-blue-700 hover:bg-blue-800 text-white font-medium border-none transition-colors"
+            >
+              Help
+            </Button>
+            {showHelp && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                className="mt-4 mx-auto max-w-lg bg-slate-800 rounded-lg p-6 text-left shadow-lg"
+              >
+                <h2 className="text-xl font-semibold mb-2 text-white">How to Play</h2>
+                <ul className="text-gray-300 text-base list-disc list-inside space-y-1">
+                  <li>Guess the mystery car by entering its make, model, and year.</li>
+                  <li>Each guess will give you feedback for each attribute:</li>
+                  <ul className="ml-6">
+                    <li><span className="text-green-400 font-semibold">Green</span>: Correct value</li>
+                    <li><span className="text-yellow-300 font-semibold">Yellow</span>: Close (within 5 years or 2 cylinders)</li>
+                    <li><span className="text-red-400 font-semibold">Red</span>: Incorrect</li>
+                  </ul>
+                  <li>Use the arrows for year and engine to see if you need to guess higher or lower.</li>
+                  <li>Try to guess the car in as few attempts as possible!</li>
+                </ul>
+              </motion.div>
+            )}
+          </div>
         </>
       )}
-      
-      <div className="mt-8 text-center">
-        <Button
-          onClick={onResetGame}
-          className="bg-blue-700 hover:bg-blue-800 text-white font-medium border-none transition-colors"
-        >
-          Back to Home
-        </Button>
-      </div>
     </div>
   );
 };

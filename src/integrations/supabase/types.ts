@@ -9,20 +9,50 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
-    }
+      cars: {
+        Row: {
+          id: string;
+          brand: string;
+          model: string;
+          production_years: string | null;
+          from_year: number | null;
+          Class: string | null;
+          cylinders: number | string | null;
+          Country: string | null;
+          Drivetrain: string | null;
+          body_style: string | null;
+          image_urls: string | null;
+        };
+        Insert: any;
+        Update: any;
+      };
+      daily_selection: {
+        Row: {
+          id: number;
+          date: string;
+          car_id: string;
+          brand: string;
+        };
+        Insert: {
+          date: string;
+          car_id: string;
+          brand: string;
+        };
+        Update: any;
+      };
+    };
     Views: {
       [_ in never]: never
-    }
+    };
     Functions: {
       [_ in never]: never
-    }
+    };
     Enums: {
       [_ in never]: never
-    }
+    };
     CompositeTypes: {
       [_ in never]: never
-    }
+    };
   }
 }
 
