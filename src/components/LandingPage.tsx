@@ -29,9 +29,11 @@ const LandingPage = ({ onStartGame }: LandingPageProps) => {
           className="mb-6"
         >
           <h1 className="text-4xl md:text-6xl font-bold mb-2">CARTEXTO</h1>
-          <p className="text-lg text-gray-300">
-            Test your automotive knowledge
-          </p>
+          <div className="mb-2">
+            <span className="text-lg text-gray-300">a </span>
+            <a href="https://www.benchracershq.com" target="_blank" rel="noopener noreferrer" className="text-lg font-semibold" style={{ color: '#ff6b6b', opacity: 0.7, textDecoration: 'underline' }}>Bench Racers</a>
+            <span className="text-lg text-gray-300"> affiliate</span>
+          </div>
         </motion.div>
         
         <motion.div
