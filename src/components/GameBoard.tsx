@@ -444,11 +444,6 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
             >
               CARTEXTO
             </h1>
-            <div className="mb-2">
-              <span className="text-lg text-gray-300">a </span>
-              <a href="https://www.benchracershq.com" target="_blank" rel="noopener noreferrer" className="text-lg font-semibold" style={{ color: '#ff6b6b', opacity: 0.7, textDecoration: 'underline' }}>Bench Racers</a>
-              <span className="text-lg text-gray-300"> affiliate</span>
-            </div>
             <p className="text-gray-400 mt-2">
               GUESSES: {guesses.length}
             </p>
