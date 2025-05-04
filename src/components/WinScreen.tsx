@@ -82,6 +82,9 @@ const WinScreen = ({ carData, onPlayAgain, guessCount }: WinScreenProps) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
     >
+      <div className="text-center">
+        <h1 className="text-3xl md:text-5xl font-bold text-white mb-1">CARTEXTO</h1>
+      </div>
       <motion.div
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
