@@ -5,7 +5,7 @@
  * and coordinates between different game elements.
  */
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import GuessForm from "@/components/GuessForm";
 import GuessHistory from "@/components/GuessHistory";
 import WinScreen from "@/components/WinScreen";
@@ -86,12 +86,31 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
   const { toast } = useToast();                           // Toast notification system
   const [showHelp, setShowHelp] = useState(false);
   
+  // Helper function to parse cylinders - memoized for performance
+  const parseCylinders = useCallback((cyl: any) => {
+    if (typeof cyl === 'number') return cyl;
+    if (typeof cyl === 'string') {
+      const match = cyl.match(/(\d+)/);
+      return match ? parseInt(match[1], 10) : undefined;
+    }
+    return undefined;
+  }, []);
+
+  // Clean up model names by removing brand prefix and extra spaces - memoized for performance
+  const cleanModel = useCallback((model: string, brand: string) => 
+    model.replace(new RegExp(`^${brand}\\s+`, 'i'), '').trim(), 
+  []);
+
   /**
    * Fetches a random car from the database when the component mounts
    * Currently uses mock data but is structured for Supabase integration
    */
   useEffect(() => {
+    let isMounted = true;
+    let retryTimer: NodeJS.Timeout;
+    
     const fetchRandomCar = async () => {
+      if (!isMounted) return;
       setLoading(true);
       setError(null);
       try {
@@ -119,6 +138,8 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
             ? rawData.image_urls.split(',')[0].trim()
             : undefined;
 
+          if (!isMounted) return;
+          
           const selectedCar = {
             id: rawData.id.toString(),
             make: rawData.brand,
@@ -167,6 +188,8 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
           { date: dateString, car_id: randomCar.id, brand: randomCar.brand }
         ]);
 
+        if (!isMounted) return;
+
         const year = randomCar.from_year?.toString() || randomCar.production_years?.split(',')[0]?.trim();
         const imageUrl = randomCar.image_urls
           ? randomCar.image_urls.split(',')[0].trim()
@@ -189,12 +212,14 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
         setLoading(false);
         setRetryCount(0);
       } catch (err) {
+        if (!isMounted) return;
+        
         const errorMessage = err instanceof Error ? err.message : 'An unexpected error occurred';
         setError(errorMessage);
         // Implement retry logic
         if (retryCount < MAX_RETRIES) {
           setRetryCount(prev => prev + 1);
-          setTimeout(() => {
+          retryTimer = setTimeout(() => {
             fetchRandomCar();
           }, Math.pow(2, retryCount) * 1000); // Exponential backoff
         } else {
@@ -209,13 +234,19 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
     };
 
     fetchRandomCar();
-  }, [toast]);
+    
+    // Cleanup function to prevent memory leaks and state updates on unmounted component
+    return () => {
+      isMounted = false;
+      if (retryTimer) clearTimeout(retryTimer);
+    };
+  }, [toast, retryCount, MAX_RETRIES]);
 
   /**
    * Handles the submission of a new guess
    * Compares the guess with the actual car data and provides feedback
    */
-  const handleSubmitGuess = async (guess: Omit<CarGuess, "id" | "feedback">) => {
+  const handleSubmitGuess = useCallback(async (guess: Omit<CarGuess, "id" | "feedback">) => {
     if (!carData) return;
     
     setLoading(true);
@@ -227,76 +258,70 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
       guessNumber: guesses.length + 1
     };
     
-    // Simulate API delay and process the guess
-    setTimeout(() => {
-      // Extract numeric part from cylinders (e.g., 'V8' -> 8, 'L4' -> 4)
-      const parseCylinders = (cyl: any) => {
-        if (typeof cyl === 'number') return cyl;
-        if (typeof cyl === 'string') {
-          const match = cyl.match(/(\d+)/);
-          return match ? parseInt(match[1], 10) : undefined;
-        }
-        return undefined;
-      };
-      const guessCylNum = parseCylinders(guess.cylinders);
-      const actualCylNum = parseCylinders(carData.cylinders);
+    // Process the guess immediately
+    const guessCylNum = parseCylinders(guess.cylinders);
+    const actualCylNum = parseCylinders(carData.cylinders);
 
-      // Require exact string match for correctCylinders (case-insensitive, trimmed)
-      const guessCylStr = (guess.cylinders || '').toString().trim().toLowerCase();
-      const actualCylStr = (carData.cylinders || '').toString().trim().toLowerCase();
-      const correctCylinders = guessCylStr === actualCylStr;
-      
-      // Compare each attribute of the guess with the actual car
-      console.log('Comparing guess vs actual:', {
-        make: {
-          guess: guess.make,
-          actual: carData.make,
-        },
-        model: {
-          guess: guess.model,
-          actual: carData.model,
-        },
-        year: {
-          guess: guess.year,
-          actual: carData.year,
-        },
-        class: {
-          guess: guess.carClass,
-          actual: carData.carClass,
-        },
-        cylinders: {
-          guess: guess.cylinders,
-          actual: carData.cylinders,
-        },
-        country: {
-          guess: guess.country,
-          actual: carData.country,
-        },
-        drivetrain: {
-          guess: guess.drivetrain,
-          actual: carData.drivetrain,
-        }
-      });
+    // Require exact string match for correctCylinders (case-insensitive, trimmed)
+    const guessCylStr = (guess.cylinders || '').toString().trim().toLowerCase();
+    const actualCylStr = (carData.cylinders || '').toString().trim().toLowerCase();
+    const correctCylinders = guessCylStr === actualCylStr;
+    
+    const guessModel = cleanModel(guess.model, guess.make);
+    const actualModel = cleanModel(carData.model, carData.make);
 
-      // Clean up model names by removing brand prefix and extra spaces
-      const cleanModel = (model: string, brand: string) => 
-        model.replace(new RegExp(`^${brand}\\s+`, 'i'), '').trim();
+    const correctMake = guess.make.toLowerCase() === carData.make.toLowerCase();
+    const correctModel = guessModel.toLowerCase() === actualModel.toLowerCase();
+    const correctYear = guess.year === carData.year;
+    const correctClass = guess.carClass === carData.carClass;
+    const correctCountry = guess.country?.toLowerCase() === carData.country?.toLowerCase();
+    const correctDrivetrain = guess.drivetrain === carData.drivetrain;
+    
+    // Add logic for close guesses
+    const isYearClose = !correctYear && Math.abs(Number(guess.year) - Number(carData.year)) <= 5;
+    const isCylindersClose = !correctCylinders && guessCylNum !== undefined && actualCylNum !== undefined && Math.abs(guessCylNum - actualCylNum) <= 2;
+    
+    // Check if all main attributes are correct
+    const completed = correctMake && correctModel && correctYear;
+    
+    // Determine direction hints for numeric values
+    const yearDirection = !correctYear 
+      ? Number(guess.year) < Number(carData.year) 
+        ? 'up' 
+        : 'down'
+      : undefined;
       
-      const guessModel = cleanModel(guess.model, guess.make);
-      const actualModel = cleanModel(carData.model, carData.make);
-
-      const correctMake = guess.make.toLowerCase() === carData.make.toLowerCase();
-      const correctModel = guessModel.toLowerCase() === actualModel.toLowerCase();
-      const correctYear = guess.year === carData.year;
-      const correctClass = guess.carClass === carData.carClass;
-      const correctCountry = guess.country?.toLowerCase() === carData.country?.toLowerCase();
-      const correctDrivetrain = guess.drivetrain === carData.drivetrain;
-      
-      // Add logic for close guesses
-      const isYearClose = !correctYear && Math.abs(Number(guess.year) - Number(carData.year)) <= 5;
-      const isCylindersClose = !correctCylinders && guessCylNum !== undefined && actualCylNum !== undefined && Math.abs(guessCylNum - actualCylNum) <= 2;
-      
-      console.log('Comparison results:', {
+    // Only show arrow if numbers are different and not an exact string match
+    const cylindersDirection = !correctCylinders && guessCylNum !== undefined && actualCylNum !== undefined && guessCylNum !== actualCylNum
+      ? guessCylNum < actualCylNum 
+        ? 'up' 
+        : 'down'
+      : undefined;
+    
+    // Generate appropriate hint message based on guess accuracy
+    let hint = "";
+    if (completed) {
+      hint = "Perfect match! You got it!";
+    } else if (correctMake && !correctModel && !correctYear) {
+      hint = "Right manufacturer, but wrong model and year.";
+    } else if (correctMake && correctModel && !correctYear) {
+      hint = "Right make and model, but wrong year.";
+    } else if (correctMake && !correctModel && correctYear) {
+      hint = "Right make and year, but wrong model.";
+    } else if (!correctMake && correctModel && !correctYear) {
+      hint = "Right model name, but wrong make and year.";
+    } else if (!correctMake && !correctModel && correctYear) {
+      hint = "Only the year is correct.";
+    } else if (!correctMake && correctModel && correctYear) {
+      hint = "Right model and year, but wrong make.";
+    } else {
+      hint = "All main guesses are incorrect.";
+    }
+    
+    // Create the complete guess object with feedback
+    const guessWithFeedback: CarGuess = {
+      ...guessWithId,
+      feedback: {
         correctMake,
         correctModel,
         correctYear,
@@ -304,93 +329,44 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
         correctCylinders,
         correctCountry,
         correctDrivetrain,
+        yearDirection,
+        cylindersDirection,
+        hint,
+        completed,
         isYearClose,
-        isCylindersClose,
-        cleanedModels: {
-          guess: guessModel,
-          actual: actualModel
-        }
+        isCylindersClose
+      },
+    };
+    
+    // Small artificial delay for better UX (reduce to 400ms for better responsiveness)
+    await new Promise(resolve => setTimeout(resolve, 400));
+    
+    // Update guesses history
+    setGuesses((prev) => [...prev, guessWithFeedback]);
+    setLoading(false);
+    
+    // Check for win condition
+    if (completed) {
+      setGameWon(true);
+      toast({
+        title: "Congratulations!",
+        description: "You've correctly guessed the car!",
+        duration: 5000,
       });
-      
-      // Check if all main attributes are correct
-      const completed = correctMake && correctModel && correctYear;
-      
-      // Determine direction hints for numeric values
-      const yearDirection = !correctYear 
-        ? Number(guess.year) < Number(carData.year) 
-          ? 'up' 
-          : 'down'
-        : undefined;
-        
-      // Only show arrow if numbers are different and not an exact string match
-      const cylindersDirection = !correctCylinders && guessCylNum !== undefined && actualCylNum !== undefined && guessCylNum !== actualCylNum
-        ? guessCylNum < actualCylNum 
-          ? 'up' 
-          : 'down'
-        : undefined;
-      
-      // Generate appropriate hint message based on guess accuracy
-      let hint = "";
-      if (completed) {
-        hint = "Perfect match! You got it!";
-      } else if (correctMake && !correctModel && !correctYear) {
-        hint = "Right manufacturer, but wrong model and year.";
-      } else if (correctMake && correctModel && !correctYear) {
-        hint = "Right make and model, but wrong year.";
-      } else if (correctMake && !correctModel && correctYear) {
-        hint = "Right make and year, but wrong model.";
-      } else if (!correctMake && correctModel && !correctYear) {
-        hint = "Right model name, but wrong make and year.";
-      } else if (!correctMake && !correctModel && correctYear) {
-        hint = "Only the year is correct.";
-      } else if (!correctMake && correctModel && correctYear) {
-        hint = "Right model and year, but wrong make.";
-      } else {
-        hint = "All main guesses are incorrect.";
-      }
-      
-      // Create the complete guess object with feedback
-      const guessWithFeedback: CarGuess = {
-        ...guessWithId,
-        feedback: {
-          correctMake,
-          correctModel,
-          correctYear,
-          correctClass,
-          correctCylinders,
-          correctCountry,
-          correctDrivetrain,
-          yearDirection,
-          cylindersDirection,
-          hint,
-          completed,
-          isYearClose,
-          isCylindersClose
-        },
-      };
-      
-      // Update guesses history
-      setGuesses((prev) => [...prev, guessWithFeedback]);
-      setLoading(false);
-      
-      // Check for win condition
-      if (completed) {
-        setGameWon(true);
-        toast({
-          title: "Congratulations!",
-          description: "You've correctly guessed the car!",
-          duration: 5000,
-        });
-      }
-    }, 800);
-  };
+    }
+  }, [carData, guesses.length, toast, parseCylinders, cleanModel]);
   
   /**
    * Resets the game state
    */
-  const handlePlayAgain = () => {
+  const handlePlayAgain = useCallback(() => {
     onResetGame();
-  };
+  }, [onResetGame]);
+  
+  // Toggle help visibility
+  const toggleHelp = useCallback(() => {
+    setShowHelp(prev => !prev);
+  }, []);
   
   // Loading state UI with retry button
   if (!carData) {
@@ -467,7 +443,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
           {/* Help section with fixed height */}
           <div className="mt-10 text-center min-h-[120px]">
             <Button
-              onClick={() => setShowHelp((v) => !v)}
+              onClick={toggleHelp}
               className="bg-[hsl(var(--neon-blue))] neon-glow neon-blue text-white font-orbitron border-none px-8 py-3 rounded-xl text-lg shadow-lg hover:bg-cyan-400/90 hover:text-black transition-colors duration-200"
             >
               Help
@@ -501,33 +477,5 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
     </div>
   );
 };
-
-// Debug function to check table structure
-const debugTableStructure = async () => {
-  try {
-    // @ts-ignore: bypass Supabase strict table type checking
-    const { data, error } = await (supabase as any)
-      .from('cars')
-      .select('*')
-      .limit(1);
-    
-    if (error) {
-      console.error('Supabase error:', error);
-      return;
-    }
-    
-    if (data && data.length > 0) {
-      console.log('Table columns:', Object.keys(data[0]));
-      console.log('Sample row:', data[0]);
-    } else {
-      console.log('No data found in table');
-    }
-  } catch (err) {
-    console.error('Debug error:', err);
-  }
-};
-
-// Call debug function
-debugTableStructure();
 
 export default GameBoard;

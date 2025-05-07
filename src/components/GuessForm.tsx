@@ -6,7 +6,7 @@
  * manages the form submission to the game board.
  */
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { CarGuess } from "@/components/GameBoard";
 import { Button } from "@/components/ui/button";
 import { 
@@ -49,6 +49,20 @@ interface DbCarRow {
   Drivetrain: string;
 }
 
+// Utility functions moved outside component to avoid recreation on render
+const formatBrand = (brand: string = '') => 
+  brand.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
+
+const formatModel = (model: string = '', brand: string = '') => 
+  model.replace(new RegExp(`^${brand}\\s+`, 'i'), '').replace(/\s+/g, ' ').trim();
+
+// Create a search index for faster searches
+const createSearchableText = (car: DbCarRow) => {
+  const brand = formatBrand(car.brand);
+  const model = formatModel(car.model, car.brand);
+  return `${brand} ${model} ${car.from_year}`.toLowerCase();
+};
+
 /**
  * Form component for submitting car guesses
  * Implements a searchable dropdown interface for car selection
@@ -65,11 +79,12 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
   
   // Fetch cars from Supabase on mount
   useEffect(() => {
+    let isMounted = true;
+    
     const fetchCars = async () => {
       setLoadingCars(true);
       setError(null);
       try {
-        console.log('Fetching cars from database...');
         // @ts-ignore: bypass Supabase strict table type checking
         const result: any = await (supabase as any)
           .from('cars')
@@ -85,20 +100,26 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
           throw new Error('No cars available');
         }
 
-        console.log('Cars fetched successfully:', rawData);
-        console.log('Number of cars:', rawData.length);
-        if (rawData.length > 0) {
-          console.log('Sample car:', rawData[0]);
+        // Only update state if the component is still mounted
+        if (isMounted) {
+          setCarList(rawData as DbCarRow[]);
+          setLoadingCars(false);
         }
-        setCarList(rawData as DbCarRow[]);
       } catch (err) {
-        const message = err instanceof Error ? err.message : 'Failed to load car data';
-        setError(message);
-      } finally {
-        setLoadingCars(false);
+        if (isMounted) {
+          const message = err instanceof Error ? err.message : 'Failed to load car data';
+          setError(message);
+          setLoadingCars(false);
+        }
       }
     };
+    
     fetchCars();
+    
+    // Cleanup function to handle component unmounting
+    return () => {
+      isMounted = false;
+    };
   }, []);
   
   // Debounce the search input
@@ -112,13 +133,13 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
    * Handles form submission
    * Creates a guess object and passes it to the parent component
    */
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = useCallback((e: React.FormEvent) => {
     e.preventDefault();
     
     if (!selectedCar) return;
     
     // Create and submit the guess
-    const displayModel = selectedCar.model.replace(new RegExp(`^${selectedCar.brand}\\s+`, 'i'), '').trim();
+    const displayModel = formatModel(selectedCar.model, selectedCar.brand);
     
     onSubmitGuess({
       make: selectedCar.brand,
@@ -134,34 +155,58 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
     // Reset form state
     setSelectedCar(null);
     setSearchQuery("");
-  };
+  }, [selectedCar, onSubmitGuess]);
   
-  // Use debouncedQuery for filtering
-  const filteredCars = carList.filter(car => {
+  // Toggle dropdown open state
+  const handleOpenChange = useCallback((open: boolean) => {
+    setOpen(open);
+  }, []);
+  
+  // Handle search input change
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchQuery(value);
+  }, []);
+  
+  // Reset error and reload
+  const handleRetry = useCallback(() => {
+    window.location.reload();
+  }, []);
+  
+  // Memoize the filtered cars list to prevent recalculation on every render
+  const filteredCars = useMemo(() => {
     const searchTerm = debouncedQuery.toLowerCase();
-    try {
-      const formattedBrand = (car.brand || '')
-        .replace(/([a-z])([A-Z])/g, '$1 $2')
-        .replace(/\s+/g, ' ')
-        .trim();
-      const formattedModel = (car.model || '').replace(/\s+/g, ' ').trim();
-      return (
-        formattedBrand.toLowerCase().includes(searchTerm) ||
-        formattedModel.toLowerCase().includes(searchTerm) ||
-        (car.production_years || '').includes(searchTerm) ||
-        `${formattedBrand} ${formattedModel}`.toLowerCase().includes(searchTerm) ||
-        `${formattedBrand} ${formattedModel} ${car.production_years || ''}`.toLowerCase().includes(searchTerm)
-      );
-    } catch (error) {
-      return false;
-    }
-  });
+    if (!searchTerm) return carList;
+    
+    return carList.filter(car => {
+      try {
+        // Use the precomputed searchable text for faster filtering
+        const searchableText = createSearchableText(car);
+        return searchableText.includes(searchTerm);
+      } catch (error) {
+        return false;
+      }
+    });
+  }, [carList, debouncedQuery]);
+
+  // Memoize the car selection handler for better performance
+  const handleCarSelect = useCallback((car: DbCarRow) => {
+    setSelectedCar(car);
+    setOpen(false);
+  }, []);
+
+  // Get display text for the selected car
+  const selectedCarDisplay = useMemo(() => {
+    if (!selectedCar) return null;
+    const brand = formatBrand(selectedCar.brand);
+    const model = formatModel(selectedCar.model, selectedCar.brand);
+    return `${brand} ${model} ${selectedCar.from_year}`;
+  }, [selectedCar]);
 
   // Render the form with searchable dropdown
   return (
     <form onSubmit={handleSubmit} className="space-y-4 min-h-[200px]">
       <div className="relative min-h-[44px]">
-        <Popover open={open} onOpenChange={setOpen}>
+        <Popover open={open} onOpenChange={handleOpenChange}>
           <PopoverTrigger asChild>
             <Button
               className="w-full justify-between bg-gray-800 border-gray-700 text-white hover:bg-gray-700"
@@ -169,8 +214,8 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
               aria-expanded={open}
               disabled={loadingCars || !!error}
             >
-              {selectedCar
-                ? `${(selectedCar.brand || '').replace(/([a-z])([A-Z])/g, '$1 $2').trim()} ${(selectedCar.model || '').replace(new RegExp(`^${selectedCar.brand}\\s+`, 'i'), '').trim()} ${selectedCar.from_year}`
+              {selectedCarDisplay
+                ? selectedCarDisplay
                 : loadingCars 
                   ? "Loading cars..."
                   : error
@@ -184,7 +229,7 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
               <CommandInput 
                 placeholder={loadingCars ? "Loading..." : error ? "Error loading cars" : "Search for a car..."}
                 value={searchQuery}
-                onValueChange={setSearchQuery}
+                onValueChange={handleSearchChange}
                 className="text-white border-b border-gray-700"
                 disabled={loadingCars || !!error}
               />
@@ -193,7 +238,7 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
                   <div className="p-4 text-center text-red-400 min-h-[100px] flex flex-col justify-center">
                     <p>{error}</p>
                     <Button
-                      onClick={() => window.location.reload()}
+                      onClick={handleRetry}
                       className="mt-2 bg-blue-600 hover:bg-blue-700 text-white"
                     >
                       Retry
@@ -216,37 +261,28 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
                     >
                       {({ index, style }) => {
                         const car = filteredCars[index];
-                        const formattedBrand = (car.brand || '')
-                          .replace(/([a-z])([A-Z])/g, '$1 $2')
-                          .replace(/\s+/g, ' ')
-                          .trim();
-                        const displayModel = car.model 
-                          ? car.model
-                              .replace(new RegExp(`^${car.brand}\\s+`, 'i'), '')
-                              .replace(/\s+/g, ' ')
-                              .trim() 
-                          : '';
-                        if (!car.brand || !car.model) return null;
+                        if (!car?.brand || !car?.model) return null;
+                        
+                        const brand = formatBrand(car.brand);
+                        const model = formatModel(car.model, car.brand);
+                        const carLabel = `${brand} ${model} ${car.from_year}`;
+                        
+                        const isSelected = selectedCar && 
+                          selectedCar.brand === car.brand &&
+                          selectedCar.model === car.model &&
+                          selectedCar.from_year === car.from_year;
+                          
                         return (
                           <div style={style} key={car.id}>
                             <CommandItem
-                              value={`${formattedBrand} ${displayModel} ${car.from_year}`}
-                              onSelect={() => {
-                                setSelectedCar(car);
-                                setOpen(false);
-                              }}
+                              value={carLabel}
+                              onSelect={() => handleCarSelect(car)}
                               className="cursor-pointer text-white hover:bg-gray-700 hover:text-white"
                             >
                               <Check
-                                className={`mr-2 h-4 w-4 ${
-                                  selectedCar && selectedCar.brand === car.brand &&
-                                  selectedCar.model === car.model &&
-                                  selectedCar.from_year === car.from_year
-                                    ? "opacity-100"
-                                    : "opacity-0"
-                                }`}
+                                className={`mr-2 h-4 w-4 ${isSelected ? "opacity-100" : "opacity-0"}`}
                               />
-                              {formattedBrand} {displayModel} {car.from_year}
+                              {carLabel}
                             </CommandItem>
                           </div>
                         );

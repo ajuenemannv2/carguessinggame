@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CARTEXTO - A sleek, Tron-themed car guessing game where you test your knowledge of automobile makes, models, and specifications." />
+    <meta name="theme-color" content="#070d1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+    
+    <!-- Preload critical assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="/fonts/orbitron-v29-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    
+    <!-- Ensure text remains visible during font loading -->
+    <style>
+      @font-face {
+        font-family: 'Orbitron';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url('/fonts/orbitron-v29-latin-700.woff2') format('woff2');
+      }
+      
+      /* Prevent content layout shift with a font fallback similar in metrics to Orbitron */
+      body {
+        font-family: 'Orbitron', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+    </style>
+    
+    <title>CARTEXTO - Wheels of Fortune Car Guessing Game</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Add structured data for better SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CARTEXTO",
+        "description": "A Tron-themed car guessing game where players test their knowledge of automobile specifications.",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Register Service Worker for offline support -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then(registration => {
+              console.log('Service Worker registered with scope:', registration.scope);
+            })
+            .catch(error => {
+              console.error('Service Worker registration failed:', error);
+            });
+        });
+      }
+    </script>
+    
+    <!-- Add preload hints for critical images and sounds -->
+    <link rel="preload" as="image" href="/images/grid-bg.svg" />
+    <link rel="preload" as="fetch" href="/sounds/button-click.wav" crossorigin />
+    
+    <!-- Add noscript message for users with JavaScript disabled -->
+    <noscript>
+      <div style="text-align: center; padding: 20px; color: #00f0ff; background: #070d1a; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; font-family: sans-serif;">
+        <h1 style="font-size: 24px; margin-bottom: 20px;">JavaScript Required</h1>
+        <p>Please enable JavaScript to play CARTEXTO.</p>
+      </div>
+    </noscript>
+  </body>
+</html> 
