@@ -82,7 +82,7 @@ const GuessHistory = ({ guesses }: GuessHistoryProps) => {
 
   return (
     <div className="w-full min-h-[200px]">
-      <div className="space-y-4">
+      <div className="space-y-8">
         {reversedGuesses.map((guess) => (
           <motion.div
             key={guess.id}
@@ -90,75 +90,44 @@ const GuessHistory = ({ guesses }: GuessHistoryProps) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="relative rounded-2xl p-6 bg-[rgba(10,20,40,0.85)] shadow-[0_0_24px_0_#00f0ff33,0_0_48px_0_#00f0ff22] border-2 border-[rgba(0,240,255,0.3)] backdrop-blur-lg transition-all duration-200"
+            className="relative rounded-2xl p-8 bg-[rgba(10,20,40,0.85)] shadow-[0_0_24px_0_#00f0ff33,0_0_48px_0_#00f0ff22] border-2 border-[rgba(0,240,255,0.3)] backdrop-blur-lg transition-all duration-200"
           >
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-orbitron text-cyan-200">
-                  Guess #{guess.guessNumber}
-                </h3>
-                <span className="text-sm text-gray-400">
-                  {guess.fullName} ({guess.year})
-                </span>
-              </div>
-              
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <div className="flex items-center gap-2">
-                  <div className={`w-3 h-3 rounded-full ${guess.feedback?.correctMake ? 'bg-green-400' : 'bg-red-400'}`} />
-                  <span className="text-sm">Make: {guess.make}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className={`w-3 h-3 rounded-full ${guess.feedback?.correctModel ? 'bg-green-400' : 'bg-red-400'}`} />
-                  <span className="text-sm">Model: {guess.model}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className={`w-3 h-3 rounded-full ${guess.feedback?.correctYear ? 'bg-green-400' : guess.feedback?.isYearClose ? 'bg-yellow-300' : 'bg-red-400'}`} />
-                  <span className="text-sm">
-                    Year: {guess.year}
-                    {guess.feedback?.yearDirection && (
-                      <span className="ml-1 text-xs">
-                        ({guess.feedback.yearDirection === 'up' ? '↑' : '↓'})
-                      </span>
-                    )}
-                  </span>
-                </div>
-                {guess.carClass && (
-                  <div className="flex items-center gap-2">
-                    <div className={`w-3 h-3 rounded-full ${guess.feedback?.correctClass ? 'bg-green-400' : 'bg-red-400'}`} />
-                    <span className="text-sm">Class: {guess.carClass}</span>
-                  </div>
-                )}
-                {guess.cylinders && (
-                  <div className="flex items-center gap-2">
-                    <div className={`w-3 h-3 rounded-full ${guess.feedback?.correctCylinders ? 'bg-green-400' : guess.feedback?.isCylindersClose ? 'bg-yellow-300' : 'bg-red-400'}`} />
-                    <span className="text-sm">
-                      Cylinders: {guess.cylinders}
-                      {guess.feedback?.cylindersDirection && (
-                        <span className="ml-1 text-xs">
-                          ({guess.feedback.cylindersDirection === 'up' ? '↑' : '↓'})
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                )}
-                {guess.country && (
-                  <div className="flex items-center gap-2">
-                    <div className={`w-3 h-3 rounded-full ${guess.feedback?.correctCountry ? 'bg-green-400' : 'bg-red-400'}`} />
-                    <span className="text-sm">Country: {guess.country}</span>
-                  </div>
-                )}
-                {guess.drivetrain && (
-                  <div className="flex items-center gap-2">
-                    <div className={`w-3 h-3 rounded-full ${guess.feedback?.correctDrivetrain ? 'bg-green-400' : 'bg-red-400'}`} />
-                    <span className="text-sm">Drivetrain: {guess.drivetrain}</span>
-                  </div>
-                )}
-              </div>
-              
-              <p className="text-sm text-gray-400 mt-2">
-                {guess.feedback?.hint}
-              </p>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-2xl font-orbitron text-cyan-200 font-bold">
+                #{guess.guessNumber} {guess.make} {guess.model}
+              </h3>
             </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-2">
+              <div>
+                <div className="text-xs text-blue-200 mb-1 font-orbitron">Brand</div>
+                <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctMake ? correctBg : wrongBg}`}>{guess.make}</div>
+              </div>
+              <div>
+                <div className="text-xs text-blue-200 mb-1 font-orbitron">Release Year</div>
+                <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctYear ? correctBg : guess.feedback?.isYearClose ? closeBg : wrongBg}`}>{guess.year}{guess.feedback?.yearDirection === "up" && <span className="ml-2">↑</span>}{guess.feedback?.yearDirection === "down" && <span className="ml-2">↓</span>}</div>
+              </div>
+              <div>
+                <div className="text-xs text-blue-200 mb-1 font-orbitron">Class</div>
+                <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctClass ? correctBg : wrongBg}`}>{guess.carClass || "Unknown"}</div>
+              </div>
+              <div>
+                <div className="text-xs text-blue-200 mb-1 font-orbitron">Engine</div>
+                <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctCylinders ? correctBg : guess.feedback?.isCylindersClose ? closeBg : wrongBg}`}>{guess.cylinders || "?"}{guess.feedback?.cylindersDirection === "up" && <span className="ml-2">↑</span>}{guess.feedback?.cylindersDirection === "down" && <span className="ml-2">↓</span>}</div>
+              </div>
+              <div>
+                <div className="text-xs text-blue-200 mb-1 font-orbitron">Country</div>
+                <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctCountry ? correctBg : wrongBg}`}>{guess.country || "?"}</div>
+              </div>
+              <div>
+                <div className="text-xs text-blue-200 mb-1 font-orbitron">Drivetrain</div>
+                <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctDrivetrain ? correctBg : wrongBg}`}>{guess.drivetrain || "Unknown"}</div>
+              </div>
+            </div>
+            {guess.feedback?.hint && (
+              <div className="mt-3 pt-2 text-sm border-t border-blue-900/60 text-blue-100 font-orbitron">
+                {guess.feedback.hint}
+              </div>
+            )}
           </motion.div>
         ))}
       </div>
