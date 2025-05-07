@@ -395,39 +395,41 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
   // Loading state UI with retry button
   if (!carData) {
     return (
-      <div className="flex flex-col items-center justify-center p-8 py-16">
-        {loading ? (
-          <>
-            <LoadingSpinner />
-            <p className="mt-4 text-gray-600">Loading car data...</p>
-            {retryCount > 0 && (
-              <p className="mt-2 text-sm text-gray-500">
-                Retry attempt {retryCount} of {MAX_RETRIES}...
-              </p>
-            )}
-          </>
-        ) : error ? (
-          <div className="text-center">
-            <p className="text-red-500 mb-4">{error}</p>
-            <Button 
-              onClick={() => {
-                setRetryCount(0);
-                setError(null);
-                setLoading(true);
-              }}
-              className="bg-blue-600 hover:bg-blue-700 text-white"
-            >
-              Try Again
-            </Button>
-          </div>
-        ) : null}
+      <div className="flex flex-col items-center justify-center p-8 py-16 min-h-[600px] w-full">
+        <div className="w-full max-w-2xl mx-auto">
+          {loading ? (
+            <div className="flex flex-col items-center justify-center min-h-[400px]">
+              <LoadingSpinner />
+              <p className="mt-4 text-gray-600">Loading car data...</p>
+              {retryCount > 0 && (
+                <p className="mt-2 text-sm text-gray-500">
+                  Retry attempt {retryCount} of {MAX_RETRIES}...
+                </p>
+              )}
+            </div>
+          ) : error ? (
+            <div className="text-center min-h-[400px] flex flex-col justify-center">
+              <p className="text-red-500 mb-4">{error}</p>
+              <Button 
+                onClick={() => {
+                  setRetryCount(0);
+                  setError(null);
+                  setLoading(true);
+                }}
+                className="bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                Try Again
+              </Button>
+            </div>
+          ) : null}
+        </div>
       </div>
     );
   }
   
   // Main game UI
   return (
-    <div className="p-4 md:p-6 bg-slate-900 text-white">
+    <div className="p-0 md:p-0 bg-transparent rounded-none shadow-none border-none max-w-2xl mx-auto transition-all duration-300 min-h-[600px] w-full">
       {gameWon ? (
         <WinScreen 
           carData={carData} 
@@ -436,55 +438,63 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
         />
       ) : (
         <>
-          <div className="mb-6 text-center">
+          {/* Header with fixed height */}
+          <div className="mb-8 text-center min-h-[120px] flex flex-col justify-center">
             <h1
-              className="text-3xl md:text-5xl font-bold text-white cursor-pointer hover:underline"
+              className="text-6xl md:text-7xl font-extrabold neon-text drop-shadow-lg font-orbitron tracking-widest cursor-pointer hover:underline mb-2"
               onClick={onResetGame}
               title="Back to Home"
             >
               CARTEXTO
             </h1>
-            <p className="text-gray-400 mt-2">
+            <p className="text-gray-400 mt-2 text-lg font-orbitron tracking-wide">
               GUESSES: {guesses.length}
             </p>
           </div>
-          
-          <GuessForm onSubmitGuess={handleSubmitGuess} isLoading={loading} />
-          
-          {guesses.length > 0 && (
-            <div className="mt-8">
-              <GuessHistory guesses={guesses} />
-            </div>
-          )}
 
-          <div className="mt-8 text-center">
+          {/* Main content area with fixed height */}
+          <div className="flex flex-col gap-6 items-center w-full min-h-[400px]">
+            <div className="w-full">
+              <GuessForm onSubmitGuess={handleSubmitGuess} isLoading={loading} />
+            </div>
+            <div className="w-full min-h-[200px]">
+              {guesses.length > 0 && (
+                <GuessHistory guesses={guesses} />
+              )}
+            </div>
+          </div>
+
+          {/* Help section with fixed height */}
+          <div className="mt-10 text-center min-h-[120px]">
             <Button
               onClick={() => setShowHelp((v) => !v)}
-              className="bg-blue-700 hover:bg-blue-800 text-white font-medium border-none transition-colors"
+              className="bg-[hsl(var(--neon-blue))] neon-glow neon-blue text-white font-orbitron border-none px-8 py-3 rounded-xl text-lg shadow-lg hover:bg-cyan-400/90 hover:text-black transition-colors duration-200"
             >
               Help
             </Button>
-            {showHelp && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                className="mt-4 mx-auto max-w-lg bg-slate-800 rounded-lg p-6 text-left shadow-lg"
-              >
-                <h2 className="text-xl font-semibold mb-2 text-white">How to Play</h2>
-                <ul className="text-gray-300 text-base list-disc list-inside space-y-1">
-                  <li>Guess the mystery car by entering its make, model, and year.</li>
-                  <li>Each guess will give you feedback for each attribute:</li>
-                  <ul className="ml-6">
-                    <li><span className="text-green-400 font-semibold">Green</span>: Correct value</li>
-                    <li><span className="text-yellow-300 font-semibold">Yellow</span>: Close (within 5 years or 2 cylinders)</li>
-                    <li><span className="text-red-400 font-semibold">Red</span>: Incorrect</li>
+            <div className="min-h-[200px]">
+              {showHelp && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="mt-4 mx-auto max-w-lg bg-slate-800/80 rounded-lg p-6 text-left shadow-lg border border-[rgba(255,255,255,0.08)] backdrop-blur-md"
+                >
+                  <h2 className="text-xl font-semibold mb-2 neon-blue font-orbitron">How to Play</h2>
+                  <ul className="text-gray-300 text-base list-disc list-inside space-y-1">
+                    <li>Guess the mystery car by entering its make, model, and year.</li>
+                    <li>Each guess will give you feedback for each attribute:</li>
+                    <ul className="ml-6">
+                      <li><span className="text-green-400 font-semibold">Green</span>: Correct value</li>
+                      <li><span className="text-yellow-300 font-semibold">Yellow</span>: Close (within 5 years or 2 cylinders)</li>
+                      <li><span className="text-red-400 font-semibold">Red</span>: Incorrect</li>
+                    </ul>
+                    <li>Use the arrows for year and engine to see if you need to guess higher or lower.</li>
+                    <li>Try to guess the car in as few attempts as possible!</li>
                   </ul>
-                  <li>Use the arrows for year and engine to see if you need to guess higher or lower.</li>
-                  <li>Try to guess the car in as few attempts as possible!</li>
-                </ul>
-              </motion.div>
-            )}
+                </motion.div>
+              )}
+            </div>
           </div>
         </>
       )}

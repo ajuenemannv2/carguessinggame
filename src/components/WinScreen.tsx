@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
 import { useEffect } from "react";
 import { CarData } from "@/components/GameBoard";
+import useSound from "@/hooks/useSound";
 
 /**
  * Props interface for the WinScreen component
@@ -27,11 +28,13 @@ interface WinScreenProps {
  * Includes confetti animation and detailed car information
  */
 const WinScreen = ({ carData, onPlayAgain, guessCount }: WinScreenProps) => {
+  const playVictory = useSound('victory.wav');
   /**
    * Triggers confetti animation when the component mounts
    * Creates a celebratory effect with particles shooting from both sides
    */
   useEffect(() => {
+    playVictory();
     const duration = 3 * 1000;
     const animationEnd = Date.now() + duration;
     const defaults = {
@@ -83,7 +86,7 @@ const WinScreen = ({ carData, onPlayAgain, guessCount }: WinScreenProps) => {
       animate={{ opacity: 1 }}
     >
       <div className="text-center">
-        <h1 className="text-3xl md:text-5xl font-bold text-white mb-1">CARTEXTO</h1>
+        <h1 className="text-6xl md:text-7xl font-extrabold neon-text drop-shadow-lg font-orbitron tracking-widest mb-1">CARTEXTO</h1>
       </div>
       <motion.div
         initial={{ scale: 0.8, opacity: 0 }}

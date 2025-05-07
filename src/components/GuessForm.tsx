@@ -25,6 +25,8 @@ import {
 import { Check, ChevronDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { FixedSizeList as List } from 'react-window';
+import debounce from 'lodash.debounce';
 
 /**
  * Props interface for the GuessForm component
@@ -53,7 +55,8 @@ interface DbCarRow {
  */
 const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
   // State management
-  const [searchQuery, setSearchQuery] = useState("");  // Current search input
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [selectedCar, setSelectedCar] = useState<DbCarRow | null>(null);  // Currently selected car
   const [open, setOpen] = useState(false);  // Dropdown open state
   const [carList, setCarList] = useState<DbCarRow[]>([]);
@@ -98,6 +101,13 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
     fetchCars();
   }, []);
   
+  // Debounce the search input
+  useEffect(() => {
+    const handler = debounce((q) => setDebouncedQuery(q), 250);
+    handler(searchQuery);
+    return () => handler.cancel();
+  }, [searchQuery]);
+  
   /**
    * Handles form submission
    * Creates a guess object and passes it to the parent component
@@ -126,22 +136,15 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
     setSearchQuery("");
   };
   
-  /**
-   * Filters the car dataset based on the search query
-   * Matches against make, model, year, and combinations
-   */
+  // Use debouncedQuery for filtering
   const filteredCars = carList.filter(car => {
-    const searchTerm = searchQuery.toLowerCase();
+    const searchTerm = debouncedQuery.toLowerCase();
     try {
-      // Format the brand name for better display (e.g., "Mercedesbenz" -> "Mercedes Benz")
       const formattedBrand = (car.brand || '')
-        .replace(/([a-z])([A-Z])/g, '$1 $2') // Add space between camelCase
-        .replace(/\s+/g, ' ') // Replace multiple spaces with single space
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/\s+/g, ' ')
         .trim();
-      
-      // Format the model name to remove extra spaces
       const formattedModel = (car.model || '').replace(/\s+/g, ' ').trim();
-      
       return (
         formattedBrand.toLowerCase().includes(searchTerm) ||
         formattedModel.toLowerCase().includes(searchTerm) ||
@@ -150,15 +153,14 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
         `${formattedBrand} ${formattedModel} ${car.production_years || ''}`.toLowerCase().includes(searchTerm)
       );
     } catch (error) {
-      console.error('Error filtering car:', car, error);
       return false;
     }
   });
 
   // Render the form with searchable dropdown
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="relative">
+    <form onSubmit={handleSubmit} className="space-y-4 min-h-[200px]">
+      <div className="relative min-h-[44px]">
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Button
@@ -186,9 +188,9 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
                 className="text-white border-b border-gray-700"
                 disabled={loadingCars || !!error}
               />
-              <CommandList className="max-h-[200px] overflow-y-auto">
+              <CommandList>
                 {error ? (
-                  <div className="p-4 text-center text-red-400">
+                  <div className="p-4 text-center text-red-400 min-h-[100px] flex flex-col justify-center">
                     <p>{error}</p>
                     <Button
                       onClick={() => window.location.reload()}
@@ -198,54 +200,58 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
                     </Button>
                   </div>
                 ) : loadingCars ? (
-                  <div className="p-4 text-center text-gray-400">
+                  <div className="p-4 text-center text-gray-400 min-h-[100px] flex flex-col justify-center">
                     <LoadingSpinner />
                     <p className="mt-2">Loading cars...</p>
                   </div>
                 ) : filteredCars.length === 0 ? (
-                  <CommandEmpty className="py-2 text-gray-400">No car found.</CommandEmpty>
+                  <CommandEmpty className="py-2 text-gray-400 min-h-[44px] flex items-center justify-center">No car found.</CommandEmpty>
                 ) : (
                   <CommandGroup>
-                    {filteredCars.map((car) => {
-                      const formattedBrand = (car.brand || '')
-                        .replace(/([a-z])([A-Z])/g, '$1 $2')
-                        .replace(/\s+/g, ' ')
-                        .trim();
-                      const displayModel = car.model 
-                        ? car.model
-                            .replace(new RegExp(`^${car.brand}\\s+`, 'i'), '')
-                            .replace(/\s+/g, ' ')
-                            .trim() 
-                        : '';
-                      
-                      // Skip cars with missing essential data
-                      if (!car.brand || !car.model) {
-                        return null;
-                      }
-
-                      return (
-                        <CommandItem
-                          key={car.id}
-                          value={`${formattedBrand} ${displayModel} ${car.from_year}`}
-                          onSelect={() => {
-                            setSelectedCar(car);
-                            setOpen(false);
-                          }}
-                          className="cursor-pointer text-white hover:bg-gray-700 hover:text-white"
-                        >
-                          <Check
-                            className={`mr-2 h-4 w-4 ${
-                              selectedCar && selectedCar.brand === car.brand &&
-                              selectedCar.model === car.model &&
-                              selectedCar.from_year === car.from_year
-                                ? "opacity-100"
-                                : "opacity-0"
-                            }`}
-                          />
-                          {formattedBrand} {displayModel} {car.from_year}
-                        </CommandItem>
-                      );
-                    }).filter(Boolean)}
+                    <List
+                      height={200}
+                      itemCount={filteredCars.length}
+                      itemSize={44}
+                      width={"100%"}
+                    >
+                      {({ index, style }) => {
+                        const car = filteredCars[index];
+                        const formattedBrand = (car.brand || '')
+                          .replace(/([a-z])([A-Z])/g, '$1 $2')
+                          .replace(/\s+/g, ' ')
+                          .trim();
+                        const displayModel = car.model 
+                          ? car.model
+                              .replace(new RegExp(`^${car.brand}\\s+`, 'i'), '')
+                              .replace(/\s+/g, ' ')
+                              .trim() 
+                          : '';
+                        if (!car.brand || !car.model) return null;
+                        return (
+                          <div style={style} key={car.id}>
+                            <CommandItem
+                              value={`${formattedBrand} ${displayModel} ${car.from_year}`}
+                              onSelect={() => {
+                                setSelectedCar(car);
+                                setOpen(false);
+                              }}
+                              className="cursor-pointer text-white hover:bg-gray-700 hover:text-white"
+                            >
+                              <Check
+                                className={`mr-2 h-4 w-4 ${
+                                  selectedCar && selectedCar.brand === car.brand &&
+                                  selectedCar.model === car.model &&
+                                  selectedCar.from_year === car.from_year
+                                    ? "opacity-100"
+                                    : "opacity-0"
+                                }`}
+                              />
+                              {formattedBrand} {displayModel} {car.from_year}
+                            </CommandItem>
+                          </div>
+                        );
+                      }}
+                    </List>
                   </CommandGroup>
                 )}
               </CommandList>
@@ -257,7 +263,7 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
       <Button 
         type="submit" 
         disabled={isLoading || !selectedCar || loadingCars || !!error}
-        className="w-full py-6 bg-blue-600 hover:bg-blue-700 text-white"
+        className="w-full py-6 bg-[hsl(var(--neon-blue))] neon-glow neon-blue text-white font-orbitron text-lg shadow-lg border-none hover:bg-cyan-400/90 hover:text-black transition-colors duration-200"
       >
         {isLoading ? "Checking..." : "Guess"}
       </Button>
