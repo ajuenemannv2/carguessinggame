@@ -49,7 +49,7 @@ const Index = () => {
   const startGame = () => {
     setIsTransitioning(true);
     setTimeout(() => {
-      setGameStarted(true);
+    setGameStarted(true);
       setIsTransitioning(false);
     }, 500); // Match this with the animation duration
   };
@@ -57,7 +57,7 @@ const Index = () => {
   const resetGame = () => {
     setIsTransitioning(true);
     setTimeout(() => {
-      setGameStarted(false);
+    setGameStarted(false);
       setIsTransitioning(false);
     }, 500);
   };
@@ -85,7 +85,7 @@ const Index = () => {
       <div className="w-full max-w-3xl min-h-[600px] relative z-10">
         <Card className="w-full h-full bg-opacity-80 bg-transparent shadow-none rounded-lg overflow-visible border-none">
           <AnimatePresence mode="wait">
-            {!gameStarted ? (
+        {!gameStarted ? (
               <motion.div
                 key="landing"
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -94,9 +94,9 @@ const Index = () => {
                 transition={{ duration: 0.5, ease: "easeInOut" }}
                 className="w-full h-full"
               >
-                <LandingPage onStartGame={startGame} />
+          <LandingPage onStartGame={startGame} />
               </motion.div>
-            ) : (
+        ) : (
               <motion.div
                 key="gameboard"
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -114,13 +114,13 @@ const Index = () => {
                       </div>
                     </div>
                   }>
-                    <GameBoard onResetGame={resetGame} />
+          <GameBoard onResetGame={resetGame} />
                   </Suspense>
                 </ErrorBoundary>
               </motion.div>
-            )}
+        )}
           </AnimatePresence>
-        </Card>
+      </Card>
       </div>
       
       {/* Footer with fixed height */}

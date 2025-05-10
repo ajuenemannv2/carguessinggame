@@ -1,5 +1,7 @@
 ---
-description:
-globs:
-alwaysApply: false
+description: 
+globs: 
+alwaysApply: true
 ---
+when we are building this app we are looking for super pro dev quality. But it also needs to be light enough to run smooth. Themes, movement, color, buttons should all flow as far as color schemes placement and design. It needs to push the limits of web app development. Increase the users dopaminie through colors sounds and animation where necessary but dont add them randomly make it still proffessional
+

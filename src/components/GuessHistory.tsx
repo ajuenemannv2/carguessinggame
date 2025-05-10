@@ -9,7 +9,6 @@
 
 import React, { memo, useMemo } from 'react';
 import { CarGuess } from "./GameBoard";
-import { motion } from "framer-motion";
 
 /**
  * Props interface for the GuessHistory component
@@ -75,16 +74,9 @@ const cardVariants = {
 // Memoized individual guess card for optimal performance
 const GuessCard = memo(({ guess }: { guess: CarGuess }) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.3 }}
-      className="relative rounded-2xl p-8 bg-[rgba(10,20,40,0.85)] shadow-[0_0_24px_0_#00f0ff33,0_0_48px_0_#00f0ff22] border-2 border-[rgba(0,240,255,0.3)] backdrop-blur-lg transition-all duration-200"
-      style={{ 
-        willChange: 'opacity, transform',
-        contain: 'content'
-      }}
+    <div
+      className="relative rounded-2xl p-8 bg-[rgba(10,20,40,0.85)] border-2 border-[rgba(0,240,255,0.3)]"
+      style={{ willChange: 'transform', contain: 'content' }}
     >
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-2xl font-orbitron text-cyan-200 font-bold">
@@ -98,7 +90,11 @@ const GuessCard = memo(({ guess }: { guess: CarGuess }) => {
         </div>
         <div>
           <div className="text-xs text-blue-200 mb-1 font-orbitron">Release Year</div>
-          <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctYear ? correctBg : guess.feedback?.isYearClose ? closeBg : wrongBg}`}>{guess.year}{guess.feedback?.yearDirection === "up" && <span className="ml-2">↑</span>}{guess.feedback?.yearDirection === "down" && <span className="ml-2">↓</span>}</div>
+          <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctYear ? correctBg : guess.feedback?.isYearClose ? closeBg : wrongBg}`}>
+            {guess.year}
+            {guess.feedback?.yearDirection === "up" && <span className="ml-2">↑</span>}
+            {guess.feedback?.yearDirection === "down" && <span className="ml-2">↓</span>}
+          </div>
         </div>
         <div>
           <div className="text-xs text-blue-200 mb-1 font-orbitron">Class</div>
@@ -106,7 +102,11 @@ const GuessCard = memo(({ guess }: { guess: CarGuess }) => {
         </div>
         <div>
           <div className="text-xs text-blue-200 mb-1 font-orbitron">Engine</div>
-          <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctCylinders ? correctBg : guess.feedback?.isCylindersClose ? closeBg : wrongBg}`}>{guess.cylinders || "?"}{guess.feedback?.cylindersDirection === "up" && <span className="ml-2">↑</span>}{guess.feedback?.cylindersDirection === "down" && <span className="ml-2">↓</span>}</div>
+          <div className={`py-2 px-3 rounded text-center font-bold ${guess.feedback?.correctCylinders ? correctBg : guess.feedback?.isCylindersClose ? closeBg : wrongBg}`}>
+            {guess.cylinders || "?"}
+            {guess.feedback?.cylindersDirection === "up" && <span className="ml-2">↑</span>}
+            {guess.feedback?.cylindersDirection === "down" && <span className="ml-2">↓</span>}
+          </div>
         </div>
         <div>
           <div className="text-xs text-blue-200 mb-1 font-orbitron">Country</div>
@@ -122,7 +122,7 @@ const GuessCard = memo(({ guess }: { guess: CarGuess }) => {
           {guess.feedback.hint}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 });
 
@@ -133,10 +133,7 @@ GuessCard.displayName = 'GuessCard';
  * Shows each guess with color-coded feedback and hints
  */
 const GuessHistory: React.FC<GuessHistoryProps> = ({ guesses }) => {
-  // Memoize the reversed guesses array to prevent recreation on each render
   const reversedGuesses = useMemo(() => [...guesses].reverse(), [guesses]);
-
-  // For all guesses, render without virtualization for now
   return (
     <div className="w-full min-h-[200px]">
       <div className="space-y-8">

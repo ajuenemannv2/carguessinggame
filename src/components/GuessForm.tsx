@@ -60,7 +60,13 @@ const formatModel = (model: string = '', brand: string = '') =>
 const createSearchableText = (car: DbCarRow) => {
   const brand = formatBrand(car.brand);
   const model = formatModel(car.model, car.brand);
-  return `${brand} ${model} ${car.from_year}`.toLowerCase();
+  const year = car.from_year.toString();
+  return {
+    fullText: `${brand} ${model} ${year}`.toLowerCase(),
+    brand: brand.toLowerCase(),
+    model: model.toLowerCase(),
+    year: year
+  };
 };
 
 /**
@@ -174,14 +180,27 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
   
   // Memoize the filtered cars list to prevent recalculation on every render
   const filteredCars = useMemo(() => {
-    const searchTerm = debouncedQuery.toLowerCase();
-    if (!searchTerm) return carList;
+    const searchTerms = debouncedQuery.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!searchTerms.length) return carList;
     
     return carList.filter(car => {
       try {
-        // Use the precomputed searchable text for faster filtering
-        const searchableText = createSearchableText(car);
-        return searchableText.includes(searchTerm);
+        const searchable = createSearchableText(car);
+        
+        // Check if all search terms match any part of the car's information
+        return searchTerms.every(term => {
+          // Check if term is a year
+          if (/^\d{4}$/.test(term)) {
+            return searchable.year === term;
+          }
+          
+          // Check if term matches brand, model, or full text
+          return (
+            searchable.brand.includes(term) ||
+            searchable.model.includes(term) ||
+            searchable.fullText.includes(term)
+          );
+        });
       } catch (error) {
         return false;
       }
@@ -224,8 +243,12 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
               <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-gray-800 border-gray-700">
-            <Command className="bg-gray-800 text-white">
+          <PopoverContent 
+            className="w-[var(--radix-popover-trigger-width)] p-0 bg-gray-800 border-gray-700 max-h-[300px] overflow-hidden"
+            sideOffset={5}
+            align="start"
+          >
+            <Command className="bg-gray-800 text-white h-full">
               <CommandInput 
                 placeholder={loadingCars ? "Loading..." : error ? "Error loading cars" : "Search for a car..."}
                 value={searchQuery}
@@ -233,7 +256,7 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
                 className="text-white border-b border-gray-700"
                 disabled={loadingCars || !!error}
               />
-              <CommandList>
+              <CommandList className="max-h-[250px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800">
                 {error ? (
                   <div className="p-4 text-center text-red-400 min-h-[100px] flex flex-col justify-center">
                     <p>{error}</p>
@@ -250,44 +273,32 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
                     <p className="mt-2">Loading cars...</p>
                   </div>
                 ) : filteredCars.length === 0 ? (
-                  <CommandEmpty className="py-2 text-gray-400 min-h-[44px] flex items-center justify-center">No car found.</CommandEmpty>
+                  <CommandEmpty className="p-4 text-center text-gray-400 min-h-[100px] flex flex-col justify-center">
+                    No cars found.
+                  </CommandEmpty>
                 ) : (
-                  <CommandGroup>
-                    <List
-                      height={200}
-                      itemCount={filteredCars.length}
-                      itemSize={44}
-                      width={"100%"}
-                    >
-                      {({ index, style }) => {
-                        const car = filteredCars[index];
-                        if (!car?.brand || !car?.model) return null;
-                        
-                        const brand = formatBrand(car.brand);
-                        const model = formatModel(car.model, car.brand);
-                        const carLabel = `${brand} ${model} ${car.from_year}`;
-                        
-                        const isSelected = selectedCar && 
-                          selectedCar.brand === car.brand &&
-                          selectedCar.model === car.model &&
-                          selectedCar.from_year === car.from_year;
-                          
-                        return (
-                          <div style={style} key={car.id}>
-                            <CommandItem
-                              value={carLabel}
-                              onSelect={() => handleCarSelect(car)}
-                              className="cursor-pointer text-white hover:bg-gray-700 hover:text-white"
-                            >
-                              <Check
-                                className={`mr-2 h-4 w-4 ${isSelected ? "opacity-100" : "opacity-0"}`}
-                              />
-                              {carLabel}
-                            </CommandItem>
-                          </div>
-                        );
-                      }}
-                    </List>
+                  <CommandGroup className="overflow-y-auto">
+                    {filteredCars.map((car) => {
+                      const brand = formatBrand(car.brand);
+                      const model = formatModel(car.model, car.brand);
+                      const displayText = `${brand} ${model} ${car.from_year}`;
+                      
+                      return (
+                        <CommandItem
+                          key={car.id}
+                          value={displayText}
+                          onSelect={() => handleCarSelect(car)}
+                          className="cursor-pointer hover:bg-gray-700 data-[selected=true]:bg-gray-700"
+                        >
+                          <Check
+                            className={`mr-2 h-4 w-4 ${
+                              selectedCar?.id === car.id ? "opacity-100" : "opacity-0"
+                            }`}
+                          />
+                          {displayText}
+                        </CommandItem>
+                      );
+                    })}
                   </CommandGroup>
                 )}
               </CommandList>

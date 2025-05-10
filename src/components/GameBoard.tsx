@@ -5,7 +5,7 @@
  * and coordinates between different game elements.
  */
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import GuessForm from "@/components/GuessForm";
 import GuessHistory from "@/components/GuessHistory";
 import WinScreen from "@/components/WinScreen";
@@ -76,16 +76,34 @@ interface GameBoardProps {
  */
 const GameBoard = ({ onResetGame }: GameBoardProps) => {
   // State management
-  const [guesses, setGuesses] = useState<CarGuess[]>([]);  // History of player guesses
-  const [loading, setLoading] = useState(false);           // Loading state for async operations
+  const [guesses, setGuesses] = useState<CarGuess[]>([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const MAX_RETRIES = 3;
-  const [gameWon, setGameWon] = useState(false);          // Whether the game has been won
-  const [carData, setCarData] = useState<CarData | null>(null);  // The car to be guessed
-  const { toast } = useToast();                           // Toast notification system
+  const [gameWon, setGameWon] = useState(false);
+  const [carData, setCarData] = useState<CarData | null>(null);
+  const { toast } = useToast();
   const [showHelp, setShowHelp] = useState(false);
   
+  // Add request tracking
+  const requestCountRef = useRef(0);
+  const lastRequestTimeRef = useRef<number>(0);
+  const REQUEST_COOLDOWN = 5000; // 5 seconds between requests
+
+  // Helper function to check if we should make a request
+  const shouldMakeRequest = useCallback(() => {
+    const now = Date.now();
+    if (now - lastRequestTimeRef.current < REQUEST_COOLDOWN) {
+      console.warn('Request throttled: Too many requests');
+      return false;
+    }
+    lastRequestTimeRef.current = now;
+    requestCountRef.current++;
+    console.log(`Request #${requestCountRef.current} made at ${new Date().toISOString()}`);
+    return true;
+  }, []);
+
   // Helper function to parse cylinders - memoized for performance
   const parseCylinders = useCallback((cyl: any) => {
     if (typeof cyl === 'number') return cyl;
@@ -100,7 +118,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
   const cleanModel = useCallback((model: string, brand: string) => 
     model.replace(new RegExp(`^${brand}\\s+`, 'i'), '').trim(), 
   []);
-
+  
   /**
    * Fetches a random car from the database when the component mounts
    * Currently uses mock data but is structured for Supabase integration
@@ -111,35 +129,57 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
     
     const fetchRandomCar = async () => {
       if (!isMounted) return;
+      
+      // Check if we should make this request
+      if (!shouldMakeRequest()) {
+        return;
+      }
+
       setLoading(true);
       setError(null);
       try {
+        // Get today's date in local timezone
         const today = new Date();
-        const dateString = today.toISOString().slice(0, 10); // "YYYY-MM-DD"
+        const dateString = today.toLocaleDateString('en-CA'); // This gives YYYY-MM-DD in local timezone
+        console.log('Fetching car for date:', dateString);
 
-        // 1. Check if there's already a selection for today
-        const { data: todaySelection, error: todayError } = await supabase
+        // First, try to get today's selection
+        const { data: todayData, error: todayError } = await supabase
           .from('daily_selection')
-          .select('*')
+          .select('date, car_id, brand')
           .eq('date', dateString)
           .single();
 
-        if (todaySelection && todaySelection.car_id) {
-          // Use the car_id from today's selection
+        if (todayError && todayError.code !== 'PGRST116') {
+          console.error('Today selection error:', todayError);
+          throw new Error('Failed to fetch today\'s selection. Please try again.');
+        }
+
+        // If we have today's selection, use it
+        if (todayData?.car_id) {
+          console.log('Found today\'s selection:', todayData);
           const { data: rawData, error } = await supabase
             .from('cars')
             .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls')
-            .eq('id', todaySelection.car_id)
+            .eq('id', todayData.car_id)
             .single();
-          if (error || !rawData) throw new Error('Failed to fetch today\'s car');
+
+          if (error) {
+            console.error('Car fetch error:', error);
+            throw new Error('Failed to fetch today\'s car. Please try again.');
+          }
+
+          if (!rawData) {
+            throw new Error('No car data found. Please try again.');
+          }
+
+          if (!isMounted) return;
 
           const year = rawData.from_year?.toString() || rawData.production_years?.split(',')[0]?.trim();
           const imageUrl = rawData.image_urls
             ? rawData.image_urls.split(',')[0].trim()
             : undefined;
 
-          if (!isMounted) return;
-          
           const selectedCar = {
             id: rawData.id.toString(),
             make: rawData.brand,
@@ -153,40 +193,67 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
             imageUrl,
           };
 
+          console.log('Setting car data from today\'s selection:', selectedCar);
           setCarData(selectedCar);
           setLoading(false);
           setRetryCount(0);
           return;
         }
 
-        // 2. Get yesterday's brand
+        // If we get here, we need to create today's selection
+        console.log('No selection found for today, creating new selection');
+
+        // Get yesterday's brand to avoid repeats
         const { data: lastSelection, error: lastError } = await supabase
           .from('daily_selection')
-          .select('*')
+          .select('brand')
           .order('date', { ascending: false })
           .limit(1)
           .single();
-        const lastBrand = lastSelection ? lastSelection.brand : null;
 
-        // 3. Fetch all cars, filter out lastBrand
-        const { data: allCars, error: countError } = await supabase
-          .from('cars')
-          .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls');
-        if (countError || !allCars?.length) throw new Error('No cars available in the database');
-
-        let filteredCars = allCars;
-        if (lastBrand) {
-          filteredCars = allCars.filter(car => car.brand !== lastBrand);
+        if (lastError && lastError.code !== 'PGRST116') {
+          console.error('Last selection error:', lastError);
+          throw new Error('Failed to fetch last selection. Please try again.');
         }
 
-        // 4. Pick a random car from filtered list
-        const randomIndex = Math.floor(Math.random() * filteredCars.length);
-        const randomCar = filteredCars[randomIndex];
+        const lastBrand = lastSelection?.brand;
+        console.log('Last brand:', lastBrand);
 
-        // 5. Save today's selection in Supabase
-        await supabase.from('daily_selection').insert([
-          { date: dateString, car_id: randomCar.id, brand: randomCar.brand }
-        ]);
+        // Get a random car, excluding last brand
+        const { data: allCars, error: countError } = await supabase
+          .from('cars')
+          .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls')
+          .neq('brand', lastBrand || '');
+
+        if (countError) {
+          console.error('Cars fetch error:', countError);
+          throw new Error('Failed to fetch cars. Please try again.');
+        }
+
+        if (!allCars?.length) {
+          throw new Error('No cars available in the database.');
+        }
+
+        // Pick a random car
+        const randomIndex = Math.floor(Math.random() * allCars.length);
+        const randomCar = allCars[randomIndex];
+        console.log('Selected random car:', randomCar);
+
+        // Save today's selection
+        const { error: insertError } = await supabase
+          .from('daily_selection')
+          .insert([
+            { 
+              date: dateString, 
+              car_id: randomCar.id, 
+              brand: randomCar.brand 
+            }
+          ]);
+
+        if (insertError) {
+          console.error('Insert error:', insertError);
+          throw new Error('Failed to save today\'s selection. Please try again.');
+        }
 
         if (!isMounted) return;
 
@@ -208,6 +275,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
           imageUrl,
         };
 
+        console.log('Setting car data from new selection:', selectedCar);
         setCarData(selectedCar);
         setLoading(false);
         setRetryCount(0);
@@ -215,17 +283,20 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
         if (!isMounted) return;
         
         const errorMessage = err instanceof Error ? err.message : 'An unexpected error occurred';
+        console.error('GameBoard error:', err);
         setError(errorMessage);
-        // Implement retry logic
-        if (retryCount < MAX_RETRIES) {
+        
+        // Implement retry logic with exponential backoff and request tracking
+        if (retryCount < MAX_RETRIES && shouldMakeRequest()) {
           setRetryCount(prev => prev + 1);
+          const backoffTime = Math.min(1000 * Math.pow(2, retryCount), 10000);
           retryTimer = setTimeout(() => {
             fetchRandomCar();
-          }, Math.pow(2, retryCount) * 1000); // Exponential backoff
+          }, backoffTime);
         } else {
           toast({
             title: 'Error',
-            description: 'Failed to load car data after multiple attempts. Please try again later.',
+            description: 'Failed to load car data after multiple attempts. Please refresh the page.',
             variant: 'destructive',
           });
           setLoading(false);
@@ -235,12 +306,11 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
 
     fetchRandomCar();
     
-    // Cleanup function to prevent memory leaks and state updates on unmounted component
     return () => {
       isMounted = false;
       if (retryTimer) clearTimeout(retryTimer);
     };
-  }, [toast, retryCount, MAX_RETRIES]);
+  }, [toast, retryCount, MAX_RETRIES, shouldMakeRequest]);
 
   /**
    * Handles the submission of a new guess
@@ -259,101 +329,101 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
     };
     
     // Process the guess immediately
-    const guessCylNum = parseCylinders(guess.cylinders);
-    const actualCylNum = parseCylinders(carData.cylinders);
+      const guessCylNum = parseCylinders(guess.cylinders);
+      const actualCylNum = parseCylinders(carData.cylinders);
 
-    // Require exact string match for correctCylinders (case-insensitive, trimmed)
-    const guessCylStr = (guess.cylinders || '').toString().trim().toLowerCase();
-    const actualCylStr = (carData.cylinders || '').toString().trim().toLowerCase();
-    const correctCylinders = guessCylStr === actualCylStr;
-    
-    const guessModel = cleanModel(guess.model, guess.make);
-    const actualModel = cleanModel(carData.model, carData.make);
-
-    const correctMake = guess.make.toLowerCase() === carData.make.toLowerCase();
-    const correctModel = guessModel.toLowerCase() === actualModel.toLowerCase();
-    const correctYear = guess.year === carData.year;
-    const correctClass = guess.carClass === carData.carClass;
-    const correctCountry = guess.country?.toLowerCase() === carData.country?.toLowerCase();
-    const correctDrivetrain = guess.drivetrain === carData.drivetrain;
-    
-    // Add logic for close guesses
-    const isYearClose = !correctYear && Math.abs(Number(guess.year) - Number(carData.year)) <= 5;
-    const isCylindersClose = !correctCylinders && guessCylNum !== undefined && actualCylNum !== undefined && Math.abs(guessCylNum - actualCylNum) <= 2;
-    
-    // Check if all main attributes are correct
-    const completed = correctMake && correctModel && correctYear;
-    
-    // Determine direction hints for numeric values
-    const yearDirection = !correctYear 
-      ? Number(guess.year) < Number(carData.year) 
-        ? 'up' 
-        : 'down'
-      : undefined;
+      // Require exact string match for correctCylinders (case-insensitive, trimmed)
+      const guessCylStr = (guess.cylinders || '').toString().trim().toLowerCase();
+      const actualCylStr = (carData.cylinders || '').toString().trim().toLowerCase();
+      const correctCylinders = guessCylStr === actualCylStr;
       
-    // Only show arrow if numbers are different and not an exact string match
-    const cylindersDirection = !correctCylinders && guessCylNum !== undefined && actualCylNum !== undefined && guessCylNum !== actualCylNum
-      ? guessCylNum < actualCylNum 
-        ? 'up' 
-        : 'down'
-      : undefined;
-    
-    // Generate appropriate hint message based on guess accuracy
-    let hint = "";
-    if (completed) {
-      hint = "Perfect match! You got it!";
-    } else if (correctMake && !correctModel && !correctYear) {
-      hint = "Right manufacturer, but wrong model and year.";
-    } else if (correctMake && correctModel && !correctYear) {
-      hint = "Right make and model, but wrong year.";
-    } else if (correctMake && !correctModel && correctYear) {
-      hint = "Right make and year, but wrong model.";
-    } else if (!correctMake && correctModel && !correctYear) {
-      hint = "Right model name, but wrong make and year.";
-    } else if (!correctMake && !correctModel && correctYear) {
-      hint = "Only the year is correct.";
-    } else if (!correctMake && correctModel && correctYear) {
-      hint = "Right model and year, but wrong make.";
-    } else {
-      hint = "All main guesses are incorrect.";
-    }
-    
-    // Create the complete guess object with feedback
-    const guessWithFeedback: CarGuess = {
-      ...guessWithId,
-      feedback: {
-        correctMake,
-        correctModel,
-        correctYear,
-        correctClass,
-        correctCylinders,
-        correctCountry,
-        correctDrivetrain,
-        yearDirection,
-        cylindersDirection,
-        hint,
-        completed,
-        isYearClose,
-        isCylindersClose
-      },
-    };
+      const guessModel = cleanModel(guess.model, guess.make);
+      const actualModel = cleanModel(carData.model, carData.make);
+
+      const correctMake = guess.make.toLowerCase() === carData.make.toLowerCase();
+      const correctModel = guessModel.toLowerCase() === actualModel.toLowerCase();
+      const correctYear = guess.year === carData.year;
+      const correctClass = guess.carClass === carData.carClass;
+      const correctCountry = guess.country?.toLowerCase() === carData.country?.toLowerCase();
+      const correctDrivetrain = guess.drivetrain === carData.drivetrain;
+      
+      // Add logic for close guesses
+      const isYearClose = !correctYear && Math.abs(Number(guess.year) - Number(carData.year)) <= 5;
+      const isCylindersClose = !correctCylinders && guessCylNum !== undefined && actualCylNum !== undefined && Math.abs(guessCylNum - actualCylNum) <= 2;
+      
+      // Check if all main attributes are correct
+      const completed = correctMake && correctModel && correctYear;
+      
+      // Determine direction hints for numeric values
+      const yearDirection = !correctYear 
+        ? Number(guess.year) < Number(carData.year) 
+          ? 'up' 
+          : 'down'
+        : undefined;
+        
+      // Only show arrow if numbers are different and not an exact string match
+      const cylindersDirection = !correctCylinders && guessCylNum !== undefined && actualCylNum !== undefined && guessCylNum !== actualCylNum
+        ? guessCylNum < actualCylNum 
+          ? 'up' 
+          : 'down'
+        : undefined;
+      
+      // Generate appropriate hint message based on guess accuracy
+      let hint = "";
+      if (completed) {
+        hint = "Perfect match! You got it!";
+      } else if (correctMake && !correctModel && !correctYear) {
+        hint = "Right manufacturer, but wrong model and year.";
+      } else if (correctMake && correctModel && !correctYear) {
+        hint = "Right make and model, but wrong year.";
+      } else if (correctMake && !correctModel && correctYear) {
+        hint = "Right make and year, but wrong model.";
+      } else if (!correctMake && correctModel && !correctYear) {
+        hint = "Right model name, but wrong make and year.";
+      } else if (!correctMake && !correctModel && correctYear) {
+        hint = "Only the year is correct.";
+      } else if (!correctMake && correctModel && correctYear) {
+        hint = "Right model and year, but wrong make.";
+      } else {
+        hint = "All main guesses are incorrect.";
+      }
+      
+      // Create the complete guess object with feedback
+      const guessWithFeedback: CarGuess = {
+        ...guessWithId,
+        feedback: {
+          correctMake,
+          correctModel,
+          correctYear,
+          correctClass,
+          correctCylinders,
+          correctCountry,
+          correctDrivetrain,
+          yearDirection,
+          cylindersDirection,
+          hint,
+          completed,
+          isYearClose,
+          isCylindersClose
+        },
+      };
     
     // Small artificial delay for better UX (reduce to 400ms for better responsiveness)
     await new Promise(resolve => setTimeout(resolve, 400));
-    
-    // Update guesses history
-    setGuesses((prev) => [...prev, guessWithFeedback]);
-    setLoading(false);
-    
-    // Check for win condition
-    if (completed) {
-      setGameWon(true);
-      toast({
-        title: "Congratulations!",
-        description: "You've correctly guessed the car!",
-        duration: 5000,
-      });
-    }
+      
+      // Update guesses history
+      setGuesses((prev) => [...prev, guessWithFeedback]);
+      setLoading(false);
+      
+      // Check for win condition
+      if (completed) {
+        setGameWon(true);
+        toast({
+          title: "Congratulations!",
+          description: "You've correctly guessed the car!",
+          duration: 5000,
+        });
+      }
   }, [carData, guesses.length, toast, parseCylinders, cleanModel]);
   
   /**
@@ -373,31 +443,31 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
     return (
       <div className="flex flex-col items-center justify-center p-8 py-16 min-h-[600px] w-full">
         <div className="w-full max-w-2xl mx-auto">
-          {loading ? (
+        {loading ? (
             <div className="flex flex-col items-center justify-center min-h-[400px]">
-              <LoadingSpinner />
-              <p className="mt-4 text-gray-600">Loading car data...</p>
-              {retryCount > 0 && (
-                <p className="mt-2 text-sm text-gray-500">
-                  Retry attempt {retryCount} of {MAX_RETRIES}...
-                </p>
-              )}
+            <LoadingSpinner />
+            <p className="mt-4 text-gray-600">Loading car data...</p>
+            {retryCount > 0 && (
+              <p className="mt-2 text-sm text-gray-500">
+                Retry attempt {retryCount} of {MAX_RETRIES}...
+              </p>
+            )}
             </div>
-          ) : error ? (
+        ) : error ? (
             <div className="text-center min-h-[400px] flex flex-col justify-center">
-              <p className="text-red-500 mb-4">{error}</p>
-              <Button 
-                onClick={() => {
-                  setRetryCount(0);
-                  setError(null);
-                  setLoading(true);
-                }}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
-              >
-                Try Again
-              </Button>
-            </div>
-          ) : null}
+            <p className="text-red-500 mb-4">{error}</p>
+            <Button 
+              onClick={() => {
+                setRetryCount(0);
+                setError(null);
+                setLoading(true);
+              }}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              Try Again
+            </Button>
+          </div>
+        ) : null}
         </div>
       </div>
     );
@@ -405,7 +475,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
   
   // Main game UI
   return (
-    <div className="p-0 md:p-0 bg-transparent rounded-none shadow-none border-none max-w-2xl mx-auto transition-all duration-300 min-h-[600px] w-full">
+    <div className="p-4 sm:p-8 py-8 sm:py-16 bg-transparent rounded-none shadow-none border-none max-w-2xl mx-auto min-h-[60vh] sm:min-h-[600px] w-full">
       {gameWon ? (
         <WinScreen 
           carData={carData} 
@@ -415,25 +485,25 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
       ) : (
         <>
           {/* Header with fixed height */}
-          <div className="mb-8 text-center min-h-[120px] flex flex-col justify-center">
+          <div className="mb-8 text-center min-h-[80px] sm:min-h-[120px] flex flex-col justify-center">
             <h1
-              className="text-6xl md:text-7xl font-extrabold neon-text drop-shadow-lg font-orbitron tracking-widest cursor-pointer hover:underline mb-2"
+              className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white font-orbitron tracking-widest cursor-pointer hover:underline mb-2"
               onClick={onResetGame}
               title="Back to Home"
             >
               CARTEXTO
             </h1>
-            <p className="text-gray-400 mt-2 text-lg font-orbitron tracking-wide">
+            <p className="text-gray-400 mt-2 text-base sm:text-lg font-orbitron tracking-wide">
               GUESSES: {guesses.length}
             </p>
           </div>
-
+          
           {/* Main content area with fixed height */}
-          <div className="flex flex-col gap-6 items-center w-full min-h-[400px]">
+          <div className="flex flex-col gap-6 items-center w-full min-h-[40vh] sm:min-h-[400px]">
             <div className="w-full">
               <GuessForm onSubmitGuess={handleSubmitGuess} isLoading={loading} />
             </div>
-            <div className="w-full min-h-[200px]">
+            <div className="w-full min-h-[120px] sm:min-h-[200px]">
               {guesses.length > 0 && (
                 <GuessHistory guesses={guesses} />
               )}
@@ -441,34 +511,31 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
           </div>
 
           {/* Help section with fixed height */}
-          <div className="mt-10 text-center min-h-[120px]">
+          <div className="mt-10 text-center min-h-[80px] sm:min-h-[120px]">
             <Button
               onClick={toggleHelp}
-              className="bg-[hsl(var(--neon-blue))] neon-glow neon-blue text-white font-orbitron border-none px-8 py-3 rounded-xl text-lg shadow-lg hover:bg-cyan-400/90 hover:text-black transition-colors duration-200"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-orbitron border-none px-6 sm:px-8 py-3 rounded-xl text-base sm:text-lg shadow-lg transition-colors duration-200"
             >
               Help
             </Button>
-            <div className="min-h-[200px]">
+            <div className="min-h-[120px] sm:min-h-[200px]">
               {showHelp && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  className="mt-4 mx-auto max-w-lg bg-slate-800/80 rounded-lg p-6 text-left shadow-lg border border-[rgba(255,255,255,0.08)] backdrop-blur-md"
+                <div
+                  className="mt-4 mx-auto max-w-lg bg-slate-800/80 rounded-lg p-4 sm:p-6 text-left shadow-lg border border-[rgba(255,255,255,0.08)]"
                 >
-                  <h2 className="text-xl font-semibold mb-2 neon-blue font-orbitron">How to Play</h2>
-                  <ul className="text-gray-300 text-base list-disc list-inside space-y-1">
+                  <h2 className="text-lg sm:text-xl font-semibold mb-2 text-blue-400 font-orbitron">How to Play</h2>
+                  <ul className="text-gray-300 text-sm sm:text-base list-disc list-inside space-y-1">
                     <li>Guess the mystery car by entering its make, model, and year.</li>
                     <li>Each guess will give you feedback for each attribute:</li>
                     <ul className="ml-6">
                       <li><span className="text-green-400 font-semibold">Green</span>: Correct value</li>
-                      <li><span className="text-yellow-300 font-semibold">Yellow</span>: Close (within 5 years or 2 cylinders)</li>
+                      <li><span className="text-yellow-300 font-semibold">Yellow</span>: <b>Close</b> — For year, your guess is within <b>5 years</b> of the correct year. For engine, your guess is within <b>2 cylinders</b> of the correct engine configuration.</li>
                       <li><span className="text-red-400 font-semibold">Red</span>: Incorrect</li>
                     </ul>
                     <li>Use the arrows for year and engine to see if you need to guess higher or lower.</li>
                     <li>Try to guess the car in as few attempts as possible!</li>
                   </ul>
-                </motion.div>
+                </div>
               )}
             </div>
           </div>
