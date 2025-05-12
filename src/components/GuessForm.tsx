@@ -32,7 +32,7 @@ import debounce from 'lodash.debounce';
  * Props interface for the GuessForm component
  */
 interface GuessFormProps {
-  onSubmitGuess: (guess: Omit<CarGuess, "id" | "feedback">) => void;  // Callback for submitting a guess
+  onSubmit: (guess: Omit<CarGuess, "id" | "feedback">) => void;  // Callback for submitting a guess
   isLoading: boolean;  // Loading state from parent component
 }
 
@@ -73,7 +73,7 @@ const createSearchableText = (car: DbCarRow) => {
  * Form component for submitting car guesses
  * Implements a searchable dropdown interface for car selection
  */
-const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
+const GuessForm = ({ onSubmit, isLoading }: GuessFormProps) => {
   // State management
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -147,7 +147,7 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
     // Create and submit the guess
     const displayModel = formatModel(selectedCar.model, selectedCar.brand);
     
-    onSubmitGuess({
+    onSubmit({
       make: selectedCar.brand,
       model: displayModel,
       year: selectedCar.from_year.toString(),
@@ -161,7 +161,7 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
     // Reset form state
     setSelectedCar(null);
     setSearchQuery("");
-  }, [selectedCar, onSubmitGuess]);
+  }, [selectedCar, onSubmit]);
   
   // Toggle dropdown open state
   const handleOpenChange = useCallback((open: boolean) => {
@@ -248,71 +248,43 @@ const GuessForm = ({ onSubmitGuess, isLoading }: GuessFormProps) => {
             sideOffset={5}
             align="start"
           >
-            <Command className="bg-gray-800 text-white h-full">
+            <Command className="bg-gray-800 border-gray-700">
               <CommandInput 
-                placeholder={loadingCars ? "Loading..." : error ? "Error loading cars" : "Search for a car..."}
+                placeholder="Search cars..." 
                 value={searchQuery}
                 onValueChange={handleSearchChange}
-                className="text-white border-b border-gray-700"
-                disabled={loadingCars || !!error}
+                className="border-gray-700"
               />
-              <CommandList className="max-h-[250px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800">
-                {error ? (
-                  <div className="p-4 text-center text-red-400 min-h-[100px] flex flex-col justify-center">
-                    <p>{error}</p>
-                    <Button
-                      onClick={handleRetry}
-                      className="mt-2 bg-blue-600 hover:bg-blue-700 text-white"
+              <CommandList className="max-h-[300px]">
+                <CommandEmpty>No cars found.</CommandEmpty>
+                <CommandGroup>
+                  {filteredCars.map((car) => (
+                    <CommandItem
+                      key={car.id}
+                      value={`${car.model} ${car.from_year}`}
+                      onSelect={() => handleCarSelect(car)}
+                      className="flex items-center justify-between py-2 px-4 hover:bg-gray-700 cursor-pointer"
                     >
-                      Retry
-                    </Button>
-                  </div>
-                ) : loadingCars ? (
-                  <div className="p-4 text-center text-gray-400 min-h-[100px] flex flex-col justify-center">
-                    <LoadingSpinner />
-                    <p className="mt-2">Loading cars...</p>
-                  </div>
-                ) : filteredCars.length === 0 ? (
-                  <CommandEmpty className="p-4 text-center text-gray-400 min-h-[100px] flex flex-col justify-center">
-                    No cars found.
-                  </CommandEmpty>
-                ) : (
-                  <CommandGroup className="overflow-y-auto">
-                    {filteredCars.map((car) => {
-                      const brand = formatBrand(car.brand);
-                      const model = formatModel(car.model, car.brand);
-                      const displayText = `${brand} ${model} ${car.from_year}`;
-                      
-                      return (
-                        <CommandItem
-                          key={car.id}
-                          value={displayText}
-                          onSelect={() => handleCarSelect(car)}
-                          className="cursor-pointer hover:bg-gray-700 data-[selected=true]:bg-gray-700"
-                        >
-                          <Check
-                            className={`mr-2 h-4 w-4 ${
-                              selectedCar?.id === car.id ? "opacity-100" : "opacity-0"
-                            }`}
-                          />
-                          {displayText}
-                        </CommandItem>
-                      );
-                    })}
-                  </CommandGroup>
-                )}
+                      <span className="flex-1">
+                        {car.model} {car.from_year}
+                      </span>
+                      {selectedCar?.id === car.id && (
+                        <Check className="h-4 w-4 text-blue-400" />
+                      )}
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
               </CommandList>
             </Command>
           </PopoverContent>
         </Popover>
       </div>
-
-      <Button 
-        type="submit" 
-        disabled={isLoading || !selectedCar || loadingCars || !!error}
-        className="w-full py-6 bg-[hsl(var(--neon-blue))] neon-glow neon-blue text-white font-orbitron text-lg shadow-lg border-none hover:bg-cyan-400/90 hover:text-black transition-colors duration-200"
+      <Button
+        type="submit"
+        disabled={!selectedCar || isLoading}
+        className="w-full bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {isLoading ? "Checking..." : "Guess"}
+        {isLoading ? "Submitting..." : "Submit Guess"}
       </Button>
     </form>
   );

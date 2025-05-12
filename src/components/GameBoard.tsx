@@ -62,6 +62,7 @@ export type CarData = {
   drivetrain?: string;
   bodyStyle?: string;
   imageUrl?: string;
+  description?: string;
 };
 
 /**
@@ -160,7 +161,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
           console.log('Found today\'s selection:', todayData);
           const { data: rawData, error } = await supabase
             .from('cars')
-            .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls')
+            .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls, description')
             .eq('id', todayData.car_id)
             .single();
 
@@ -191,6 +192,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
             drivetrain: rawData.Drivetrain,
             bodyStyle: rawData.body_style,
             imageUrl,
+            description: rawData.description,
           };
 
           console.log('Setting car data from today\'s selection:', selectedCar);
@@ -222,7 +224,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
         // Get a random car, excluding last brand
         const { data: allCars, error: countError } = await supabase
           .from('cars')
-          .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls')
+          .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls, description')
           .neq('brand', lastBrand || '');
 
         if (countError) {
@@ -273,6 +275,7 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
           drivetrain: randomCar.Drivetrain,
           bodyStyle: randomCar.body_style,
           imageUrl,
+          description: randomCar.description,
         };
 
         console.log('Setting car data from new selection:', selectedCar);
@@ -487,9 +490,10 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
           {/* Header with fixed height */}
           <div className="mb-8 text-center min-h-[80px] sm:min-h-[120px] flex flex-col justify-center">
             <h1
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white font-orbitron tracking-widest cursor-pointer hover:underline mb-2"
+              className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl font-extrabold text-white font-orbitron tracking-widest cursor-pointer hover:underline mb-2 transition-all duration-200"
               onClick={onResetGame}
               title="Back to Home"
+              style={{lineHeight: 1.1}}
             >
               CARTEXTO
             </h1>
@@ -497,11 +501,10 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
               GUESSES: {guesses.length}
             </p>
           </div>
-          
           {/* Main content area with fixed height */}
           <div className="flex flex-col gap-6 items-center w-full min-h-[40vh] sm:min-h-[400px]">
             <div className="w-full">
-              <GuessForm onSubmitGuess={handleSubmitGuess} isLoading={loading} />
+              <GuessForm onSubmit={handleSubmitGuess} isLoading={loading} />
             </div>
             <div className="w-full min-h-[120px] sm:min-h-[200px]">
               {guesses.length > 0 && (
@@ -509,7 +512,6 @@ const GameBoard = ({ onResetGame }: GameBoardProps) => {
               )}
             </div>
           </div>
-
           {/* Help section with fixed height */}
           <div className="mt-10 text-center min-h-[80px] sm:min-h-[120px]">
             <Button

@@ -13,6 +13,7 @@ CREATE TABLE cars (
     market_category TEXT,
     vehicle_size TEXT,
     vehicle_style TEXT,
+    description TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 

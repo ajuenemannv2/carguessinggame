@@ -163,6 +163,14 @@ const WinScreen = ({ carData, onPlayAgain, guessCount }: WinScreenProps) => {
             </>
           )}
         </div>
+
+        {/* Car description */}
+        {carData.description && (
+          <div className="mt-6 pt-4 border-t border-gray-700">
+            <h4 className="text-lg font-semibold mb-3 text-blue-400">About this Car</h4>
+            <p className="text-gray-300 leading-relaxed">{carData.description}</p>
+          </div>
+        )}
       </motion.div>
       
       {/* Home button with animation */}
