@@ -1,5 +1,6 @@
 import { BarChart3, HelpCircle, Trophy, User } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import Wordmark from '@/components/logo/Wordmark';
 
 interface Props {
   onStats: () => void;
@@ -11,7 +12,7 @@ interface Props {
 export default function Header({ onStats, onHelp, onLeaderboard, onAuth }: Props) {
   const { session } = useAuth();
   const btn =
-    'p-2 rounded-md text-muted-foreground hover:text-foreground active:scale-95 transition-all';
+    'live p-2 rounded-md text-muted-foreground hover:text-foreground transition-colors';
 
   return (
     <header className="carbon-strip border-b border-border/70">
@@ -20,10 +21,8 @@ export default function Header({ onStats, onHelp, onLeaderboard, onAuth }: Props
           <HelpCircle className="w-5 h-5" />
         </button>
 
-        <h1 className="font-display font-bold text-base sm:text-lg tracking-[0.18em] uppercase select-none">
-          <span className="text-foreground">Wheels</span>
-          <span className="text-primary mx-1.5">of</span>
-          <span className="text-foreground">Fortune</span>
+        <h1 className="idle-drift-slow text-base sm:text-lg">
+          <Wordmark />
         </h1>
 
         <div className="flex items-center">
@@ -38,6 +37,8 @@ export default function Header({ onStats, onHelp, onLeaderboard, onAuth }: Props
           </button>
         </div>
       </div>
+      {/* night-road horizon */}
+      <div className="touge-line" aria-hidden="true" />
     </header>
   );
 }
