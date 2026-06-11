@@ -1,0 +1,11 @@
+{
+  "paused": false,
+  "epsilon": 0.2,
+  "arms": {
+    "titleTemplate": { "options": ["ai_fails", "day_n", "challenge", "trend_ref", "question"], "counts": [0,0,0,0,0], "rewards": [0,0,0,0,0] },
+    "postHourET": { "options": [8, 12, 17], "counts": [0,0,0], "rewards": [0,0,0] },
+    "hookStyle": { "options": ["cold_open", "title_card"], "counts": [0,0], "rewards": [0,0] },
+    "personaIntensity": { "options": ["slow_burn", "instant_tilt"], "counts": [0,0], "rewards": [0,0] }
+  },
+  "history": []
+}

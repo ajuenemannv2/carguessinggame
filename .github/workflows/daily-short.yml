@@ -1,0 +1,71 @@
+# Daily automated Short: bot plays the puzzle → AI voiceover → render → upload.
+# $0/month stack: Edge TTS, Gemini free tier, GitHub Actions (free on public repos).
+# Currently manual-trigger only. To go daily, uncomment the schedule block
+# AFTER adding the secrets listed in SETUP.md.
+name: Daily Short
+
+on:
+  workflow_dispatch: {}
+  # schedule:
+  #   - cron: "30 7 * * *"   # 07:30 UTC ≈ 3:30am ET; video is live for morning scroll
+
+permissions:
+  contents: write # commits bandit-state.json back
+
+concurrency: daily-short
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run: { working-directory: scripts/shorts }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+
+      - name: Install pipeline deps
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Run pipeline (trends → record → script → tts → render → upload)
+        env:
+          GAME_URL: ${{ secrets.GAME_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          LAUNCH_DATE: ${{ vars.LAUNCH_DATE }}
+        run: npm run pipeline
+
+      - name: Score past videos → update bandit
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+        run: npm run analytics
+
+      - name: Keep today's video as artifact (7 days, for spot-checking)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_id }}
+          path: scripts/shorts/work/**/short.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit bandit state
+        working-directory: ${{ github.workspace }}
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add scripts/shorts/bandit-state.json
+          git diff --cached --quiet || (git commit -m "chore: bandit state $(date -u +%F) [skip ci]" && git push)
