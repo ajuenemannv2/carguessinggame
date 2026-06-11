@@ -107,8 +107,19 @@ export function saveGameState(state: DailyGameState): void {
   localStorage.setItem(GAME_KEY, JSON.stringify(state));
 }
 
-/** Builds the shareable emoji grid (like Wordle share) */
-export function buildShareText(guesses: GuessFeedback[], won: boolean): string {
+/** Bragging line per winning guess count — the share text should make people ask "in TWO?" */
+const WIN_FLAVOR = [
+  'First guess. Absurd. 🎯',
+  'Got it in two. Showing off.',
+  'Three guesses. Knows their cars.',
+  'Four. Respectable wrenching.',
+  'Five — cut it close.',
+  'Saved it on the last guess. 😮‍💨',
+];
+const LOSS_FLAVOR = 'It got me. New car at midnight. 🔧';
+
+/** Builds the shareable emoji grid (like Wordle share) with streak + flavor lines */
+export function buildShareText(guesses: GuessFeedback[], won: boolean, streak = 0): string {
   const n = won ? String(guesses.length) : 'X';
   const rows = guesses
     .map((f) =>
@@ -117,5 +128,8 @@ export function buildShareText(guesses: GuessFeedback[], won: boolean): string {
         .join('')
     )
     .join('\n');
-  return `Wheels of Fortune ${todayKey()} ${n}/${MAX_GUESSES}\n\n${rows}`;
+  const flavor = won ? WIN_FLAVOR[guesses.length - 1] ?? '' : LOSS_FLAVOR;
+  const streakLine = won && streak >= 2 ? `\n🔥 ${streak}-day streak` : '';
+  const site = typeof window !== 'undefined' ? `\n🏁 ${window.location.origin}` : '';
+  return `Wheels of Fortune ${todayKey()} ${n}/${MAX_GUESSES}\n\n${rows}\n\n${flavor}${streakLine}${site}`;
 }

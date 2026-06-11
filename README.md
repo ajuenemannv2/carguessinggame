@@ -1,73 +1,59 @@
-# Welcome to your Lovable project
+# 🏁 Wheels of Fortune
 
-## Project info
+**A daily car-guessing game for car people — one mystery car, six guesses, new puzzle at midnight.**
 
-**URL**: https://lovable.dev/projects/44e4ebe2-09ee-43b6-be17-1752608c6c8c
+Guess by attributes, Wordle-style: brand, country, year, drivetrain layout, cylinders, and class each light up green (match), orange (close — e.g. within 5 years, or FR vs MR both being RWD), or black. Build a streak, climb the leaderboard, share your grid.
 
-## How can I edit this code?
+> 🎮 **Play it:** _(deployment URL goes here after launch — see `SETUP.md`)_
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+- **Daily puzzle** from a hand-curated database of 375 cars, selected by a scheduled job with a no-repeat window
+- **Attribute-grid feedback** with directional hints (year/cylinders point up or down) and "close" logic per attribute
+- **Accounts, friends & leaderboards** (Supabase auth + RLS) — global and friends-only boards
+- **Streaks & stats** with local-first persistence that syncs when signed in
+- **Wordle-style share grid** with streak and flavor lines — the viral loop
+- **"Midnight Garage" UI** — a dark, gauge-lit visual theme built with Tailwind + shadcn/ui, PWA-installable
+- **Tasteful, policy-safe ad slots** that activate purely by config (`docs/ADSENSE_SETUP.md`)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/44e4ebe2-09ee-43b6-be17-1752608c6c8c) and start prompting.
+## The fun part: a self-optimizing marketing robot 🤖
 
-Changes made via Lovable will be committed automatically to this repo.
+This repo doesn't just contain the game — it contains its own marketing department (`scripts/shorts/`). Every day, unattended and at $0/month:
 
-**Use your preferred IDE**
+1. **Playwright plays the live puzzle** at 1080×1920, deliberately making plausible-but-wrong guesses for drama (it queries the database for cars *adjacent* to the answer)
+2. **Gemini writes a voiceover** for a comically overconfident car-nerd persona, optionally riffing on that day's trending car news (Google Trends + RSS ingestion)
+3. **Edge neural TTS** voices it; **ffmpeg** assembles the Short with burned styled captions, time-compression, and a blurred reveal (no spoilers)
+4. **Uploads to YouTube** (TikTok/IG/FB/X adapters scaffolded) with synthetic-media disclosure
+5. **An epsilon-greedy bandit** pulls YouTube Analytics and tunes title style, posting hour, hook, and persona intensity from actual retention data — state committed back to the repo, no database
+6. **Guardrails** auto-pause uploads and page a webhook on policy issues or three consecutive flops
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Full strategy and the honest market math behind it: [`MARKETING.md`](MARKETING.md) · [`MARKET_EVALUATION.md`](MARKET_EVALUATION.md)
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Architecture
 
-Follow these steps:
+```
+src/                      React 18 + TypeScript + Vite
+  components/game/        board, guess input, result/stats/leaderboard modals
+  components/layout/      header, ad slots, error boundary
+  services/               game logic, stats, Supabase client
+supabase/ + database/     schema, RLS policies, daily-selection table
+scripts/setDailyCar.js    scheduled daily car selection (GitHub Actions cron)
+scripts/shorts/           the marketing robot (7-stage pipeline, own package)
+.github/workflows/        set-daily-car.yml · daily-short.yml
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+**Stack:** React 18 · TypeScript · Vite · Tailwind + shadcn/ui · Supabase (Postgres, auth, RLS) · Playwright · ffmpeg · Gemini · GitHub Actions · Vercel
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Run it locally
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
+cp .env.example .env   # add your Supabase URL + anon key
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+For the full go-live checklist (deploy, free API keys, the daily video bot): **[`SETUP.md`](SETUP.md)**.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## License
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/44e4ebe2-09ee-43b6-be17-1752608c6c8c) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+MIT — but the daily cars are hand-curated, so credit appreciated if you fork the concept.

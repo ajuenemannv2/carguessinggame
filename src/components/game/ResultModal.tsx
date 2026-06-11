@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import type { CarRow, GuessFeedback } from '@/types/car';
 import { buildShareText } from '@/services/game';
+import { loadStats } from '@/services/stats';
 import { Share2, Check, BarChart3 } from 'lucide-react';
+import AdSlot from '@/components/layout/AdSlot';
 
 interface Props {
   open: boolean;
@@ -17,7 +19,7 @@ export default function ResultModal({ open, won, car, feedbacks, onClose, onShow
   if (!open) return null;
 
   const share = async () => {
-    const text = buildShareText(feedbacks, won);
+    const text = buildShareText(feedbacks, won, loadStats().currentStreak);
     if (navigator.share) {
       try {
         await navigator.share({ text });
@@ -92,6 +94,16 @@ export default function ResultModal({ open, won, car, feedbacks, onClose, onShow
           </div>
 
           <p className="text-center text-[11px] text-muted-foreground pt-1">New car at midnight. Come back tomorrow.</p>
+
+          {/* Post-round ad: highest-attention moment, kept at the very bottom,
+              clearly separated from action buttons (AdSense accidental-click policy). */}
+          {(import.meta.env.DEV ||
+            (import.meta.env.VITE_ADSENSE_CLIENT && import.meta.env.VITE_AD_SLOT_RESULT)) && (
+            <div className="pt-2 border-t border-border/40">
+              <p className="text-[9px] uppercase tracking-widest text-muted-foreground/40 mb-1">Sponsored</p>
+              <AdSlot variant="rect" slot={import.meta.env.VITE_AD_SLOT_RESULT} />
+            </div>
+          )}
         </div>
       </div>
     </div>

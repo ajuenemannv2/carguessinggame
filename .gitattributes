@@ -1,0 +1,10 @@
+# Normalize line endings: text files are LF in the repo, native in the working tree.
+# Prevents the whitespace-only diffs that show up when editing across Windows/Linux.
+* text=auto
+*.png binary
+*.jpg binary
+*.ico binary
+*.webm binary
+*.mp3 binary
+*.mp4 binary
+*.lockb binary
