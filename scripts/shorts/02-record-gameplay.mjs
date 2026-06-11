@@ -59,7 +59,8 @@ const t0 = Date.now();
 const at = () => (Date.now() - t0) / 1000;
 
 try {
-  await page.goto(GAME_URL, { waitUntil: 'networkidle', timeout: 60000 });
+  // 'domcontentloaded' not 'networkidle': analytics beacons keep the network busy forever
+  await page.goto(GAME_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
   const input = page.getByPlaceholder('Name that car…');
   await input.waitFor({ timeout: 30000 });
   await page.waitForTimeout(2500); // let the board settle for the intro shot

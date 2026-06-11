@@ -52,11 +52,22 @@ const adapters = {
       const auth = new google.auth.OAuth2(env('YT_CLIENT_ID'), env('YT_CLIENT_SECRET'));
       auth.setCredentials({ refresh_token: env('YT_REFRESH_TOKEN') });
       const yt = google.youtube({ version: 'v3', auth });
+      // Posting hour comes from the bandit arm: upload now (private) and let
+      // YouTube auto-publish at the chosen ET hour. ET approximated as UTC-4.
+      const hour = Number(picked.postHourET ?? 8);
+      const publishAt = new Date();
+      publishAt.setUTCHours(hour + 4, 0, 0, 0);
+      const schedule = publishAt.getTime() > Date.now() + 60000;
       const res = await yt.videos.insert({
         part: ['snippet', 'status'],
         requestBody: {
           snippet: { title, description, categoryId: '20', tags: ['cars', 'shorts', 'wordle', 'guessing game'] },
-          status: { privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
+          status: {
+            privacyStatus: schedule ? 'private' : 'public',
+            ...(schedule ? { publishAt: publishAt.toISOString() } : {}),
+            selfDeclaredMadeForKids: false,
+            containsSyntheticMedia: true,
+          },
         },
         media: { body: fs.createReadStream(videoFile) },
       });

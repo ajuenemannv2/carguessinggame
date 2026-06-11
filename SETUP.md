@@ -18,12 +18,11 @@ Each step once; total ~1–2 hours. After this the pipeline posts a video every 
 - [ ] Create a project at [console.cloud.google.com](https://console.cloud.google.com) → enable **YouTube Data API v3** and **YouTube Analytics API**.
 - [ ] OAuth consent screen: External, add yourself as test user (stays in "testing" mode fine for a single channel).
 - [ ] Credentials → Create OAuth client ID → Desktop app → note client ID + secret.
-- [ ] One-time refresh-token dance (locally):
+- [ ] One-time refresh-token dance (manual, ~5 min):
   ```bash
-  npx @google-cloud/local-auth-helper 2>/dev/null || true
-  # simplest manual route:
-  # 1. open: https://accounts.google.com/o/oauth2/v2/auth?client_id=YOUR_CLIENT_ID&redirect_uri=http://localhost:8080&response_type=code&scope=https://www.googleapis.com/auth/youtube.upload%20https://www.googleapis.com/auth/yt-analytics.readonly&access_type=offline&prompt=consent
-  # 2. approve, copy ?code=... from the redirect URL
+  # 1. open this URL in a browser (replace YOUR_CLIENT_ID):
+  # https://accounts.google.com/o/oauth2/v2/auth?client_id=YOUR_CLIENT_ID&redirect_uri=http://localhost:8080&response_type=code&scope=https://www.googleapis.com/auth/youtube.upload%20https://www.googleapis.com/auth/yt-analytics.readonly&access_type=offline&prompt=consent
+  # 2. approve, copy ?code=... from the redirect URL (the localhost page erroring is fine)
   # 3. exchange it:
   curl -s -X POST https://oauth2.googleapis.com/token \
     -d client_id=YOUR_CLIENT_ID -d client_secret=YOUR_SECRET \
@@ -55,6 +54,7 @@ Also add a repository **variable** `LAUNCH_DATE` (e.g. `2026-06-15`) for "Day N"
 ## 6. First run + go daily
 
 - [ ] Actions tab → "Daily Short" → Run workflow. Download the `short-*` artifact and watch it before it ever goes public-by-default. (First run: consider editing `06-upload.mjs` `privacyStatus` to `unlisted` for a dry run.)
+- [ ] Note: uploads are scheduled — the video goes up `private` and auto-publishes at the bandit-chosen hour (ET), so don't panic if it isn't immediately visible.
 - [ ] Happy? Uncomment the `schedule:` block in `.github/workflows/daily-short.yml`. Done — it now runs daily.
 
 ## 7. Later (each optional, still free)
@@ -62,3 +62,4 @@ Also add a repository **variable** `LAUNCH_DATE` (e.g. `2026-06-15`) for "Day N"
 - [ ] AdSense: follow `docs/ADSENSE_SETUP.md` once the site has steady traffic.
 - [ ] Extra platforms: implement the disabled adapters in `scripts/shorts/06-upload.mjs` (TikTok Content Posting API, Meta Graph, X free tier) — structure is ready.
 - [ ] Better voice: set repo secret `TTS_VOICE` or upgrade to ElevenLabs (MARKETING.md §1.8–1.9 for when it's worth it).
+- [ ] Channel setup copy, persona bio, Reddit launch posts: `docs/LAUNCH_KIT.md`.

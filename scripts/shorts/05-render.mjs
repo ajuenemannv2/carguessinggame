@@ -60,7 +60,8 @@ const vf = [
   `scale=1080:1920:force_original_aspect_ratio=decrease`,
   `pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black`,
   `boxblur=enable='gte(t,${blurFrom})':luma_radius=30:luma_power=2`,
-  `ass=${path.join(dir, 'captions.ass')}`,
+  // relative path: ffmpeg's filter parser chokes on spaces/colons in absolute paths
+  `ass=${path.relative(process.cwd(), path.join(dir, 'captions.ass')).split(path.sep).join('/')}`,
 ].join(',');
 
 runFf('ffmpeg', [
