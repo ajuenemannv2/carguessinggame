@@ -72,7 +72,7 @@ export default function LeaderboardModal({
 
         {!session && tab === 'friends' ? (
           <div className="text-center py-8 space-y-3">
-            <p className="text-sm text-muted-foreground">Sign in to race your friends.</p>
+            <p className="text-sm text-muted-foreground">Sign in to compare with friends.</p>
             <button
               onClick={onNeedAuth}
               className="rounded-lg bg-primary text-primary-foreground font-display px-6 py-2.5 text-sm"
@@ -111,7 +111,7 @@ export default function LeaderboardModal({
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                      <th className="text-left font-normal pb-2">Driver</th>
+                      <th className="text-left font-normal pb-2">Player</th>
                       <th className="text-right font-normal pb-2">Wins</th>
                       <th className="text-right font-normal pb-2">Avg</th>
                       <th className="text-right font-normal pb-2">Streak</th>

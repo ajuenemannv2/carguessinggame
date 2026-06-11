@@ -28,7 +28,7 @@ export default function AuthModal({ open, onClose }: { open: boolean; onClose: (
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-display text-lg">{session ? 'Your garage' : 'Sign in'}</h2>
+          <h2 className="font-display text-lg">{session ? 'Your account' : 'Sign in'}</h2>
           <button onClick={onClose} aria-label="Close" className="text-muted-foreground p-1">
             <X className="w-5 h-5" />
           </button>

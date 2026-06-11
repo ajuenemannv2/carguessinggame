@@ -99,7 +99,7 @@ export async function addFriendByUsername(username: string): Promise<string | nu
     .select('id')
     .eq('username', username.trim())
     .maybeSingle();
-  if (!target) return 'No driver with that username';
+  if (!target) return 'No user with that username';
   if (target.id === user.id) return "That's you";
   const { error } = await supabase.from('friends').insert({ user_id: user.id, friend_id: target.id });
   if (error && !error.message.includes('duplicate')) return error.message;

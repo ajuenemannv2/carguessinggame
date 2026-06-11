@@ -30,7 +30,7 @@ export default function StatsModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-5">
-          <h2 className="font-display text-lg">Driver stats</h2>
+          <h2 className="font-display text-lg">Your stats</h2>
           <button onClick={onClose} aria-label="Close" className="text-muted-foreground p-1">
             <X className="w-5 h-5" />
           </button>

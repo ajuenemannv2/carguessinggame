@@ -112,11 +112,11 @@ const WIN_FLAVOR = [
   'First guess. Absurd. 🎯',
   'Got it in two. Showing off.',
   'Three guesses. Knows their cars.',
-  'Four. Respectable wrenching.',
+  'Four. Solid.',
   'Five — cut it close.',
   'Saved it on the last guess. 😮‍💨',
 ];
-const LOSS_FLAVOR = 'It got me. New car at midnight. 🔧';
+const LOSS_FLAVOR = 'Not today. New car at midnight.';
 
 /** Builds the shareable emoji grid (like Wordle share) with streak + flavor lines */
 export function buildShareText(guesses: GuessFeedback[], won: boolean, streak = 0): string {

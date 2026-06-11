@@ -85,7 +85,7 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
   if (error) {
     return (
       <div className="text-center py-16 px-6">
-        <p className="font-display text-destructive mb-2">Engine trouble</p>
+        <p className="font-display text-destructive mb-2">Couldn't load today's puzzle</p>
         <p className="text-sm text-muted-foreground">{error}</p>
       </div>
     );
@@ -95,7 +95,7 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-3" aria-busy="true">
         <div className="w-8 h-8 rounded-full border-2 border-border border-t-primary animate-spin" />
-        <p className="text-xs uppercase tracking-widest text-muted-foreground">Warming up</p>
+        <p className="text-xs uppercase tracking-widest text-muted-foreground">Loading</p>
       </div>
     );
   }

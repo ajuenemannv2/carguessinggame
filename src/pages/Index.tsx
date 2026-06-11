@@ -54,7 +54,7 @@ export default function Index() {
 
       <footer className="py-4 flex items-center justify-center gap-3">
         <p className="text-[10px] uppercase tracking-widest text-muted-foreground/60">
-          A daily ritual for car people <span className="opacity-60 ml-1">毎晩、新しい一台</span>
+          A new mystery car every day
         </p>
         <button
           onClick={toggleCrt}

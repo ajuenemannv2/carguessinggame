@@ -28,7 +28,7 @@ export default function HowToPlay({ open, onClose }: { open: boolean; onClose: (
           <p>
             One mystery car a day. You get <span className="font-display text-foreground">6 guesses</span> to name it.
           </p>
-          <p>Each guess lights up six gauges that compare your car with the mystery car:</p>
+          <p>Each guess fills in six tiles comparing your car with the mystery car:</p>
 
           <ul className="space-y-2 text-xs">
             <li><span className="font-display text-foreground">Brand · Country · Class</span> — exact match or not.</li>
@@ -60,7 +60,7 @@ export default function HowToPlay({ open, onClose }: { open: boolean; onClose: (
           </div>
 
           <p className="text-xs text-muted-foreground pt-1">
-            Sign in to keep your streak across devices and race friends on the leaderboard.
+            Sign in to keep your streak across devices and compare with friends on the leaderboard.
           </p>
         </div>
       </div>
