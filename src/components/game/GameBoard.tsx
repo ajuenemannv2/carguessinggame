@@ -103,7 +103,7 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
   return (
     <div className="flex flex-col gap-4">
       {/* Status bar: date + tach */}
-      <div className="flex items-center justify-between px-0.5">
+      <div className="rise-in flex items-center justify-between px-0.5">
         <span className="font-mono-dash text-[11px] text-muted-foreground uppercase tracking-wider">
           Daily · {todayKey()}
         </span>
@@ -126,7 +126,11 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
               }`}
             >
               {Array.from({ length: 6 }).map((_, j) => (
-                <div key={j} className="rounded-md min-h-[3.4rem] border border-border/50 bg-card/40" />
+                <div
+                  key={j}
+                  className="slot-breathe rounded-md min-h-[3.4rem] border border-border/50 bg-card/40"
+                  style={{ animationDelay: `${(i * 6 + j) * 40}ms, ${(i * 5 + j) * 300}ms` }}
+                />
               ))}
             </div>
           ))}
@@ -140,7 +144,7 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
       {finished && !showResult && (
         <button
           onClick={() => setShowResult(true)}
-          className="rounded-lg bg-secondary text-foreground font-display py-3 text-sm"
+          className="live rounded-lg bg-secondary text-foreground font-display py-3 text-sm"
         >
           Show result
         </button>

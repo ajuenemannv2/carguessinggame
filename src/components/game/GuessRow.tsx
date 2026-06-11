@@ -22,9 +22,11 @@ function Tile({
   fb: IndicatorFeedback;
   delay: number;
 }) {
+  const anim =
+    fb.state === 'correct' ? 'tile-hit' : fb.state === 'close' ? 'tile-warm' : 'tile-reveal';
   return (
     <div
-      className="tile-reveal flex flex-col items-center justify-center rounded-md px-1 py-2 min-h-[3.4rem] text-center"
+      className={`${anim} live flex flex-col items-center justify-center rounded-md px-1 py-2 min-h-[3.4rem] text-center`}
       style={{ background: tileBg(fb.state), color: tileFg(fb.state), animationDelay: `${delay}ms` }}
     >
       <span className="text-[9px] uppercase tracking-widest opacity-70 leading-none mb-1">{label}</span>
