@@ -32,6 +32,10 @@
     --tile-correct: 145 65% 42%;   /* dash green */
     --tile-close: 36 95% 55%;      /* amber */
     --tile-wrong: 240 4% 16%;      /* dead gauge */
+
+    /* Motion system — one vocabulary, used everywhere */
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* playful overshoot */
+    --ease-glide:  cubic-bezier(0.22, 0.9, 0.3, 1);    /* smooth settle */
   }
 
   html {
@@ -42,8 +46,9 @@
     @apply bg-background text-foreground antialiased overflow-x-hidden;
     font-family: 'Inter', system-ui, sans-serif;
     min-height: 100dvh;
-    /* Faint vignette like sitting in a dark cockpit */
+    /* Night-road horizon: faint amber glow low on the hill, cool dark above */
     background:
+      radial-gradient(ellipse 90% 40% at 50% 108%, hsl(28 70% 12% / 0.55) 0%, transparent 60%),
       radial-gradient(ellipse 120% 80% at 50% -10%, hsl(240 6% 8%) 0%, hsl(240 6% 4%) 55%),
       hsl(240 6% 4%);
   }
@@ -63,14 +68,130 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Tile flip-in like a dash light coming alive */
+  /* ------------------------------------------------------------------ */
+  /* CRT / night-film atmosphere (toggleable — class lives on app root)  */
+  /* ------------------------------------------------------------------ */
+
+  /* Film grain: animated SVG turbulence, barely there */
+  .crt::before {
+    content: '';
+    position: fixed;
+    inset: -8px;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain-shift 0.9s steps(3) infinite;
+  }
+  @keyframes grain-shift {
+    0%   { transform: translate(0, 0); }
+    33%  { transform: translate(-4px, 3px); }
+    66%  { transform: translate(3px, -4px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  /* Scanlines + vignette in one layer */
+  .crt::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 71;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        hsl(240 10% 2% / 0.13) 3px
+      ),
+      radial-gradient(ellipse 110% 95% at 50% 50%, transparent 62%, hsl(240 10% 2% / 0.5) 100%);
+  }
+
+  /* Halation: soft phosphor bloom on amber accents */
+  .halate {
+    text-shadow:
+      0 0 6px hsl(var(--primary) / 0.55),
+      0 0 18px hsl(var(--primary) / 0.25);
+  }
+  .halate-white {
+    text-shadow:
+      0 0 5px hsl(0 0% 100% / 0.35),
+      0 0 16px hsl(0 0% 100% / 0.12);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Motion system                                                       */
+  /* ------------------------------------------------------------------ */
+
+  /* Idle breathing — Balatro cards never sit perfectly still */
+  .idle-drift {
+    animation: drift 6.5s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes drift {
+    from { transform: translateY(0) rotate(0.0deg); }
+    to   { transform: translateY(-2px) rotate(0.25deg); }
+  }
+  .idle-drift-slow {
+    animation: drift 9s ease-in-out infinite alternate-reverse;
+    will-change: transform;
+  }
+
+  /* Hover/press life for interactive things */
+  .live {
+    transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-glide);
+  }
+  .live:hover  { transform: translateY(-1px) rotate(-0.4deg) scale(1.015); }
+  .live:active { transform: translateY(0.5px) scale(0.97); }
+
+  /* Springy tile flip with overshoot pop — the money animation */
   .tile-reveal {
-    animation: tile-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation: tile-in 0.55s var(--ease-spring) both;
+    backface-visibility: hidden;
   }
   @keyframes tile-in {
-    0%   { transform: rotateX(90deg); opacity: 0; }
-    60%  { transform: rotateX(-12deg); }
-    100% { transform: rotateX(0); opacity: 1; }
+    0%   { transform: rotateX(92deg) scale(0.9); opacity: 0; }
+    55%  { transform: rotateX(-14deg) scale(1.06); opacity: 1; }
+    78%  { transform: rotateX(6deg) scale(0.99); }
+    100% { transform: rotateX(0) scale(1); }
+  }
+
+  /* Correct tile celebrates: one bright phosphor flash, then a soft ember */
+  .tile-hit {
+    animation: tile-in 0.55s var(--ease-spring) both, hit-flash 0.9s var(--ease-glide) 0.45s both;
+  }
+  @keyframes hit-flash {
+    0%   { box-shadow: 0 0 0 0 hsl(var(--tile-correct) / 0); filter: brightness(1); }
+    25%  { box-shadow: 0 0 18px 3px hsl(var(--tile-correct) / 0.7); filter: brightness(1.35); }
+    100% { box-shadow: 0 0 7px 0 hsl(var(--tile-correct) / 0.3); filter: brightness(1); }
+  }
+
+  /* Close tile: warm amber ember, quieter than a hit */
+  .tile-warm {
+    animation: tile-in 0.55s var(--ease-spring) both, warm-glow 1s var(--ease-glide) 0.5s both;
+  }
+  @keyframes warm-glow {
+    0%   { box-shadow: 0 0 0 0 hsl(var(--tile-close) / 0); }
+    35%  { box-shadow: 0 0 12px 1px hsl(var(--tile-close) / 0.45); }
+    100% { box-shadow: 0 0 5px 0 hsl(var(--tile-close) / 0.2); }
+  }
+
+  /* Staggered section entrance on page load */
+  .rise-in {
+    animation: rise 0.6s var(--ease-glide) both;
+  }
+  @keyframes rise {
+    from { transform: translateY(10px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Empty slot: enters with the stagger, then breathes forever.
+     (One class because multiple classes setting `animation` don't merge.) */
+  .slot-breathe {
+    animation:
+      rise 0.5s var(--ease-glide) both,
+      drift 7s ease-in-out infinite alternate;
+    will-change: transform;
   }
 
   /* Redline pulse on last guess */
@@ -82,6 +203,18 @@
     50%      { box-shadow: 0 0 14px 1px hsl(0 72% 55% / 0.45); }
   }
 
+  /* Corner sparkle (the old Cartexto wordmark twinkle, reborn) */
+  .sparkle {
+    animation: twinkle 2.8s ease-in-out infinite;
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.7) rotate(0deg);  opacity: 0.5; }
+    45%      { transform: scale(1.15) rotate(18deg); opacity: 1; }
+    60%      { transform: scale(0.95) rotate(24deg); opacity: 0.85; }
+  }
+
   /* Subtle carbon weave for header strip only */
   .carbon-strip {
     background-image:
@@ -91,13 +224,45 @@
     background-position: 0 0, 4px 4px;
   }
 
+  /* Touge horizon: thin neon gradient under the header — the night road */
+  .touge-line {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(var(--primary) / 0.7) 30%,
+      hsl(330 80% 60% / 0.55) 70%,
+      transparent 100%
+    );
+    filter: blur(0.4px);
+    animation: touge-shimmer 7s ease-in-out infinite alternate;
+  }
+  @keyframes touge-shimmer {
+    from { opacity: 0.55; background-position: 0% 0; }
+    to   { opacity: 0.95; }
+  }
+
   /* Odometer-style number roll */
   .odo-roll {
-    animation: odo 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation: odo 0.5s var(--ease-glide) both;
   }
   @keyframes odo {
     from { transform: translateY(0.6em); opacity: 0; }
     to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Motion is decoration, never a requirement */
+  @media (prefers-reduced-motion: reduce) {
+    .idle-drift, .idle-drift-slow, .sparkle, .touge-line, .redline-pulse,
+    .crt::before {
+      animation: none !important;
+    }
+    .slot-breathe { animation: none !important; }
+    .tile-reveal, .tile-hit, .tile-warm, .rise-in, .odo-roll {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    .live, .live:hover, .live:active { transition: none; transform: none; }
   }
 }
 
