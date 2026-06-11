@@ -9,7 +9,7 @@ const Table = React.forwardRef<
   <div className="relative w-full overflow-auto">
     <table
       ref={ref}
-      className={cn("w-full caption-bottom text-sm border-separate border-spacing-0 neon-glow border-[hsl(var(--neon-blue))]", className)}
+      className={cn("w-full caption-bottom text-sm border-6 border-brutal-black shadow-brutal", className)}
       {...props}
     />
   </div>
@@ -20,7 +20,7 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("[&_tr]:border-b font-orbitron neon-blue text-lg text-shadow-lg", className)} {...props} />
+  <thead ref={ref} className={cn("border-b-6 border-brutal-black bg-brutal-yellow font-mono font-bold uppercase", className)} {...props} />
 ))
 TableHeader.displayName = "TableHeader"
 
@@ -43,7 +43,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     className={cn(
-      "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0 neon-glow",
+      "border-t-6 border-brutal-black bg-brutal-yellow font-bold font-mono uppercase [&>tr]:last:border-b-0",
       className
     )}
     {...props}
@@ -58,7 +58,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "border-b transition-colors hover:bg-[hsl(var(--neon-blue))]/10 hover:neon-glow data-[state=selected]:bg-[hsl(var(--neon-blue))]/20",
+      "border-b-6 border-brutal-black transition-colors hover:bg-brutal-yellow font-mono font-bold",
       className
     )}
     {...props}
@@ -73,7 +73,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-12 px-4 text-left align-middle font-bold font-orbitron neon-blue text-shadow-lg border-b-2 border-[hsl(var(--neon-blue))]",
+      "h-14 px-4 text-left align-middle font-bold font-mono uppercase border-r-6 border-brutal-black last:border-r-0",
       className
     )}
     {...props}
@@ -87,7 +87,7 @@ const TableCell = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <td
     ref={ref}
-    className={cn("p-4 align-middle border-b border-[hsl(var(--neon-blue))] text-[hsl(var(--foreground))]", className)}
+    className={cn("p-4 align-middle border-r-6 border-brutal-black last:border-r-0 font-mono font-bold", className)}
     {...props}
   />
 ))
@@ -99,7 +99,7 @@ const TableCaption = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <caption
     ref={ref}
-    className={cn("mt-4 text-sm neon-yellow font-orbitron", className)}
+    className={cn("mt-4 text-sm font-bold font-mono uppercase text-brutal-black", className)}
     {...props}
   />
 ))

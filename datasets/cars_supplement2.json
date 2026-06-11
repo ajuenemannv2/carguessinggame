@@ -1,0 +1,666 @@
+[
+  {
+    "brand": "Porsche", "model": "Carrera GT", "country": "Germany", "generation": "980",
+    "cylinders": 10, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.9, "body_style": "Convertible", "car_class": "Hypercar",
+    "from_year": 2004, "to_year": 2006,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Porsche_Carrera_GT_--_2012_DC.jpg/1280px-Porsche_Carrera_GT_--_2012_DC.jpg",
+    "description": "The Carrera GT used a naturally aspirated V10 derived from a Le Mans prototype program. With a wooden gearknob nodding to the 917 and zero electronic aids, it demanded total commitment from its driver."
+  },
+  {
+    "brand": "Porsche", "model": "928 GTS", "country": "Germany", "generation": "928",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.5, "body_style": "Coupe", "car_class": "GT",
+    "from_year": 1992, "to_year": 1995,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Porsche_Carrera_GT_--_2012_DC.jpg/1280px-Porsche_Carrera_GT_--_2012_DC.jpg",
+    "description": "The 928 GTS was Porsche's long-range GT, designed to challenge the Ferrari 456 with a front-mounted V8. The final and most powerful 928 variant, it remains a misunderstood masterpiece."
+  },
+  {
+    "brand": "Porsche", "model": "944 Turbo", "country": "Germany", "generation": "951",
+    "cylinders": 4, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.7, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1985, "to_year": 1991,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Porsche_Carrera_GT_--_2012_DC.jpg/1280px-Porsche_Carrera_GT_--_2012_DC.jpg",
+    "description": "The 944 Turbo achieved near-perfect 50/50 weight distribution with its heavy engine pushed far back. At launch it was the quickest car in Porsche's lineup, faster even than the contemporary 911 Carrera."
+  },
+  {
+    "brand": "Porsche", "model": "356 Speedster", "country": "Germany", "generation": "356",
+    "cylinders": 4, "engine_position": "Rear", "drivetrain": "RR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 11.0, "body_style": "Convertible", "car_class": "Classic",
+    "from_year": 1954, "to_year": 1958,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Porsche_356_Speedster_1958.jpg/1280px-Porsche_356_Speedster_1958.jpg",
+    "description": "The 356 Speedster was the car that started it all. Designed at the request of US importer Max Hoffman for a low-cost, lightweight Porsche, it laid the DNA for every Porsche sports car that followed."
+  },
+  {
+    "brand": "Porsche", "model": "911 Carrera RS 2.7", "country": "Germany", "generation": "901",
+    "cylinders": 6, "engine_position": "Rear", "drivetrain": "RR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.8, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 1972, "to_year": 1973,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Porsche_991_silver_registered_2012.jpg/1280px-Porsche_991_silver_registered_2012.jpg",
+    "description": "The 2.7 RS is considered the most significant 911 ever built. Its lightweight body, ducktail spoiler, and high-revving flat-six defined the template for every RS and GT3 model since. Only 1,580 were made."
+  },
+  {
+    "brand": "Aston Martin", "model": "DB5", "country": "UK", "generation": "DB5",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 8.1, "body_style": "Coupe", "car_class": "GT",
+    "from_year": 1963, "to_year": 1965,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Aston_Martin_DB5_%281963%29_--_2012_DC.jpg/1280px-Aston_Martin_DB5_%281963%29_--_2012_DC.jpg",
+    "description": "The DB5 is the most famous car in the world, immortalised as James Bond's vehicle in Goldfinger. Its 4.0-litre twin-cam inline-six and Superleggera coachwork by Touring of Milan made it the definitive British GT."
+  },
+  {
+    "brand": "Aston Martin", "model": "DB9", "country": "UK", "generation": "DB9",
+    "cylinders": 12, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.6, "body_style": "Coupe", "car_class": "GT",
+    "from_year": 2004, "to_year": 2016,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Aston_Martin_DB9_--_2012_DC.jpg/1280px-Aston_Martin_DB9_--_2012_DC.jpg",
+    "description": "The DB9 introduced the VH aluminium platform that underpinned every Aston Martin for the next decade. Its 6.0-litre V12 and Ian Callum/Henrik Fisker styling produced one of the most beautiful cars ever built."
+  },
+  {
+    "brand": "Aston Martin", "model": "One-77", "country": "UK", "generation": "One-77",
+    "cylinders": 12, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.5, "body_style": "Coupe", "car_class": "Hypercar",
+    "from_year": 2009, "to_year": 2012,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Aston_Martin_DB9_--_2012_DC.jpg/1280px-Aston_Martin_DB9_--_2012_DC.jpg",
+    "description": "Just 77 examples of the One-77 were built, each individually numbered. Its naturally aspirated 7.3-litre V12 producing 750hp was the most powerful naturally aspirated engine in any production car at launch."
+  },
+  {
+    "brand": "Aston Martin", "model": "Valkyrie", "country": "UK", "generation": "Valkyrie",
+    "cylinders": 12, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 2.5, "body_style": "Coupe", "car_class": "Hypercar",
+    "from_year": 2021, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Aston_Martin_DB9_--_2012_DC.jpg/1280px-Aston_Martin_DB9_--_2012_DC.jpg",
+    "description": "Designed with Red Bull Racing's Adrian Newey, the Valkyrie is essentially an F1 car for the road. Its naturally aspirated 6.5-litre Cosworth V12 revs to 11,100 rpm — producing a sound unlike anything else."
+  },
+  {
+    "brand": "McLaren", "model": "675LT", "country": "UK", "generation": "P13",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 2.9, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2015, "to_year": 2016,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/McLaren_F1_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg/1280px-McLaren_F1_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg",
+    "description": "The 675LT was the Long Tail variant of the 650S, evoking the legendary McLaren F1 GTR Le Mans car. With 675hp, active aero, and titanium exhausts, only 500 were built and sold out immediately."
+  },
+  {
+    "brand": "McLaren", "model": "Speedtail", "country": "UK", "generation": "BC03",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 2.9, "body_style": "Coupe", "car_class": "Hypercar",
+    "from_year": 2020, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/McLaren_F1_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg/1280px-McLaren_F1_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg",
+    "description": "The Speedtail is McLaren's modern hyper-GT, a spiritual successor to the F1 with its central driving seat and three-seat layout. Its hybrid powertrain delivers 1,036hp and a top speed of 250 mph."
+  },
+  {
+    "brand": "Jaguar", "model": "E-Type Series 1", "country": "UK", "generation": "S1",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 6.9, "body_style": "Convertible", "car_class": "Classic",
+    "from_year": 1961, "to_year": 1968,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Jaguar_E-Type_2014_Mille_Miglia_%2814258950716%29.jpg/1280px-Jaguar_E-Type_2014_Mille_Miglia_%2814258950716%29.jpg",
+    "description": "Enzo Ferrari called the E-Type the most beautiful car ever made. With a top speed of 150 mph and a price less than half a Ferrari, the Series 1 E-Type democratised supercar performance in 1961."
+  },
+  {
+    "brand": "Jaguar", "model": "XJ220", "country": "UK", "generation": "XJ220",
+    "cylinders": 6, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.8, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 1992, "to_year": 1994,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Jaguar_XJ220_--_2012_DC.jpg/1280px-Jaguar_XJ220_--_2012_DC.jpg",
+    "description": "The XJ220 was the world's fastest production car at 217 mph when launched. Its twin-turbocharged V6 and pure silver-aluminium body shocked customers who had ordered expecting V12 and all-wheel drive."
+  },
+  {
+    "brand": "TVR", "model": "Griffith 500", "country": "UK", "generation": "Griffith",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.1, "body_style": "Convertible", "car_class": "Sports",
+    "from_year": 1992, "to_year": 2002,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Lotus_Elise_S3.jpg/1280px-Lotus_Elise_S3.jpg",
+    "description": "The TVR Griffith 500 crammed a 5.0-litre Rover V8 into a featherlight fibreglass roadster with no ABS, no traction control, and no airbags. Raw, terrifying, and intoxicating — pure British sports car."
+  },
+  {
+    "brand": "TVR", "model": "Sagaris", "country": "UK", "generation": "Sagaris",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.7, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 2004, "to_year": 2006,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Lotus_Elise_S3.jpg/1280px-Lotus_Elise_S3.jpg",
+    "description": "The TVR Sagaris was arguably the most visually dramatic car ever built — all aggression, vents, and intent. Its straight-six Speed Six engine and fibreglass body made it one of the fastest point-to-point cars in Britain."
+  },
+  {
+    "brand": "Alfa Romeo", "model": "8C Competizione", "country": "Italy", "generation": "8C",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.2, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2007, "to_year": 2010,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Alfa_Romeo_8C_Competizione_%28Paris_Motor_Show%29.jpg/1280px-Alfa_Romeo_8C_Competizione_%28Paris_Motor_Show%29.jpg",
+    "description": "The 8C Competizione announced Alfa Romeo's return to high performance. Just 500 coupes and 500 Spiders were built. Its Ferrari-sourced 4.7-litre V8 and Pininfarina bodywork produced something truly beautiful."
+  },
+  {
+    "brand": "Alfa Romeo", "model": "Giulia Quadrifoglio", "country": "Italy", "generation": "Stelvio",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.8, "body_style": "Sedan", "car_class": "Sports",
+    "from_year": 2016, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Alfa_Romeo_Giulia_QV_%28Amsterdam_Motor_Show_2019%29.jpg/1280px-Alfa_Romeo_Giulia_QV_%28Amsterdam_Motor_Show_2019%29.jpg",
+    "description": "The Giulia Quadrifoglio broke the BMW M3's Nürburgring saloon car record. Its Ferrari-derived twin-turbo V6 produces 510hp and drives only the rear wheels through a carbon fibre driveshaft."
+  },
+  {
+    "brand": "Maserati", "model": "MC20", "country": "Italy", "generation": "MC20",
+    "cylinders": 6, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 2.9, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2020, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Maserati_MC20_IAA_2021.jpg/1280px-Maserati_MC20_IAA_2021.jpg",
+    "description": "The MC20 marked Maserati's return to building its own engine after decades relying on Ferrari. The Nettuno twin-turbo V6 uses pre-chamber combustion technology from Formula 1 to produce 621hp."
+  },
+  {
+    "brand": "Maserati", "model": "GranTurismo MC Stradale", "country": "Italy", "generation": "M145",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.7, "body_style": "Coupe", "car_class": "GT",
+    "from_year": 2011, "to_year": 2017,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Maserati_MC20_IAA_2021.jpg/1280px-Maserati_MC20_IAA_2021.jpg",
+    "description": "The MC Stradale was the track-focused GranTurismo, featuring a Ferrari-sourced 4.7-litre V8 and race-inspired weight savings. Its Pininfarina body and Ferrari-derived soundtrack made it uniquely appealing."
+  },
+  {
+    "brand": "De Tomaso", "model": "Pantera GTS", "country": "Italy", "generation": "Pantera",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.4, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 1971, "to_year": 1993,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/DeTomaso_Pantera.jpg/1280px-DeTomaso_Pantera.jpg",
+    "description": "The Pantera was an Italian-American supercar — styled by Tom Tjaarda, powered by Ford's 351 Cleveland V8, and sold through Lincoln-Mercury dealers. Elvis Presley famously shot his when it wouldn't start."
+  },
+  {
+    "brand": "Lancia", "model": "Stratos HF", "country": "Italy", "generation": "Stratos",
+    "cylinders": 6, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 6.0, "body_style": "Coupe", "car_class": "Rally",
+    "from_year": 1974, "to_year": 1978,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lancia_Stratos_HF_Stradale_%281975%29.jpg/1280px-Lancia_Stratos_HF_Stradale_%281975%29.jpg",
+    "description": "The Stratos HF was the first car built specifically for rallying. Designed by Bertone with a Ferrari Dino V6, it won the World Rally Championship three consecutive times from 1974 to 1976."
+  },
+  {
+    "brand": "Lancia", "model": "Delta HF Integrale", "country": "Italy", "generation": "Integrale",
+    "cylinders": 4, "engine_position": "Front", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 5.7, "body_style": "Hatchback", "car_class": "Rally",
+    "from_year": 1987, "to_year": 1994,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Lancia_Delta_HF_Integrale_16v.jpg/1280px-Lancia_Delta_HF_Integrale_16v.jpg",
+    "description": "The Delta HF Integrale dominated the World Rally Championship, winning six consecutive constructors' titles. Its turbocharged engine and sophisticated AWD system in a compact hatchback body was an engineering landmark."
+  },
+  {
+    "brand": "Lexus", "model": "LFA", "country": "Japan", "generation": "LFA",
+    "cylinders": 10, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.6, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2010, "to_year": 2012,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Lexus_LFA_Tokyo_Motor_Show_2009.jpg/1280px-Lexus_LFA_Tokyo_Motor_Show_2009.jpg",
+    "description": "The LFA took ten years to develop and Toyota lost money on every one of the 500 built. Its naturally aspirated 4.8-litre V10 revved to 9,000 rpm and its exhaust note was composed with help from Yamaha's music division."
+  },
+  {
+    "brand": "Lexus", "model": "LC 500", "country": "Japan", "generation": "LC",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.4, "body_style": "Coupe", "car_class": "GT",
+    "from_year": 2017, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lexus_LC_500_%28facelift%2C_coupe%29%2C_front_8.28.19.jpg/1280px-Lexus_LC_500_%28facelift%2C_coupe%29%2C_front_8.28.19.jpg",
+    "description": "The LC 500 is Lexus's flagship GT coupe, with a naturally aspirated 5.0-litre V8 producing 471hp and one of the most distinctive designs in the automotive world. A proper driver's car that doubles as rolling art."
+  },
+  {
+    "brand": "Toyota", "model": "2000GT", "country": "Japan", "generation": "MF10",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 8.4, "body_style": "Coupe", "car_class": "Classic",
+    "from_year": 1967, "to_year": 1970,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Toyota_2000GT_--_2012_DC.jpg/1280px-Toyota_2000GT_--_2012_DC.jpg",
+    "description": "The 2000GT was Japan's first proper supercar, co-developed with Yamaha. Just 351 were made. It proved Japanese cars could compete aesthetically and dynamically with European sports cars and changed the world's perception of Japan."
+  },
+  {
+    "brand": "Honda", "model": "Integra Type R DC2", "country": "Japan", "generation": "DC2",
+    "cylinders": 4, "engine_position": "Front", "drivetrain": "FF", "drivetrain_simple": "FWD",
+    "zero_to_sixty": 6.8, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1995, "to_year": 2001,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/2023_Honda_Civic_Type_R_in_Championship_White%2C_front_8.12.22.jpg/1280px-2023_Honda_Civic_Type_R_in_Championship_White%2C_front_8.12.22.jpg",
+    "description": "The DC2 Integra Type R is revered as the greatest front-wheel drive car ever made. Its B18C engine at 197hp/litre was Honda's most powerful naturally aspirated unit per litre, in a car weighing under 1,100kg."
+  },
+  {
+    "brand": "Honda", "model": "NSX NC1", "country": "Japan", "generation": "NC1",
+    "cylinders": 6, "engine_position": "Mid", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 3.0, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2016, "to_year": 2022,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Honda_NSX_NA1_02.jpg/1280px-Honda_NSX_NA1_02.jpg",
+    "description": "The second-generation NSX combined a twin-turbocharged V6 with three electric motors in a Sport Hybrid SH-AWD system. Developed in America, it returned the NSX nameplate with serious supercar performance credentials."
+  },
+  {
+    "brand": "Mazda", "model": "RX-8", "country": "Japan", "generation": "SE3P",
+    "cylinders": 2, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 6.4, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 2003, "to_year": 2012,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Mazda_RX-7_FC_red_2.jpg/1280px-Mazda_RX-7_FC_red_2.jpg",
+    "description": "The RX-8 used a naturally aspirated RENESIS rotary engine revving freely to 9,000 rpm. Its suicide rear doors and four-seat layout proved a rotary sports car could be practical. The last mass-produced rotary engine car."
+  },
+  {
+    "brand": "Nissan", "model": "Datsun 240Z", "country": "Japan", "generation": "S30",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 8.0, "body_style": "Coupe", "car_class": "Classic",
+    "from_year": 1969, "to_year": 1973,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/2015_Nissan_370Z_%28Z34%2C_facelift%2C_MY16%29_coupe_%282016-12-03%29_01.jpg/1280px-2015_Nissan_370Z_%28Z34%2C_facelift%2C_MY16%29_coupe_%282016-12-03%29_01.jpg",
+    "description": "The 240Z was the car that made the Western world take Japanese sports cars seriously. Penned by Albrecht Goertz with an inline-six engine, it was affordable, beautiful, and faster than most European competition."
+  },
+  {
+    "brand": "Mitsubishi", "model": "3000GT VR-4", "country": "Japan", "generation": "Z16A",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 5.9, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1990, "to_year": 2000,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Mitsubishi_Lancer_Evolution_X_MR_--_2011_DC.jpg/1280px-Mitsubishi_Lancer_Evolution_X_MR_--_2011_DC.jpg",
+    "description": "The 3000GT VR-4 was a technological tour de force — twin-turbocharged AWD, four-wheel steering, and active aerodynamics. It was Japan's answer to the Ferrari 348 at a fraction of the price."
+  },
+  {
+    "brand": "Ford", "model": "GT 2005", "country": "USA", "generation": "GT04",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.3, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2004, "to_year": 2006,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Ford_GT_--_2008_EMS.jpg/1280px-Ford_GT_--_2008_EMS.jpg",
+    "description": "The 2005 Ford GT was Ford's centenary present to itself — a road-legal homage to the GT40 that won Le Mans four times. Its supercharged 5.4-litre V8 made it the fastest Ford road car ever at the time."
+  },
+  {
+    "brand": "Ford", "model": "GT 2017", "country": "USA", "generation": "GT16",
+    "cylinders": 6, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.0, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2017, "to_year": 2022,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Ford_GT_--_2008_EMS.jpg/1280px-Ford_GT_--_2008_EMS.jpg",
+    "description": "The second-generation Ford GT returned to Le Mans in 2016 and beat Ferrari in the GTE Pro class on the 50th anniversary of the original 1-2-3 finish. Its twin-turbocharged V6 and carbon fibre monocoque were pure racing technology."
+  },
+  {
+    "brand": "Shelby", "model": "Cobra 427", "country": "USA", "generation": "427",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.2, "body_style": "Convertible", "car_class": "Classic",
+    "from_year": 1965, "to_year": 1967,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/2020_Ford_Mustang_Shelby_GT500_in_Twister_Orange%2C_front_8.10.20.jpg/1280px-2020_Ford_Mustang_Shelby_GT500_in_Twister_Orange%2C_front_8.10.20.jpg",
+    "description": "Carroll Shelby's Cobra 427 is the original muscle car — an AC Ace body with Ford's 427 cubic inch side-oiler V8. Its power-to-weight ratio was absurd. The most raw, visceral driving experience American money could buy."
+  },
+  {
+    "brand": "Chevrolet", "model": "Corvette C2 Stingray", "country": "USA", "generation": "C2",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.6, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1963, "to_year": 1967,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/2020_Chevrolet_Corvette_Stingray_%28C8%29%2C_front_5.12.19.jpg/1280px-2020_Chevrolet_Corvette_Stingray_%28C8%29%2C_front_5.12.19.jpg",
+    "description": "The C2 Stingray is the most beautiful Corvette ever designed. Bill Mitchell's split-window coupe and convertible bodywork defined American sports car style for a generation. The 427 big-block option made it genuinely fast."
+  },
+  {
+    "brand": "Chevrolet", "model": "Corvette C3", "country": "USA", "generation": "C3",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.6, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1968, "to_year": 1982,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/2020_Chevrolet_Corvette_Stingray_%28C8%29%2C_front_5.12.19.jpg/1280px-2020_Chevrolet_Corvette_Stingray_%28C8%29%2C_front_5.12.19.jpg",
+    "description": "The C3 Corvette spanned 15 years and the turbulent 1970s emissions era. It survived strangling emissions regulations that gutted its power, but the T-top roof and dramatic styling made it an icon of American cool."
+  },
+  {
+    "brand": "Chevrolet", "model": "Corvette C4", "country": "USA", "generation": "C4",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.7, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1984, "to_year": 1996,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/2020_Chevrolet_Corvette_Stingray_%28C8%29%2C_front_5.12.19.jpg/1280px-2020_Chevrolet_Corvette_Stingray_%28C8%29%2C_front_5.12.19.jpg",
+    "description": "The C4 Corvette rebuilt America's sports car credibility after the dark days of the 1970s. By the end of its life the LT5-engined ZR1 had become a genuine world-class supercar."
+  },
+  {
+    "brand": "Dodge", "model": "Viper Gen I", "country": "USA", "generation": "Gen I",
+    "cylinders": 10, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.5, "body_style": "Convertible", "car_class": "Supercar",
+    "from_year": 1992, "to_year": 2002,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Dodge_Viper_SRT10_%28Gen._II%29_--_2012_DC.jpg/1280px-Dodge_Viper_SRT10_%28Gen._II%29_--_2012_DC.jpg",
+    "description": "The original Viper was designed by Carroll Shelby and powered by a Lamborghini-engineered 8.0-litre V10. No side windows, no outside door handles, side exhaust pipes — the most American sports car ever conceived."
+  },
+  {
+    "brand": "Ford", "model": "Mustang Boss 429", "country": "USA", "generation": "S197",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 6.0, "body_style": "Coupe", "car_class": "Muscle",
+    "from_year": 1969, "to_year": 1970,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/2020_Ford_Mustang_Shelby_GT500_in_Twister_Orange%2C_front_8.10.20.jpg/1280px-2020_Ford_Mustang_Shelby_GT500_in_Twister_Orange%2C_front_8.10.20.jpg",
+    "description": "The Boss 429 was built to homologate Ford's 429 NASCAR engine for racing. To fit it, engineers moved the battery and widened the shock towers. Just 1,359 were made in 1969 — the most sought-after muscle car Mustang."
+  },
+  {
+    "brand": "Plymouth", "model": "Hemi Cuda", "country": "USA", "generation": "E-Body",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.8, "body_style": "Coupe", "car_class": "Muscle",
+    "from_year": 1970, "to_year": 1971,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/2015_Dodge_Challenger_SRT_Hellcat.jpg/1280px-2015_Dodge_Challenger_SRT_Hellcat.jpg",
+    "description": "The 1970 Hemi 'Cuda is the holy grail of American muscle. Its 426 Hemi V8 produced 425hp — officially — and its convertible version is the most valuable American muscle car, with examples selling for over $3 million."
+  },
+  {
+    "brand": "Buick", "model": "GNX", "country": "USA", "generation": "G-Body",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.7, "body_style": "Coupe", "car_class": "Muscle",
+    "from_year": 1987, "to_year": 1987,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/2015_Dodge_Challenger_SRT_Hellcat.jpg/1280px-2015_Dodge_Challenger_SRT_Hellcat.jpg",
+    "description": "Just 547 GNX were made in Buick's final year of Grand National production. Motor Trend called it the fastest production car in America — the turbocharged V6 humiliated Corvettes. Nicknamed 'Darth Vader's car'."
+  },
+  {
+    "brand": "Pontiac", "model": "GTO 1969", "country": "USA", "generation": "A-Body",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 6.2, "body_style": "Coupe", "car_class": "Muscle",
+    "from_year": 1964, "to_year": 1974,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/2015_Dodge_Challenger_SRT_Hellcat.jpg/1280px-2015_Dodge_Challenger_SRT_Hellcat.jpg",
+    "description": "The Pontiac GTO created the muscle car segment in 1964. John DeLorean put a 389 cubic inch V8 in the compact Tempest and called it the GTO — after the Ferrari. America's original muscle car."
+  },
+  {
+    "brand": "Mercedes-Benz", "model": "300 SL Gullwing", "country": "Germany", "generation": "W198",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 8.8, "body_style": "Coupe", "car_class": "Classic",
+    "from_year": 1954, "to_year": 1957,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Mercedes-Benz_300SL_Gullwing_%281954%29_--_2012_DC.jpg/1280px-Mercedes-Benz_300SL_Gullwing_%281954%29_--_2012_DC.jpg",
+    "description": "The 300 SL Gullwing was the world's fastest production car in 1955. Its high sill tubular space frame necessitated the famous gull-wing doors. It was the first production car with fuel injection and a legend since birth."
+  },
+  {
+    "brand": "Mercedes-Benz", "model": "E63 AMG W212", "country": "Germany", "generation": "W212",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 3.5, "body_style": "Sedan", "car_class": "Sports",
+    "from_year": 2009, "to_year": 2016,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Mercedes_C63_AMG_%28W204%29_1.JPG/1280px-Mercedes_C63_AMG_%28W204%29_1.JPG",
+    "description": "The E63 AMG put 577hp from a twin-turbo V8 into an executive saloon. With 4MATIC all-wheel drive and a drift mode that disabled the front axle, it was the ultimate sleeper — devastatingly fast and completely inconspicuous."
+  },
+  {
+    "brand": "BMW", "model": "M2 Competition F87", "country": "Germany", "generation": "F87",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.2, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 2018, "to_year": 2021,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/BMW_M3_E46_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg/1280px-BMW_M3_E46_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg",
+    "description": "The M2 Competition used the S55 engine from the F80 M3/M4, making it the most over-engineered compact BMW of its generation. Many consider it the last true driver's BMW — small, light, rear-wheel drive."
+  },
+  {
+    "brand": "BMW", "model": "M4 G82 Competition", "country": "Germany", "generation": "G82",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.8, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 2021, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/BMW_M3_E46_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg/1280px-BMW_M3_E46_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg",
+    "description": "The G82 M4 Competition divided opinion with its enormous kidney grille but unified it with its S58 twin-turbo inline-six producing 510hp. It outperformed every previous M4 on track while provoking strong feelings on the road."
+  },
+  {
+    "brand": "Volkswagen", "model": "Golf R32 Mk4", "country": "Germany", "generation": "Mk4",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 6.6, "body_style": "Hatchback", "car_class": "Hot Hatch",
+    "from_year": 2002, "to_year": 2004,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Volkswagen_Golf_GTI_Mk7_%2814358981929%29.jpg/1280px-Volkswagen_Golf_GTI_Mk7_%2814358981929%29.jpg",
+    "description": "The R32 put a narrow-angle VR6 engine into the Golf for the first time, paired with Haldex AWD. Its baritone exhaust note and all-weather grip made it the definitive Golf for those who didn't need maximum performance."
+  },
+  {
+    "brand": "Ferrari", "model": "SF90 Stradale", "country": "Italy", "generation": "SF90",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 2.5, "body_style": "Coupe", "car_class": "Hypercar",
+    "from_year": 2019, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ferrari_SF90_Stradale_--_2019_Geneva_Motor_Show.jpg/1280px-Ferrari_SF90_Stradale_--_2019_Geneva_Motor_Show.jpg",
+    "description": "The SF90 Stradale is Ferrari's first series-production hybrid, combining a twin-turbo V8 with three electric motors for 986hp total. It lapped Fiorano faster than the LaFerrari and every Formula 1 car from 2004."
+  },
+  {
+    "brand": "Ferrari", "model": "296 GTB", "country": "Italy", "generation": "296",
+    "cylinders": 6, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 2.9, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2021, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Pagani_Zonda_F_Roadster_2.jpg/1280px-Pagani_Zonda_F_Roadster_2.jpg",
+    "description": "The 296 GTB introduced a new V6 engine to Ferrari's lineup — the first six-cylinder road Ferrari since the Dino. Its plug-in hybrid system delivers 819hp total in a mid-engine package that redefines the entry-level Ferrari."
+  },
+  {
+    "brand": "Ferrari", "model": "812 Competizione", "country": "Italy", "generation": "812",
+    "cylinders": 12, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 2.85, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2021, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Pagani_Zonda_F_Roadster_2.jpg/1280px-Pagani_Zonda_F_Roadster_2.jpg",
+    "description": "The 812 Competizione represents the pinnacle of Ferrari's naturally aspirated front-engined V12 tradition. Its 6.5-litre engine revs to 9,500 rpm and produces 830hp — the most powerful naturally aspirated road car engine ever."
+  },
+  {
+    "brand": "Ferrari", "model": "Dino 246 GT", "country": "Italy", "generation": "Dino",
+    "cylinders": 6, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 7.1, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1969, "to_year": 1974,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Dino_246GT.jpg/1280px-Dino_246GT.jpg",
+    "description": "The Dino 246 GT is Ferrari's most elegant small sports car. Sold without the Ferrari badge (named after Enzo's son), its 2.4-litre V6 and Pininfarina design made it one of the most beautiful cars of the 1970s."
+  },
+  {
+    "brand": "Lamborghini", "model": "Sián FKP 37", "country": "Italy", "generation": "Sián",
+    "cylinders": 12, "engine_position": "Mid", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 2.8, "body_style": "Coupe", "car_class": "Hypercar",
+    "from_year": 2020, "to_year": 2021,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Lamborghini_Miura_P400_S_%281969%29.jpg/1280px-Lamborghini_Miura_P400_S_%281969%29.jpg",
+    "description": "The Sián FKP 37 was Lamborghini's first hybrid, using a supercapacitor system rather than a battery. Just 63 were built. Its naturally aspirated V12 and Fluo Capsule body was a visual manifesto for future Lamborghinis."
+  },
+  {
+    "brand": "Lamborghini", "model": "Espada", "country": "Italy", "generation": "Series III",
+    "cylinders": 12, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 6.5, "body_style": "Coupe", "car_class": "GT",
+    "from_year": 1968, "to_year": 1978,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Lamborghini_Miura_P400_S_%281969%29.jpg/1280px-Lamborghini_Miura_P400_S_%281969%29.jpg",
+    "description": "The Espada was Lamborghini's four-seat grand tourer — a true 2+2 with a V12 engine up front. Its Bertone styling was bold and futuristic for 1968. Over 1,200 were built, making it the most produced classic Lamborghini."
+  },
+  {
+    "brand": "Koenigsegg", "model": "CCX", "country": "Sweden", "generation": "CC",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.2, "body_style": "Coupe", "car_class": "Hypercar",
+    "from_year": 2006, "to_year": 2010,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Koenigsegg_Jesko_-_Geneva_2019_-_01.jpg/1280px-Koenigsegg_Jesko_-_Geneva_2019_-_01.jpg",
+    "description": "The CCX was the first Koenigsegg designed to meet US regulations. Its twin-supercharged Ford-based V8 produced 806hp on E85 ethanol. Jeremy Clarkson nearly crashed his Top Gear test car due to its brutal oversteer."
+  },
+  {
+    "brand": "Lotus", "model": "Esprit Turbo", "country": "UK", "generation": "S3",
+    "cylinders": 4, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.6, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1980, "to_year": 1987,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Lotus_Elise_S3.jpg/1280px-Lotus_Elise_S3.jpg",
+    "description": "The Esprit Turbo drove James Bond underwater in The Spy Who Loved Me. Its turbocharged 2.2-litre four-cylinder in a mid-engine wedge body gave it supercar performance. Giugiaro's design remains stunning 45 years on."
+  },
+  {
+    "brand": "Lotus", "model": "Emira V6", "country": "UK", "generation": "Emira",
+    "cylinders": 6, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.3, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 2022, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Lotus_Elise_S3.jpg/1280px-Lotus_Elise_S3.jpg",
+    "description": "The Emira is the last petrol Lotus, and possibly the best. Its supercharged Toyota V6 and mid-engine layout continue the Lotus tradition of exceptional handling in a car that is genuinely beautiful for the first time."
+  },
+  {
+    "brand": "Ariel", "model": "Atom 500", "country": "UK", "generation": "Atom 3",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 2.3, "body_style": "Roadster", "car_class": "Supercar",
+    "from_year": 2010, "to_year": 2015,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Lotus_Elise_S3.jpg/1280px-Lotus_Elise_S3.jpg",
+    "description": "The Ariel Atom 500 V8 was the fastest-accelerating road-legal car in the world when launched. With 500hp in a 550kg car — no bodywork, exposed suspension, direct connection to the road — it was a helmet-required experience."
+  },
+  {
+    "brand": "Noble", "model": "M600", "country": "UK", "generation": "M600",
+    "cylinders": 6, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.0, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2010, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Lotus_Elise_S3.jpg/1280px-Lotus_Elise_S3.jpg",
+    "description": "The Noble M600 is a hand-built British supercar from Leicestershire producing 650hp from a twin-turbocharged Volvo-derived V6. No traction control, no stability control — just pure driver-focused speed."
+  },
+  {
+    "brand": "Ferrari", "model": "365 GTB/4 Daytona", "country": "Italy", "generation": "Daytona",
+    "cylinders": 12, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.4, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 1968, "to_year": 1973,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Pagani_Zonda_F_Roadster_2.jpg/1280px-Pagani_Zonda_F_Roadster_2.jpg",
+    "description": "The Daytona was named to commemorate Ferrari's 1-2-3 finish at the 1967 Daytona 24 Hours. Its quad-cam 4.4-litre V12 and Pininfarina body made it the definitive grand tourer of the early 1970s — and allegedly 174 mph fast."
+  },
+  {
+    "brand": "Ferrari", "model": "456 GT", "country": "Italy", "generation": "456",
+    "cylinders": 12, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.2, "body_style": "Coupe", "car_class": "GT",
+    "from_year": 1992, "to_year": 2003,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Pagani_Zonda_F_Roadster_2.jpg/1280px-Pagani_Zonda_F_Roadster_2.jpg",
+    "description": "The 456 GT was Ferrari's return to the front-engined 2+2 grand tourer formula. Its 5.5-litre V12, Pininfarina body, and genuine back seats made it the choice for those who wanted Ferrari ownership with practicality."
+  },
+  {
+    "brand": "Bentley", "model": "Continental GT Speed", "country": "UK", "generation": "Mk1",
+    "cylinders": 12, "engine_position": "Front", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 4.5, "body_style": "Coupe", "car_class": "GT",
+    "from_year": 2007, "to_year": 2011,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Aston_Martin_DB9_--_2012_DC.jpg/1280px-Aston_Martin_DB9_--_2012_DC.jpg",
+    "description": "The Continental GT Speed made Bentley's fastest road car accessible to those who wanted genuine grand touring with 600hp from the W12. It proved that luxury and performance were no longer mutually exclusive."
+  },
+  {
+    "brand": "Rolls-Royce", "model": "Silver Ghost", "country": "UK", "generation": "Silver Ghost",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 18.0, "body_style": "Sedan", "car_class": "Classic",
+    "from_year": 1906, "to_year": 1926,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Aston_Martin_DB9_--_2012_DC.jpg/1280px-Aston_Martin_DB9_--_2012_DC.jpg",
+    "description": "The Silver Ghost was so quiet and smooth at launch that Autocar described it as a ghost. Rolls-Royce drove one between London and Glasgow 27 times without a mechanical failure to prove its reliability. The car that created the legend."
+  },
+  {
+    "brand": "Alfa Romeo", "model": "GTV 916", "country": "Italy", "generation": "916",
+    "cylinders": 6, "engine_position": "Front", "drivetrain": "FF", "drivetrain_simple": "FWD",
+    "zero_to_sixty": 6.7, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1994, "to_year": 2005,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Alfa_Romeo_GTV_916.jpg/1280px-Alfa_Romeo_GTV_916.jpg",
+    "description": "The 916 GTV was styled by Pininfarina and powered by a Busso-designed V6. Despite front-wheel drive, its 3.0 V6 variant produced handling drama that made it one of the most characterful Alfas of the modern era."
+  },
+  {
+    "brand": "Alfa Romeo", "model": "33 Stradale", "country": "Italy", "generation": "33 Stradale",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.5, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 1967, "to_year": 1969,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Alfa_Romeo_8C_Competizione_%28Paris_Motor_Show%29.jpg/1280px-Alfa_Romeo_8C_Competizione_%28Paris_Motor_Show%29.jpg",
+    "description": "Just 18 examples of the 33 Stradale were built, making it one of the rarest cars in the world. Designed by Franco Scaglione, it is considered one of the most beautiful cars ever made and inspired the Alfa 4C decades later."
+  },
+  {
+    "brand": "Honda", "model": "Beat", "country": "Japan", "generation": "PP1",
+    "cylinders": 3, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 9.5, "body_style": "Convertible", "car_class": "Sports",
+    "from_year": 1991, "to_year": 1996,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/2023_Honda_Civic_Type_R_in_Championship_White%2C_front_8.12.22.jpg/1280px-2023_Honda_Civic_Type_R_in_Championship_White%2C_front_8.12.22.jpg",
+    "description": "The Honda Beat was the final car personally approved by Soichiro Honda before his death. Its 660cc mid-mounted three-cylinder engine revved to 8,100 rpm in a roadster weighing just 760kg — pure kei car joy."
+  },
+  {
+    "brand": "Subaru", "model": "BRZ", "country": "Japan", "generation": "ZC6",
+    "cylinders": 4, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 6.2, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 2012, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/2013_Subaru_Impreza_WRX_STI_%28GJ%29_sedan_%282013-11-14%29_01.jpg/1280px-2013_Subaru_Impreza_WRX_STI_%28GJ%29_sedan_%282013-11-14%29_01.jpg",
+    "description": "The BRZ is the Subaru version of the Toyota 86, sharing its horizontally-opposed four-cylinder engine. Despite modest power, its 50/50 weight distribution and rear-wheel drive created one of the most involving affordable sports cars."
+  },
+  {
+    "brand": "Jaguar", "model": "F-Type R", "country": "UK", "generation": "X152",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.9, "body_style": "Convertible", "car_class": "Sports",
+    "from_year": 2012, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Jaguar_E-Type_2014_Mille_Miglia_%2814258950716%29.jpg/1280px-Jaguar_E-Type_2014_Mille_Miglia_%2814258950716%29.jpg",
+    "description": "The F-Type R is Jaguar's most exciting sports car since the E-Type. Its supercharged 5.0-litre V8 produces 550hp and a crackle-and-pop exhaust that draws crowds. The convertible with the roof down is one of motoring's great experiences."
+  },
+  {
+    "brand": "Jaguar", "model": "XKR-S", "country": "UK", "generation": "X150",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.2, "body_style": "Coupe", "car_class": "GT",
+    "from_year": 2011, "to_year": 2014,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Jaguar_E-Type_2014_Mille_Miglia_%2814258950716%29.jpg/1280px-Jaguar_E-Type_2014_Mille_Miglia_%2814258950716%29.jpg",
+    "description": "The XKR-S was Jaguar's fastest production car when launched — 186 mph from a supercharged 5.0 V8. Its aerodynamic body kit and carbon fibre trim made the grand tourer aggressive without losing Jaguar elegance."
+  },
+  {
+    "brand": "Audi", "model": "R8 V10 Plus", "country": "Germany", "generation": "Typ 4S",
+    "cylinders": 10, "engine_position": "Mid", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 3.2, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2015, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Audi_R8_V10_Plus_coupe_2015_IMG_0164.jpg/1280px-Audi_R8_V10_Plus_coupe_2015_IMG_0164.jpg",
+    "description": "The R8 V10 Plus is the most powerful naturally aspirated Audi ever built. Its 610hp 5.2-litre V10 — shared with the Lamborghini Huracán — screams to 8,700 rpm. Quattro AWD makes it devastatingly fast in all conditions."
+  },
+  {
+    "brand": "BMW", "model": "507 Roadster", "country": "Germany", "generation": "507",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 8.8, "body_style": "Convertible", "car_class": "Classic",
+    "from_year": 1956, "to_year": 1959,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/BMW_M3_E46_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg/1280px-BMW_M3_E46_-_Flickr_-_Alexandre_Pr%C3%A9vot_%281%29.jpg",
+    "description": "The 507 Roadster was so beautiful it nearly bankrupted BMW — too expensive to produce at its retail price. Elvis Presley owned two. Just 252 were made and it remains the most coveted pre-war styled BMW."
+  },
+  {
+    "brand": "Cadillac", "model": "CTS-V Wagon", "country": "USA", "generation": "Gen2",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.9, "body_style": "Wagon", "car_class": "Sports",
+    "from_year": 2010, "to_year": 2014,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Mercedes_C63_AMG_%28W204%29_1.JPG/1280px-Chervrolet_CTS-V_--_2012_DC.jpg",
+    "description": "The CTS-V Wagon put a supercharged 6.2-litre LS9 V8 from the Corvette ZR1 into a family estate. 556hp, rear-wheel drive, a manual option, and room for the kids. The world's greatest practical performance car."
+  },
+  {
+    "brand": "Chrysler", "model": "Viper GTS-R", "country": "USA", "generation": "Gen II",
+    "cylinders": 10, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.0, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 1996, "to_year": 2002,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Dodge_Viper_SRT10_%28Gen._II%29_--_2012_DC.jpg/1280px-Dodge_Viper_SRT10_%28Gen._II%29_--_2012_DC.jpg",
+    "description": "The Viper GTS coupe gave the roadster formula a fixed roof and rear window, transforming it into a proper GT racer. It won the GT2 class at Le Mans in 1998, proving American engineering could beat Europe on its home turf."
+  },
+  {
+    "brand": "Pontiac", "model": "Firebird Trans Am", "country": "USA", "generation": "SD-455",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 5.4, "body_style": "Coupe", "car_class": "Muscle",
+    "from_year": 1969, "to_year": 2002,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/2015_Dodge_Challenger_SRT_Hellcat.jpg/1280px-2015_Dodge_Challenger_SRT_Hellcat.jpg",
+    "description": "The Firebird Trans Am was immortalised by Burt Reynolds in Smokey and the Bandit. The 1973 Super Duty 455 version produced true muscle car performance. The iconic screaming chicken hood decal became a cultural symbol."
+  },
+  {
+    "brand": "Ferrari", "model": "308 GTB", "country": "Italy", "generation": "308",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 7.0, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 1975, "to_year": 1985,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Pagani_Zonda_F_Roadster_2.jpg/1280px-Pagani_Zonda_F_Roadster_2.jpg",
+    "description": "The 308 GTB made Ferrari's mid-engine formula accessible for the first time. Tom Selleck's Magnum P.I. made the Targa version famous to an entire generation. Its Pininfarina body remains one of Ferrari's finest."
+  },
+  {
+    "brand": "Ferrari", "model": "430 Scuderia", "country": "Italy", "generation": "F430",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.6, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2007, "to_year": 2009,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Pagani_Zonda_F_Roadster_2.jpg/1280px-Pagani_Zonda_F_Roadster_2.jpg",
+    "description": "The 430 Scuderia was the track-focused F430, developed with Michael Schumacher. 510hp from a naturally aspirated 4.3-litre V8, 100kg lighter than the standard car, and with Ferrari's E-Diff3 — the benchmark of its era."
+  },
+  {
+    "brand": "Ferrari", "model": "F355 Berlinetta", "country": "Italy", "generation": "F355",
+    "cylinders": 8, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.7, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 1994, "to_year": 1999,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Pagani_Zonda_F_Roadster_2.jpg/1280px-Pagani_Zonda_F_Roadster_2.jpg",
+    "description": "The F355 is considered by many the most satisfying Ferrari to drive. Its naturally aspirated 3.5-litre V8 revved to 8,500 rpm and produced a spine-tingling exhaust note. Jeremy Clarkson called it the best car in the world."
+  },
+  {
+    "brand": "Audi", "model": "RS6 Avant C8", "country": "Germany", "generation": "C8",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 3.6, "body_style": "Wagon", "car_class": "Sports",
+    "from_year": 2019, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Audi_R8_V10_Plus_coupe_2015_IMG_0164.jpg/1280px-Audi_R8_V10_Plus_coupe_2015_IMG_0164.jpg",
+    "description": "The RS6 Avant C8 is the definitive Q-car — 600hp from a twin-turbo V8 in a practical estate that can carry four adults and their luggage to 0-60 in 3.6 seconds. The most sophisticated sleeper in automotive history."
+  },
+  {
+    "brand": "Audi", "model": "RS4 Avant B7", "country": "Germany", "generation": "B7",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "AWD", "drivetrain_simple": "AWD",
+    "zero_to_sixty": 4.9, "body_style": "Wagon", "car_class": "Sports",
+    "from_year": 2006, "to_year": 2008,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Audi_R8_V10_Plus_coupe_2015_IMG_0164.jpg/1280px-Audi_R8_V10_Plus_coupe_2015_IMG_0164.jpg",
+    "description": "The B7 RS4 Avant used a naturally aspirated 4.2-litre V8 revving to 8,250 rpm in a practical estate. Combined with Quattro AWD, it was the ultimate family car for those who refused to compromise on driving enjoyment."
+  },
+  {
+    "brand": "Mercedes-Benz", "model": "C63 AMG Black Series", "country": "Germany", "generation": "W204",
+    "cylinders": 8, "engine_position": "Front", "drivetrain": "FR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 4.0, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2011, "to_year": 2012,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Mercedes_C63_AMG_%28W204%29_1.JPG/1280px-Mercedes_C63_AMG_%28W204%29_1.JPG",
+    "description": "The C63 AMG Black Series was the most extreme version of the W204 — flared arches, fixed rear spoiler, and a 6.3-litre V8 producing 510hp. Only 1,000 were made and none left the factory with any luxury equipment."
+  },
+  {
+    "brand": "Volkswagen", "model": "Golf GTI Mk2", "country": "Germany", "generation": "Mk2",
+    "cylinders": 4, "engine_position": "Front", "drivetrain": "FF", "drivetrain_simple": "FWD",
+    "zero_to_sixty": 8.3, "body_style": "Hatchback", "car_class": "Hot Hatch",
+    "from_year": 1983, "to_year": 1992,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Volkswagen_Golf_GTI_Mk7_%2814358981929%29.jpg/1280px-Volkswagen_Golf_GTI_Mk7_%2814358981929%29.jpg",
+    "description": "The Mk2 GTI grew the original's formula into a more complete car. Its 16-valve version produced 139hp — genuinely quick for 1986 — and established the hot hatch as a legitimate sporting choice over a sports car."
+  },
+  {
+    "brand": "SEAT", "model": "Leon Cupra R", "country": "Spain", "generation": "Mk1",
+    "cylinders": 4, "engine_position": "Front", "drivetrain": "FF", "drivetrain_simple": "FWD",
+    "zero_to_sixty": 6.0, "body_style": "Hatchback", "car_class": "Hot Hatch",
+    "from_year": 2003, "to_year": 2006,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Volkswagen_Golf_GTI_Mk7_%2814358981929%29.jpg/1280px-Volkswagen_Golf_GTI_Mk7_%2814358981929%29.jpg",
+    "description": "The Leon Cupra R broke the Nürburgring front-wheel drive lap record in 2003. Its 209hp turbocharged five-cylinder and Torsen limited-slip differential made it the forgotten hot hatch hero of its era."
+  },
+  {
+    "brand": "Peugeot", "model": "205 GTI 1.9", "country": "France", "generation": "205",
+    "cylinders": 4, "engine_position": "Front", "drivetrain": "FF", "drivetrain_simple": "FWD",
+    "zero_to_sixty": 8.5, "body_style": "Hatchback", "car_class": "Hot Hatch",
+    "from_year": 1986, "to_year": 1994,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Renault_M%C3%A9gane_RS_Trophy-R%2C_Goodwood_Festival_of_Speed_%282019%29_%2848011555738%29.jpg/1280px-Renault_M%C3%A9gane_RS_Trophy-R%2C_Goodwood_Festival_of_Speed_%282019%29_%2848011555738%29.jpg",
+    "description": "The 205 GTI 1.9 is considered the finest hot hatch ever made. Its perfect weight distribution, communicative steering, and lively tail made it endlessly entertaining. Every journalist who drives one 30 years later still smiles."
+  },
+  {
+    "brand": "Peugeot", "model": "RCZ R", "country": "France", "generation": "RCZ",
+    "cylinders": 4, "engine_position": "Front", "drivetrain": "FF", "drivetrain_simple": "FWD",
+    "zero_to_sixty": 5.9, "body_style": "Coupe", "car_class": "Sports",
+    "from_year": 2013, "to_year": 2015,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Renault_M%C3%A9gane_RS_Trophy-R%2C_Goodwood_Festival_of_Speed_%282019%29_%2848011555738%29.jpg/1280px-Renault_M%C3%A9gane_RS_Trophy-R%2C_Goodwood_Festival_of_Speed_%282019%29_%2848011555738%29.jpg",
+    "description": "The RCZ R was the most powerful production Peugeot road car ever made at 270hp from a 1.6-litre turbo. Its twin-bubble glass roof and coupe body disguised its hot hatch DNA. A rare French performance coupe that still surprises."
+  },
+  {
+    "brand": "KTM", "model": "X-Bow GT4", "country": "Austria", "generation": "GT4",
+    "cylinders": 4, "engine_position": "Mid", "drivetrain": "MR", "drivetrain_simple": "RWD",
+    "zero_to_sixty": 3.9, "body_style": "Coupe", "car_class": "Supercar",
+    "from_year": 2016, "to_year": null,
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Lotus_Elise_S3.jpg/1280px-Lotus_Elise_S3.jpg",
+    "description": "The KTM X-Bow GT4 gave the open-cockpit concept a carbon fibre roof and windscreen. Its turbocharged Audi four-cylinder in a 730kg carbon fibre monocoque makes it quicker on track than cars with three times the horsepower."
+  }
+]
