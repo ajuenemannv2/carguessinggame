@@ -15,13 +15,13 @@ export default function Header({ onStats, onHelp, onLeaderboard, onAuth }: Props
     'live p-2 rounded-md text-muted-foreground hover:text-foreground transition-colors';
 
   return (
-    <header className="carbon-strip border-b border-border/70">
+    <header className="bg-card border-b border-border/70">
       <div className="max-w-lg mx-auto flex items-center justify-between px-3 py-2.5">
         <button onClick={onHelp} className={btn} aria-label="How to play">
           <HelpCircle className="w-5 h-5" />
         </button>
 
-        <h1 className="idle-drift-slow text-base sm:text-lg">
+        <h1 className="idle-drift-slow text-lg sm:text-xl">
           <Wordmark />
         </h1>
 
@@ -37,8 +37,6 @@ export default function Header({ onStats, onHelp, onLeaderboard, onAuth }: Props
           </button>
         </div>
       </div>
-      {/* night-road horizon */}
-      <div className="touge-line" aria-hidden="true" />
     </header>
   );
 }

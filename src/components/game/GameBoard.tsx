@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CarRow, CarGuess, DailyGameState } from '@/types/car';
 import {
   MAX_GUESSES,
@@ -9,7 +9,7 @@ import {
   saveGameState,
   todayKey,
 } from '@/services/game';
-import { recordResult, syncResult } from '@/services/stats';
+import { alreadyRecorded, recordResult, syncResult } from '@/services/stats';
 import GuessRow from './GuessRow';
 import GuessInput from './GuessInput';
 import TachCounter from './TachCounter';
@@ -29,6 +29,10 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
   const [showResult, setShowResult] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lastAnimated, setLastAnimated] = useState<string | null>(null);
+  // The puzzle's date, fixed at load — if the tab lives past midnight, saves
+  // and stats stay keyed to the puzzle actually on the board.
+  const puzzleDay = useRef(todayKey());
+  const resultTimer = useRef<number | undefined>(undefined);
 
   // Load daily car + car list, restore saved progress
   useEffect(() => {
@@ -53,6 +57,28 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
 
   const guessedIds = useMemo(() => new Set(guesses.map((g) => g.car.id)), [guesses]);
 
+  // Hidden tester shortcut (6 clicks on the wordmark's C): replay today's
+  // car. Refused until the day's first run is finished — otherwise an
+  // unfinished run could be abandoned for free feedback and a loss could
+  // never land. After that first finish, stats are locked for the day.
+  useEffect(() => {
+    const reset = () => {
+      if (!finished && !alreadyRecorded(puzzleDay.current)) return;
+      window.clearTimeout(resultTimer.current);
+      setGuesses([]);
+      setFinished(false);
+      setWon(false);
+      setShowResult(false);
+      setLastAnimated(null);
+      saveGameState({ date: puzzleDay.current, guessIds: [], won: false, finished: false });
+    };
+    window.addEventListener('cartexto-replay', reset);
+    return () => window.removeEventListener('cartexto-replay', reset);
+  }, [finished]);
+
+  // Don't let a pending result-modal timer outlive the board
+  useEffect(() => () => window.clearTimeout(resultTimer.current), []);
+
   const handleGuess = (car: CarRow) => {
     if (!target || finished || guessedIds.has(car.id)) return;
     const feedback = compareGuess(car, target);
@@ -65,8 +91,9 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
     setWon(isWin);
     setFinished(isDone);
 
+    const day = puzzleDay.current;
     const state: DailyGameState = {
-      date: todayKey(),
+      date: day,
       guessIds: next.map((g) => g.car.id),
       won: isWin,
       finished: isDone,
@@ -74,11 +101,17 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
     saveGameState(state);
 
     if (isDone) {
-      recordResult(todayKey(), isWin, next.length);
-      onStatsChanged();
-      syncResult(todayKey(), isWin, next.length).catch(() => {});
-      // Let the tiles flip before the verdict
-      setTimeout(() => setShowResult(true), 950);
+      // Only the day's first finish counts — replays (via the hidden
+      // wordmark shortcut) never touch local stats or the server. If the
+      // clock rolled past midnight while this puzzle was open, record
+      // nothing: the result belongs to a day that's over.
+      if (day === todayKey() && !alreadyRecorded(day)) {
+        recordResult(day, isWin, next.length);
+        onStatsChanged();
+        syncResult(day, isWin, next.length).catch(() => {});
+      }
+      // Let the tiles light before the verdict
+      resultTimer.current = window.setTimeout(() => setShowResult(true), 950);
     }
   };
 
@@ -128,8 +161,12 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
               {Array.from({ length: 6 }).map((_, j) => (
                 <div
                   key={j}
-                  className="slot-breathe rounded-md min-h-[3.4rem] border border-border/50 bg-card/40"
-                  style={{ animationDelay: `${(i * 6 + j) * 40}ms, ${(i * 5 + j) * 300}ms` }}
+                  className="slot-breathe chunk rounded-md min-h-[3.4rem] bg-card"
+                  style={{
+                    // entrance staggers in order; breathing phase is hashed so
+                    // neighbours never drift in step
+                    animationDelay: `${(i * 6 + j) * 40}ms, -${((((i * 7 + j * 13) % 17) / 17) * 7).toFixed(2)}s`,
+                  }}
                 />
               ))}
             </div>

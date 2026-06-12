@@ -131,5 +131,5 @@ export function buildShareText(guesses: GuessFeedback[], won: boolean, streak = 
   const flavor = won ? WIN_FLAVOR[guesses.length - 1] ?? '' : LOSS_FLAVOR;
   const streakLine = won && streak >= 2 ? `\n🔥 ${streak}-day streak` : '';
   const site = typeof window !== 'undefined' ? `\n🏁 ${window.location.origin}` : '';
-  return `Wheels of Fortune ${todayKey()} ${n}/${MAX_GUESSES}\n\n${rows}\n\n${flavor}${streakLine}${site}`;
+  return `Cartexto ${todayKey()} ${n}/${MAX_GUESSES}\n\n${rows}\n\n${flavor}${streakLine}${site}`;
 }

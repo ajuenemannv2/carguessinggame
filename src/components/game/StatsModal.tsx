@@ -1,11 +1,49 @@
 import type { PlayerStats } from '@/types/car';
 import { X } from 'lucide-react';
 
-function Stat({ label, value }: { label: string; value: string | number }) {
+/* One readout in the cluster: glowing amber numeral on a dark inset face */
+function Gauge({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="flex flex-col items-center gap-1">
-      <span className="odo-roll font-mono-dash text-2xl font-bold text-foreground">{value}</span>
-      <span className="text-[10px] uppercase tracking-widest text-muted-foreground text-center">{label}</span>
+    <div className="flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background/70 px-1 py-3">
+      <span className="odo-roll font-mono-dash text-2xl font-bold text-primary halate">{value}</span>
+      <span className="text-[9px] uppercase tracking-[0.18em] text-muted-foreground text-center leading-tight">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+const SEGMENTS = 14;
+
+/* Segmented LED bar, lit left-to-right like a boost gauge */
+function LedBar({ guess, count, max }: { guess: number; count: number; max: number }) {
+  const lit = count > 0 ? Math.max(1, Math.round((count / max) * SEGMENTS)) : 0;
+  return (
+    <div className="flex items-center gap-2">
+      <span className="font-mono-dash text-xs text-muted-foreground w-3">{guess}</span>
+      <div className="flex-1 flex gap-[3px]">
+        {Array.from({ length: SEGMENTS }, (_, s) => (
+          <div
+            key={s}
+            className="h-4 flex-1 rounded-[2px]"
+            style={
+              s < lit
+                ? {
+                    background: 'hsl(var(--primary))',
+                    boxShadow: '0 0 6px hsl(var(--primary) / 0.35)',
+                  }
+                : { background: 'hsl(var(--secondary))' }
+            }
+          />
+        ))}
+      </div>
+      <span
+        className={`font-mono-dash text-xs w-6 text-right ${
+          count > 0 ? 'text-foreground' : 'text-muted-foreground'
+        }`}
+      >
+        {count}
+      </span>
     </div>
   );
 }
@@ -30,36 +68,28 @@ export default function StatsModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-5">
-          <h2 className="font-display text-lg">Your stats</h2>
+          <h2 className="flex items-center gap-2.5 font-display text-sm uppercase tracking-[0.22em] text-foreground">
+            <span className="w-1.5 h-3.5 rounded-[2px] bg-primary halate" aria-hidden="true" />
+            Stats
+          </h2>
           <button onClick={onClose} aria-label="Close" className="text-muted-foreground p-1">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="grid grid-cols-4 gap-2 mb-6">
-          <Stat label="Played" value={stats.played} />
-          <Stat label="Win %" value={winPct} />
-          <Stat label="Streak" value={stats.currentStreak} />
-          <Stat label="Best streak" value={stats.maxStreak} />
+          <Gauge label="Played" value={stats.played} />
+          <Gauge label="Win %" value={winPct} />
+          <Gauge label="Streak" value={stats.currentStreak} />
+          <Gauge label="Best" value={stats.maxStreak} />
         </div>
 
-        <h3 className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2">Guess distribution</h3>
-        <div className="space-y-1.5">
+        <h3 className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2.5">
+          Guesses to solve
+        </h3>
+        <div className="space-y-2">
           {stats.guessDistribution.map((n, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <span className="font-mono-dash text-xs text-muted-foreground w-3">{i + 1}</span>
-              <div className="flex-1 h-5 rounded-sm bg-secondary overflow-hidden">
-                <div
-                  className="h-full rounded-sm flex items-center justify-end px-1.5 transition-all"
-                  style={{
-                    width: `${Math.max(8, (n / maxDist) * 100)}%`,
-                    background: n > 0 ? 'hsl(var(--primary))' : 'transparent',
-                  }}
-                >
-                  {n > 0 && <span className="font-mono-dash text-[10px] font-bold text-primary-foreground">{n}</span>}
-                </div>
-              </div>
-            </div>
+            <LedBar key={i} guess={i + 1} count={n} max={maxDist} />
           ))}
         </div>
       </div>

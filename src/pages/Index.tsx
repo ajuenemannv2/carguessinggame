@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 
-const CRT_KEY = 'wof_crt';
 import Header from '@/components/layout/Header';
 import AdSlot from '@/components/layout/AdSlot';
 import GameBoard from '@/components/game/GameBoard';
@@ -18,14 +17,6 @@ export default function Index() {
   const [showBoard, setShowBoard] = useState(false);
   const [showAuth, setShowAuth] = useState(false);
   const [showHelp, setShowHelp] = useState(() => !localStorage.getItem(HELP_SEEN_KEY));
-  const [crt, setCrt] = useState(() => localStorage.getItem(CRT_KEY) !== 'off');
-
-  const toggleCrt = useCallback(() => {
-    setCrt((v) => {
-      localStorage.setItem(CRT_KEY, v ? 'off' : 'on');
-      return !v;
-    });
-  }, []);
 
   const closeHelp = useCallback(() => {
     localStorage.setItem(HELP_SEEN_KEY, '1');
@@ -33,7 +24,7 @@ export default function Index() {
   }, []);
 
   return (
-    <div className={`min-h-dvh flex flex-col ${crt ? 'crt' : ''}`}>
+    <div className="min-h-dvh flex flex-col">
       <Header
         onStats={() => setShowStats(true)}
         onHelp={() => setShowHelp(true)}
@@ -52,20 +43,10 @@ export default function Index() {
         <AdSlot variant="rect" slot={import.meta.env.VITE_AD_SLOT_BOTTOM} className="mt-2" />
       </main>
 
-      <footer className="py-4 flex items-center justify-center gap-3">
+      <footer className="py-4 flex items-center justify-center">
         <p className="text-[10px] uppercase tracking-widest text-muted-foreground/60">
           A new mystery car every day
         </p>
-        <button
-          onClick={toggleCrt}
-          aria-pressed={crt}
-          title="Toggle CRT filter"
-          className={`live font-mono-dash text-[9px] uppercase tracking-widest border rounded px-1.5 py-0.5 transition-colors ${
-            crt ? 'border-primary/50 text-primary/80' : 'border-border text-muted-foreground/50'
-          }`}
-        >
-          CRT
-        </button>
       </footer>
 
       <StatsModal open={showStats} stats={stats} onClose={() => setShowStats(false)} />

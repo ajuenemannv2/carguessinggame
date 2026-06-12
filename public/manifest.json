@@ -1,11 +1,11 @@
 {
-  "name": "CARTEXTO - Wheels of Fortune",
-  "short_name": "CARTEXTO",
-  "description": "A Tron-themed car guessing game with modern aesthetics and responsive gameplay.",
+  "name": "Cartexto — Daily Car Guessing Game",
+  "short_name": "Cartexto",
+  "description": "One mystery car a day, six guesses. Guess by brand, country, year, layout, cylinders and class.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#070d1a",
-  "theme_color": "#00f0ff",
+  "background_color": "#211f1c",
+  "theme_color": "#f5a623",
   "orientation": "portrait-primary",
   "icons": [
     {
