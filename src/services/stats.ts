@@ -27,6 +27,11 @@ function yesterdayOf(date: string): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+/** True once a result is recorded for this date — replays never re-record. */
+export function alreadyRecorded(date: string): boolean {
+  return loadStats().lastPlayed === date;
+}
+
 /** Record a finished game locally. Returns updated stats. */
 export function recordResult(date: string, won: boolean, guesses: number): PlayerStats {
   const s = loadStats();

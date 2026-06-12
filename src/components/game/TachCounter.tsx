@@ -20,7 +20,7 @@ export default function TachCounter({ used }: { used: number }) {
                 ? isRedline
                   ? 'hsl(0 72% 55%)'
                   : 'hsl(var(--primary))'
-                : 'hsl(240 4% 16%)',
+                : 'hsl(var(--tile-wrong))',
               boxShadow: lit ? `0 0 6px ${isRedline ? 'hsl(0 72% 55% / 0.5)' : 'hsl(var(--primary) / 0.4)'}` : 'none',
             }}
           />

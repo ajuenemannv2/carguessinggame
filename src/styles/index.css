@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Anton&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,32 +6,34 @@
 
 @layer base {
   :root {
-    /* Midnight Garage palette */
-    --background: 240 6% 4%;       /* #0a0a0c cabin black */
-    --foreground: 220 8% 92%;
-    --card: 240 5% 7%;
-    --card-foreground: 220 8% 92%;
-    --popover: 240 5% 7%;
-    --popover-foreground: 220 8% 92%;
-    --primary: 36 95% 55%;         /* racing amber */
-    --primary-foreground: 240 6% 4%;
-    --secondary: 240 4% 12%;
-    --secondary-foreground: 220 8% 92%;
-    --muted: 240 4% 14%;
-    --muted-foreground: 220 5% 55%;
-    --accent: 36 95% 55%;
-    --accent-foreground: 240 6% 4%;
+    /* Warm Dash palette — dark graphite with warmth, a dashboard after sundown */
+    --background: 28 8% 12%;
+    --foreground: 38 20% 90%;
+    --card: 28 8% 16%;
+    --card-foreground: 38 20% 90%;
+    --popover: 28 8% 16%;
+    --popover-foreground: 38 20% 90%;
+    --primary: 33 95% 55%;         /* racing amber */
+    --primary-foreground: 28 10% 10%;
+    --secondary: 28 7% 22%;
+    --secondary-foreground: 38 15% 85%;
+    --muted: 28 7% 21%;
+    --muted-foreground: 33 8% 58%;
+    --accent: 33 95% 55%;
+    --accent-foreground: 28 10% 10%;
     --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 4% 14%;
-    --input: 240 4% 14%;
-    --ring: 36 95% 55%;
+    --border: 28 7% 24%;
+    --input: 28 7% 24%;
+    --ring: 33 95% 55%;
     --radius: 0.625rem;
 
     /* Game tile states */
-    --tile-correct: 145 65% 42%;   /* dash green */
-    --tile-close: 36 95% 55%;      /* amber */
-    --tile-wrong: 240 4% 16%;      /* dead gauge */
+    --tile-correct: 145 55% 41%;   /* dash green */
+    --tile-close: 35 95% 53%;      /* amber */
+    --tile-wrong: 28 7% 23%;       /* unlit button face — a step lighter than the dash */
+    --tile-fg: 40 45% 97%;         /* text on lit tiles */
+    --tile-wrong-fg: 33 9% 66%;    /* legend on unlit tiles */
 
     /* Motion system — one vocabulary, used everywhere */
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* playful overshoot */
@@ -46,11 +48,10 @@
     @apply bg-background text-foreground antialiased overflow-x-hidden;
     font-family: 'Inter', system-ui, sans-serif;
     min-height: 100dvh;
-    /* Night-road horizon: faint amber glow low on the hill, cool dark above */
+    /* Simple warm ground: a touch more light up top, nothing fancy */
     background:
-      radial-gradient(ellipse 90% 40% at 50% 108%, hsl(28 70% 12% / 0.55) 0%, transparent 60%),
-      radial-gradient(ellipse 120% 80% at 50% -10%, hsl(240 6% 8%) 0%, hsl(240 6% 4%) 55%),
-      hsl(240 6% 4%);
+      radial-gradient(ellipse 110% 55% at 50% -12%, hsl(28 9% 15%) 0%, transparent 65%),
+      hsl(28 8% 12%);
   }
 
   ::selection {
@@ -68,56 +69,23 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* ------------------------------------------------------------------ */
-  /* CRT / night-film atmosphere (toggleable — class lives on app root)  */
-  /* ------------------------------------------------------------------ */
-
-  /* Film grain: animated SVG turbulence, barely there */
-  .crt::before {
-    content: '';
-    position: fixed;
-    inset: -8px;
-    z-index: 70;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain-shift 0.9s steps(3) infinite;
-  }
-  @keyframes grain-shift {
-    0%   { transform: translate(0, 0); }
-    33%  { transform: translate(-4px, 3px); }
-    66%  { transform: translate(3px, -4px); }
-    100% { transform: translate(0, 0); }
+  /* Raised-button relief — light lip on top, dark lip below, lifted off the
+     dash. Works on any tile colour. */
+  .chunk {
+    box-shadow:
+      inset 0 1px 0 hsl(40 30% 90% / 0.12),
+      inset 0 -2px 0 hsl(0 0% 0% / 0.35),
+      0 2px 4px hsl(0 0% 0% / 0.4),
+      0 3px 8px hsl(0 0% 0% / 0.22);
   }
 
-  /* Scanlines + vignette in one layer */
-  .crt::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 71;
-    pointer-events: none;
-    background:
-      repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 2px,
-        hsl(240 10% 2% / 0.13) 3px
-      ),
-      radial-gradient(ellipse 110% 95% at 50% 50%, transparent 62%, hsl(240 10% 2% / 0.5) 100%);
-  }
-
-  /* Halation: soft phosphor bloom on amber accents */
+  /* Soft amber halation on lit accents */
   .halate {
     text-shadow:
-      0 0 6px hsl(var(--primary) / 0.55),
-      0 0 18px hsl(var(--primary) / 0.25);
+      0 0 6px hsl(var(--primary) / 0.5),
+      0 0 16px hsl(var(--primary) / 0.22);
   }
-  .halate-white {
-    text-shadow:
-      0 0 5px hsl(0 0% 100% / 0.35),
-      0 0 16px hsl(0 0% 100% / 0.12);
-  }
+
 
   /* ------------------------------------------------------------------ */
   /* Motion system                                                       */
@@ -137,28 +105,57 @@
     will-change: transform;
   }
 
-  /* Hover/press life for interactive things */
+  /* Hover/press life for interactive things. Hover lift only where hover is
+     a real input — touch browsers make emulated :hover stick after a tap. */
   .live {
     transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-glide);
   }
-  .live:hover  { transform: translateY(-1px) rotate(-0.4deg) scale(1.015); }
+  @media (hover: hover) and (pointer: fine) {
+    .live:hover { transform: translateY(-1px) rotate(-0.4deg) scale(1.015); }
+  }
   .live:active { transform: translateY(0.5px) scale(0.97); }
 
-  /* Springy tile flip with overshoot pop — the money animation */
+  /* Toggle-button press — the money animation. The button sinks (lift
+     collapses into an inset), the colour toggles on at the bottom of the
+     press (see .tile-cap), then it springs back up lit. */
   .tile-reveal {
-    animation: tile-in 0.55s var(--ease-spring) both;
-    backface-visibility: hidden;
+    animation: btn-press 0.5s var(--ease-spring) backwards;
   }
-  @keyframes tile-in {
-    0%   { transform: rotateX(92deg) scale(0.9); opacity: 0; }
-    55%  { transform: rotateX(-14deg) scale(1.06); opacity: 1; }
-    78%  { transform: rotateX(6deg) scale(0.99); }
-    100% { transform: rotateX(0) scale(1); }
+  /* The pressed shadow list mirrors .chunk's structure (inset, inset, drop,
+     drop) so the browser can interpolate instead of jumping discretely. */
+  @keyframes btn-press {
+    0%   { transform: translateY(0) scale(1); }
+    32%  {
+      transform: translateY(2.5px) scale(0.96);
+      box-shadow:
+        inset 0 1px 0 hsl(40 30% 90% / 0),
+        inset 0 2px 5px hsl(0 0% 0% / 0.45),
+        0 0 0 hsl(0 0% 0% / 0),
+        0 0 0 hsl(0 0% 0% / 0);
+    }
+    62%  { transform: translateY(-1.5px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); }
   }
 
-  /* Correct tile celebrates: one bright phosphor flash, then a soft ember */
+  /* Unlit cap: covers the tile until the press bottoms out, then the
+     colour (and the backlit legend) toggles on. Delay is set inline to
+     match the tile's cascade slot. */
+  .tile-cap {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: hsl(var(--tile-wrong));
+    pointer-events: none;
+    animation: cap-off 0.5s linear both;
+  }
+  @keyframes cap-off {
+    0%, 36%  { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  /* Correct tile celebrates: one bright flash, then a soft ember */
   .tile-hit {
-    animation: tile-in 0.55s var(--ease-spring) both, hit-flash 0.9s var(--ease-glide) 0.45s both;
+    animation: btn-press 0.5s var(--ease-spring) backwards, hit-flash 0.9s var(--ease-glide) 0.45s both;
   }
   @keyframes hit-flash {
     0%   { box-shadow: 0 0 0 0 hsl(var(--tile-correct) / 0); filter: brightness(1); }
@@ -168,7 +165,7 @@
 
   /* Close tile: warm amber ember, quieter than a hit */
   .tile-warm {
-    animation: tile-in 0.55s var(--ease-spring) both, warm-glow 1s var(--ease-glide) 0.5s both;
+    animation: btn-press 0.5s var(--ease-spring) backwards, warm-glow 1s var(--ease-glide) 0.5s both;
   }
   @keyframes warm-glow {
     0%   { box-shadow: 0 0 0 0 hsl(var(--tile-close) / 0); }
@@ -185,13 +182,19 @@
     to   { transform: translateY(0); opacity: 1; }
   }
 
-  /* Empty slot: enters with the stagger, then breathes forever.
-     (One class because multiple classes setting `animation` don't merge.) */
+  /* Empty slot: enters with the stagger, then breathes forever. The entrance
+     is opacity-only — drift owns transform from t=0 (negative delay), so a
+     transform-based rise would never render. One class because multiple
+     classes setting `animation` don't merge. */
   .slot-breathe {
     animation:
-      rise 0.5s var(--ease-glide) both,
+      slot-fade 0.5s var(--ease-glide) both,
       drift 7s ease-in-out infinite alternate;
-    will-change: transform;
+    will-change: transform, opacity;
+  }
+  @keyframes slot-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
   }
 
   /* Redline pulse on last guess */
@@ -201,45 +204,6 @@
   @keyframes redline {
     0%, 100% { box-shadow: 0 0 0 0 hsl(0 72% 55% / 0); }
     50%      { box-shadow: 0 0 14px 1px hsl(0 72% 55% / 0.45); }
-  }
-
-  /* Corner sparkle (the old Cartexto wordmark twinkle, reborn) */
-  .sparkle {
-    animation: twinkle 2.8s ease-in-out infinite;
-    transform-origin: center;
-    will-change: transform, opacity;
-  }
-  @keyframes twinkle {
-    0%, 100% { transform: scale(0.7) rotate(0deg);  opacity: 0.5; }
-    45%      { transform: scale(1.15) rotate(18deg); opacity: 1; }
-    60%      { transform: scale(0.95) rotate(24deg); opacity: 0.85; }
-  }
-
-  /* Subtle carbon weave for header strip only */
-  .carbon-strip {
-    background-image:
-      linear-gradient(45deg, hsl(240 5% 8%) 25%, transparent 25%, transparent 75%, hsl(240 5% 8%) 75%),
-      linear-gradient(45deg, hsl(240 5% 8%) 25%, hsl(240 5% 6%) 25%, hsl(240 5% 6%) 75%, hsl(240 5% 8%) 75%);
-    background-size: 8px 8px;
-    background-position: 0 0, 4px 4px;
-  }
-
-  /* Touge horizon: thin neon gradient under the header — the night road */
-  .touge-line {
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      hsl(var(--primary) / 0.7) 30%,
-      hsl(330 80% 60% / 0.55) 70%,
-      transparent 100%
-    );
-    filter: blur(0.4px);
-    animation: touge-shimmer 7s ease-in-out infinite alternate;
-  }
-  @keyframes touge-shimmer {
-    from { opacity: 0.55; background-position: 0% 0; }
-    to   { opacity: 0.95; }
   }
 
   /* Odometer-style number roll */
@@ -253,14 +217,14 @@
 
   /* Motion is decoration, never a requirement */
   @media (prefers-reduced-motion: reduce) {
-    .idle-drift, .idle-drift-slow, .sparkle, .touge-line, .redline-pulse,
-    .crt::before {
+    .idle-drift, .idle-drift-slow, .redline-pulse {
       animation: none !important;
     }
     .slot-breathe { animation: none !important; }
-    .tile-reveal, .tile-hit, .tile-warm, .rise-in, .odo-roll {
+    .tile-reveal, .tile-hit, .tile-warm, .tile-cap, .rise-in, .odo-roll {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
+      animation-delay: 0s !important;
     }
     .live, .live:hover, .live:active { transition: none; transform: none; }
   }
