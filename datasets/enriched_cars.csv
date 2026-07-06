@@ -1,0 +1,551 @@
+brand,model,country,from_year,cylinders,engine_position,drivetrain,drivetrain_simple,zero_to_sixty,body_style,car_class
+Acura,CL Type-S 6MT,USA,2002,6,Front,FF,FWD,5.7,Coupe,Coupe
+Acura,Integra Type R (USDM),USA,2001,4,Front,FF,FWD,6.1,Coupe,Coupe
+Acura,MDX Type S,USA,2022,6,Front,AWD,AWD,5.5,SUV,SUV
+Acura,NSX (NA1 USDM),USA,1994,6,Mid,MR,RWD,4.6,Coupe,Coupe
+Acura,RL SH-AWD,USA,2006,6,Front,AWD,AWD,6.4,Sedan,Sedan
+Acura,RSX Type-S,USA,2005,4,Front,FF,FWD,6.6,Coupe,Coupe
+Acura,TL Type-S,USA,2007,6,Front,FF,FWD,5.5,Sedan,Sedan
+Acura,TSX V6,USA,2012,6,Front,FF,FWD,6.4,Sedan,Sedan
+Acura,ZDX,USA,2012,6,Front,AWD,AWD,6,SUV,SUV
+Alfa Romeo,4C,Italy,2016,4,Mid,MR,RWD,4.1,Coupe,Coupe
+Alfa Romeo,75 3.0 V6 America,Italy,1990,6,Front,FR,RWD,7.5,Sedan,Sedan
+Alfa Romeo,Brera V6 Q4,Italy,2008,6,Front,AWD,AWD,6.8,Coupe,Coupe
+Alfa Romeo,Giulia Quadrifoglio,Italy,2018,6,Front,FR,RWD,3.8,Sedan,Sedan
+Alfa Romeo,Spider V6 JTS,Italy,2007,6,Front,AWD,AWD,5.9,Convertible,Convertible
+Alpine,A110 (Modern),France,2019,4,Mid,MR,RWD,4.5,Coupe,Coupe
+Ariel,Atom 3,UK,2012,4,Mid,MR,RWD,2.7,Convertible,Convertible
+Aston Martin,DB9,UK,2008,12,Front,FR,RWD,4.7,Coupe,Coupe
+Aston Martin,V12 Vantage S,UK,2014,12,Front,FR,RWD,2.7,Coupe,Coupe
+Aston Martin,V8 Vantage,UK,2007,8,Front,FR,RWD,4.9,Coupe,Coupe
+Aston Martin,Vantage AMR,UK,2019,8,Front,FR,RWD,3.5,Coupe,Coupe
+Aston Martin,Virage V12,UK,2012,12,Front,FR,RWD,4.5,Coupe,Coupe
+Audi,R8 V10 Plus,Germany,2017,10,Front,AWD,AWD,2.9,Coupe,Coupe
+Audi,RS3,Germany,2018,5,Front,AWD,AWD,3.7,Sedan,Sedan
+Audi,RS4 Avant (B5),Germany,2001,6,Front,AWD,AWD,4.6,Wagon,Wagon
+Audi,RS4 Avant (B7),Germany,2007,8,Front,AWD,AWD,4.2,Wagon,Wagon
+Audi,RS5,Germany,2014,8,Front,AWD,AWD,4.1,Coupe,Coupe
+Audi,RS6 Avant (C5),Germany,2003,8,Front,AWD,AWD,4.7,Wagon,Wagon
+Audi,RS6 Avant (C7),Germany,2015,8,Front,AWD,AWD,3.1,Wagon,Wagon
+Audi,RSQ3,Germany,2020,5,Front,AWD,AWD,4.3,SUV,SUV
+Audi,S3 (8V),Germany,2016,4,Front,AWD,AWD,4.4,Sedan,Sedan
+Audi,S4 (B5),Germany,2001,6,Front,AWD,AWD,5.9,Sedan,Sedan
+Audi,S6 (C5 V8),Germany,2003,8,Front,AWD,AWD,5.4,Sedan,Sedan
+Audi,S8 (D2),Germany,2001,8,Front,AWD,AWD,5.8,Sedan,Sedan
+Audi,SQ5,Germany,2014,6,Front,AWD,AWD,4.8,SUV,SUV
+Audi,TT Quattro Sport (Mk1),Germany,2006,4,Front,AWD,AWD,5.8,Coupe,Coupe
+Audi,TT RS,Germany,2012,5,Front,AWD,AWD,3.6,Coupe,Coupe
+Audi,Ur-Quattro,Germany,1985,5,Front,AWD,AWD,6.7,Coupe,Coupe
+Bentley,Continental GT Speed,UK,2015,12,Front,AWD,AWD,4,Coupe,Coupe
+Bentley,Flying Spur Speed,UK,2019,12,Front,AWD,AWD,3.6,Sedan,Sedan
+BMW,1 Series M Coupe,Germany,2011,6,Front,FR,RWD,4.9,Coupe,Coupe
+BMW,130i M Sport (E87),Germany,2007,6,Front,FR,RWD,5.5,Hatchback,Hatchback
+BMW,330i ZHP (E46),Germany,2004,6,Front,FR,RWD,5.6,Sedan,Sedan
+BMW,340i (F30),Germany,2017,6,Front,FR,RWD,4.8,Sedan,Sedan
+BMW,540i (G30),Germany,2018,6,Front,FR,RWD,4.4,Sedan,Sedan
+BMW,540i M-Sport (E39),Germany,2003,8,Front,FR,RWD,6.2,Sedan,Sedan
+BMW,M1,Germany,1981,6,Mid,MR,RWD,4.45,Coupe,Coupe
+BMW,M135i (F20),Germany,2014,6,Front,FR,RWD,4.5,Hatchback,Hatchback
+BMW,M2 Competition,Germany,2019,6,Front,FR,RWD,4,Coupe,Coupe
+BMW,M2 CS,Germany,2020,6,Front,FR,RWD,3.4,Coupe,Coupe
+BMW,M3 (E30),Germany,1990,4,Front,FR,RWD,6.5,Coupe,Coupe
+BMW,M3 (E36),Germany,1997,6,Front,FR,RWD,5.2,Coupe,Coupe
+BMW,M3 (E46),Germany,2004,6,Front,FR,RWD,4.8,Coupe,Coupe
+BMW,M3 (E92),Germany,2011,8,Front,FR,RWD,4.1,Coupe,Coupe
+BMW,M3 (F80),Germany,2016,6,Front,FR,RWD,3.9,Sedan,Sedan
+BMW,M3 Competition (G80),Germany,2022,6,Front,FR,RWD,3,Sedan,Sedan
+BMW,M4 Competition,Germany,2021,6,Front,FR,RWD,3.8,Coupe,Coupe
+BMW,M5 (E39),Germany,2001,8,Front,FR,RWD,4.8,Sedan,Sedan
+BMW,M5 (E60 V10),Germany,2007,10,Front,FR,RWD,4.1,Sedan,Sedan
+BMW,M5 (F10),Germany,2014,8,Front,FR,RWD,3.7,Sedan,Sedan
+BMW,M850i xDrive,Germany,2019,8,Front,AWD,AWD,3.3,Coupe,Coupe
+BMW,X3 M40i,Germany,2020,6,Front,AWD,AWD,4.6,SUV,SUV
+BMW,X5M (E70),Germany,2011,8,Front,AWD,AWD,4.5,SUV,SUV
+BMW,X6M (F86),Germany,2017,8,Front,AWD,AWD,3.8,SUV,SUV
+BMW,Z3 3.0i,Germany,2001,6,Front,FR,RWD,5.6,Convertible,Convertible
+BMW,Z3 M Coupe,Germany,2001,6,Front,FR,RWD,5.8,Coupe,Coupe
+BMW,Z4 3.0si Coupe (E86),Germany,2008,6,Front,FR,RWD,5.6,Coupe,Coupe
+BMW,Z4 M Coupe,Germany,2008,6,Front,FR,RWD,4.5,Coupe,Coupe
+Bugatti,Chiron,France,2018,16,Front,AWD,AWD,2.3,Coupe,Coupe
+Bugatti,Veyron 16.4,France,2008,16,Front,AWD,AWD,2.5,Coupe,Coupe
+Buick,Century Gran Sport,USA,1974,8,Front,FR,RWD,6.6,Coupe,Coupe
+Buick,Electra 225,USA,1968,8,Front,FR,RWD,7.5,Sedan,Sedan
+Buick,Grand National GNX,USA,1987,6,Front,FR,RWD,4.7,Coupe,Coupe
+Buick,Regal GS (Supercharged),USA,2004,6,Front,FF,FWD,6.6,Sedan,Sedan
+Buick,Regal GS,USA,2012,4,Front,FF,FWD,6.3,Sedan,Sedan
+Buick,Rivera Supercharged,USA,1998,6,Front,FF,FWD,7.2,Coupe,Coupe
+Buick,Roadmaster Estate LT1,USA,1996,8,Front,FR,RWD,5.2,Wagon,Wagon
+Cadillac,Allante Northstar,USA,1993,8,Front,FF,FWD,6.2,Convertible,Convertible
+Cadillac,ATS-V,USA,2016,6,Front,FR,RWD,3.9,Sedan,Sedan
+Cadillac,CTS-V (Gen 1),USA,2005,8,Front,FR,RWD,4.8,Sedan,Sedan
+Cadillac,CTS-V (Gen 2),USA,2012,8,Front,FR,RWD,3.8,Sedan,Sedan
+Cadillac,CTS-V (Gen 3),USA,2017,8,Front,FR,RWD,3.8,Sedan,Sedan
+Cadillac,DeVille DTS,USA,2005,8,Front,FF,FWD,3.7,Sedan,Sedan
+Cadillac,DTS Performance,USA,2008,8,Front,FF,FWD,3.6,Sedan,Sedan
+Cadillac,STS-V,USA,2009,8,Front,FR,RWD,4.6,Sedan,Sedan
+Cadillac,XLR-V,USA,2006,8,Front,FR,RWD,4.5,Convertible,Convertible
+Caterham,Seven 620R,UK,2016,4,Front,FR,RWD,2.9,Convertible,Convertible
+Chevrolet,Camaro IROC-Z,USA,1987,8,Front,FR,RWD,7.5,Coupe,Coupe
+Chevrolet,Camaro LT1 (4th Gen),USA,1995,8,Front,FR,RWD,5.3,Coupe,Coupe
+Chevrolet,Camaro SS (4th Gen),USA,1998,8,Front,FR,RWD,4.9,Coupe,Coupe
+Chevrolet,Camaro SS (5th Gen),USA,2013,8,Front,FR,RWD,4.3,Coupe,Coupe
+Chevrolet,Camaro SS (6th Gen),USA,2018,8,Front,FR,RWD,4,Coupe,Coupe
+Chevrolet,Camaro SS/RS (1LE Track Pack),USA,2017,8,Front,FR,RWD,4,Coupe,Coupe
+Chevrolet,Camaro Z/28 (1st Gen),USA,1969,8,Front,FR,RWD,7.3,Coupe,Coupe
+Chevrolet,Camaro ZL1 (5th Gen),USA,2014,8,Front,FR,RWD,3.8,Coupe,Coupe
+Chevrolet,Camaro ZL1 (6th Gen),USA,2019,8,Front,FR,RWD,3.5,Coupe,Coupe
+Chevrolet,Caprice PPV 6.0,USA,2013,8,Front,FR,RWD,6.6,Sedan,Sedan
+Chevrolet,Cavalier Z24,USA,1999,4,Front,FF,FWD,7.5,Coupe,Coupe
+Chevrolet,Chevelle SS 454,USA,1970,8,Front,FR,RWD,5.3,Coupe,Coupe
+Chevrolet,Colorado ZR2,USA,2019,6,Front,AWD,AWD,6.8,Truck,Truck
+Chevrolet,Corvair Corsa Turbo,USA,1965,6,Rear,RR,RWD,,Coupe,Coupe
+Chevrolet,Corvette C3 L82,USA,1979,8,Front,FR,RWD,6.4,Coupe,Coupe
+Chevrolet,Corvette C4 ZR-1,USA,1993,8,Front,FR,RWD,4.5,Coupe,Coupe
+Chevrolet,Corvette L88 (C3),USA,1969,8,Front,FR,RWD,5.5,Coupe,Coupe
+Chevrolet,Corvette Stingray (C7),USA,2016,8,Front,FR,RWD,2.95,Coupe,Coupe
+Chevrolet,Corvette Stingray (C8),USA,2020,8,Mid,MR,RWD,2.8,Coupe,Coupe
+Chevrolet,Corvette Z06 (C5),USA,2002,8,Front,FR,RWD,4,Coupe,Coupe
+Chevrolet,Corvette Z06 (C6),USA,2006,8,Front,FR,RWD,3.4,Coupe,Coupe
+Chevrolet,Corvette Z06 (C7),USA,2017,8,Front,FR,RWD,3.2,Coupe,Coupe
+Chevrolet,Corvette ZR1 (C6),USA,2009,8,Front,FR,RWD,3.4,Coupe,Coupe
+Chevrolet,Impala SS (LS4 V8),USA,2006,8,Front,FF,FWD,4.8,Sedan,Sedan
+Chevrolet,Impala SS (LT1 V8),USA,1996,8,Front,FR,RWD,7.2,Sedan,Sedan
+Chevrolet,Monte Carlo SS (Supercharged),USA,2004,6,Front,FF,FWD,6.7,Coupe,Coupe
+Chevrolet,Monte Carlo SS Aerocoupe,USA,1987,8,Front,FR,RWD,9,Coupe,Coupe
+Chevrolet,Nova SS 396,USA,1969,8,Front,FR,RWD,10.7,Coupe,Coupe
+Chevrolet,SS Sedan,USA,2015,8,Front,FR,RWD,4.8,Sedan,Sedan
+Chevrolet,TrailBlazer LT 5.3,USA,2005,8,Front,FR,RWD,7.7,SUV,SUV
+Chevrolet,ZR2 Blazer,USA,1994,6,Front,AWD,AWD,8.6,SUV,SUV
+Chrysler,300C SRT8,USA,2007,8,Front,FR,RWD,4.8,Sedan,Sedan
+Chrysler,300M Special,USA,2003,6,Front,FF,FWD,7.5,Sedan,Sedan
+Chrysler,Conquest TSi (Chrysler-badged Starion),USA,1989,4,Front,FR,RWD,7.6,Coupe,Coupe
+Chrysler,PT Cruiser GT Turbo,USA,2004,4,Front,FF,FWD,7.9,Hatchback,Hatchback
+CitroÃ«n,BX 16V,France,1990,4,Front,FF,FWD,8.1,Hatchback,Hatchback
+CitroÃ«n,DS3 Racing,France,2013,4,Front,FF,FWD,6.5,Hatchback,Hatchback
+CitroÃ«n,ZX 16V,France,1993,4,Front,FF,FWD,7.8,Hatchback,Hatchback
+Cupra,Formentor VZ5,Spain,2022,5,Front,AWD,AWD,4.6,SUV,SUV
+Daihatsu,Copen,Japan,2004,4,Front,FF,FWD,11.3,Convertible,Convertible
+Datsun,240Z,Japan,1971,6,Front,FR,RWD,8,Coupe,Coupe
+Datsun,510,Japan,1971,4,Front,FR,RWD,12.1,Sedan,Sedan
+Dodge,Challenger R/T Classic,USA,2010,8,Front,FR,RWD,5.5,Coupe,Coupe
+Dodge,Challenger R/T Shaker,USA,2015,8,Front,FR,RWD,5.1,Coupe,Coupe
+Dodge,Challenger Scat Pack 392,USA,2020,8,Front,FR,RWD,4.2,Coupe,Coupe
+Dodge,Challenger SRT Hellcat,USA,2016,8,Front,FR,RWD,3.6,Coupe,Coupe
+Dodge,Challenger SRT8,USA,2009,8,Front,FR,RWD,5.5,Coupe,Coupe
+Dodge,Charger Daytona 392,USA,2017,8,Front,FR,RWD,4.2,Sedan,Sedan
+Dodge,Charger Daytona,USA,2006,8,Front,FR,RWD,4.7,Sedan,Sedan
+Dodge,Charger R/T 440,USA,1969,8,Front,FR,RWD,6.5,Coupe,Coupe
+Dodge,Charger SRT Hellcat,USA,2017,8,Front,FR,RWD,3.6,Sedan,Sedan
+Dodge,Charger SRT8,USA,2012,8,Front,FR,RWD,4.5,Sedan,Sedan
+Dodge,Durango SRT 392,USA,2019,8,Front,AWD,AWD,4.1,SUV,SUV
+Dodge,Durango SRT Hellcat,USA,2021,8,Front,AWD,AWD,3.4,SUV,SUV
+Dodge,Intrepid R/T,USA,2002,6,Front,FF,FWD,7.8,Sedan,Sedan
+Dodge,Magnum R/T AWD,USA,2007,8,Front,AWD,AWD,4.5,Wagon,Wagon
+Dodge,Magnum SRT8,USA,2006,8,Front,FR,RWD,5.1,Wagon,Wagon
+Dodge,Neon SRT-4,USA,2004,4,Front,FF,FWD,5.3,Sedan,Sedan
+Dodge,Omni GLH Turbo,USA,1985,4,Front,FF,FWD,6.5,Hatchback,Hatchback
+Dodge,Ram SRT-10,USA,2005,10,Front,FR,RWD,4.9,Truck,Truck
+Dodge,Stealth R/T Twin Turbo,USA,1996,6,Front,AWD,AWD,5.2,Coupe,Coupe
+Dodge,Viper ACR (Gen 5),USA,2016,10,Front,FR,RWD,3.3,Coupe,Coupe
+Dodge,Viper GTS (SR II),USA,1997,10,Front,FR,RWD,3.4,Coupe,Coupe
+Dodge,Viper SRT-10,USA,2004,10,Front,FR,RWD,3.8,Convertible,Convertible
+Ferrari,360 Modena,Italy,2001,8,Mid,MR,RWD,3.9,Coupe,Coupe
+Ferrari,430 Scuderia,Italy,2008,8,Mid,MR,RWD,3.5,Coupe,Coupe
+Ferrari,458 Italia,Italy,2012,8,Mid,MR,RWD,3.4,Coupe,Coupe
+Ferrari,488 GTB,Italy,2017,8,Mid,MR,RWD,2.7,Coupe,Coupe
+Ferrari,599 GTB Fiorano,Italy,2011,12,Front,FR,RWD,3.2,Coupe,Coupe
+Ferrari,612 Scaglietti,Italy,2008,12,Front,FR,RWD,5.3,Coupe,Coupe
+Ferrari,812 Superfast,Italy,2019,12,Front,FR,RWD,2.4,Coupe,Coupe
+Ferrari,California T,Italy,2017,8,Front,FR,RWD,3.3,Convertible,Convertible
+Ferrari,F12berlinetta,Italy,2014,12,Front,FR,RWD,3.6,Coupe,Coupe
+Ferrari,F355 Berlinetta,Italy,1997,8,Mid,MR,RWD,5.5,Coupe,Coupe
+Ferrari,F40,Italy,1990,8,Mid,MR,RWD,3.8,Coupe,Coupe
+Fiat,500 Abarth,Italy,2014,4,Front,FF,FWD,7,Hatchback,Hatchback
+Fiat,Coupe 20V Turbo,Italy,2000,5,Front,FF,FWD,5.4,Coupe,Coupe
+Fiat,Punto Abarth,Italy,2012,4,Front,FF,FWD,7.1,Hatchback,Hatchback
+Ford,Bronco Wildtrak,USA,2022,6,Front,AWD,AWD,6.2,SUV,SUV
+Ford,Escort GT,USA,1992,4,Front,FF,FWD,7.5,Hatchback,Hatchback
+Ford,Escort RS Cosworth,UK,1994,4,Front,AWD,AWD,6.5,Hatchback,Hatchback
+Ford,Explorer ST,USA,2021,6,Front,AWD,AWD,5.2,SUV,SUV
+Ford,F-150 Raptor (Gen 1),USA,2012,8,Front,AWD,AWD,6.9,Truck,Truck
+Ford,F-150 Raptor (Gen 2),USA,2018,6,Front,AWD,AWD,5.2,Truck,Truck
+Ford,Fiesta ST,USA,2016,4,Front,FF,FWD,6.5,Hatchback,Hatchback
+Ford,Focus RS,USA,2017,4,Front,AWD,AWD,4.5,Hatchback,Hatchback
+Ford,Focus ST,USA,2014,4,Front,FF,FWD,6.1,Hatchback,Hatchback
+Ford,Focus ZX3 Kona Edition,USA,2001,4,Front,FF,FWD,8.5,Hatchback,Hatchback
+Ford,Fusion Sport 2.7T,USA,2018,6,Front,AWD,AWD,4.9,Sedan,Sedan
+Ford,Galaxie 500 7.0,USA,1967,8,Front,FR,RWD,10.5,Coupe,Coupe
+Ford,GT (2005),USA,2005,8,Mid,MR,RWD,3.3,Coupe,Coupe
+Ford,GT (2017),USA,2017,6,Mid,MR,RWD,2.9,Coupe,Coupe
+Ford,Maverick EcoBoost,USA,2022,4,Front,FF,FWD,5.9,Truck,Truck
+Ford,Mustang Boss 429,USA,1969,8,Front,FR,RWD,4.5,Coupe,Coupe
+Ford,Mustang Bullitt,USA,2008,8,Front,FR,RWD,4.9,Coupe,Coupe
+Ford,Mustang Cobra (SVT),USA,2003,8,Front,FR,RWD,4.7,Coupe,Coupe
+Ford,Mustang GT (S197),USA,2005,8,Front,FR,RWD,5.2,Coupe,Coupe
+Ford,Mustang GT (S550),USA,2018,8,Front,FR,RWD,4.2,Coupe,Coupe
+Ford,Mustang GT (SN95),USA,1998,8,Front,FR,RWD,6.9,Coupe,Coupe
+Ford,Mustang GT California Special,USA,2011,8,Front,FR,RWD,4.6,Coupe,Coupe
+Ford,Mustang Mach 1 (S197),USA,2004,8,Front,FR,RWD,4.7,Coupe,Coupe
+Ford,Mustang Mach 1 (S550),USA,2021,8,Front,FR,RWD,4.3,Coupe,Coupe
+Ford,Mustang Shelby GT350,USA,2017,8,Front,FR,RWD,4,Coupe,Coupe
+Ford,Mustang Shelby GT500 (S197),USA,2014,8,Front,FR,RWD,3.5,Coupe,Coupe
+Ford,Mustang Shelby GT500 (S550),USA,2021,8,Front,FR,RWD,3.4,Coupe,Coupe
+Ford,Mustang SVT Cobra R,USA,2000,8,Front,FR,RWD,4.4,Coupe,Coupe
+Ford,Probe GT Turbo,USA,1989,4,Front,FF,FWD,6.5,Coupe,Coupe
+Ford,Puma ST,UK,2021,3,Front,FF,FWD,6.5,SUV,SUV
+Ford,Ranger FX4 Level II,USA,2007,6,Front,AWD,AWD,7.9,Truck,Truck
+Ford,Ranger Raptor (Global),USA,2019,4,Front,AWD,AWD,5.3,Truck,Truck
+Ford,Ranger Tremor,USA,2022,4,Front,AWD,AWD,7.2,Truck,Truck
+Ford,SVT Contour,USA,1999,6,Front,FF,FWD,6.7,Sedan,Sedan
+Ford,SVT Lightning,USA,2002,8,Front,FR,RWD,5.2,Truck,Truck
+Ford,Taurus SHO (Yamaha V6),USA,1995,6,Front,FF,FWD,6.5,Sedan,Sedan
+Ford,Taurus SHO EcoBoost,USA,2015,6,Front,AWD,AWD,5.2,Sedan,Sedan
+Ford,Thunderbird Super Coupe,USA,1995,6,Front,FR,RWD,7.5,Coupe,Coupe
+Ford,Torino Cobra 429,USA,1970,8,Front,FR,RWD,4.5,Coupe,Coupe
+Ford,Torino Talladega,USA,1969,8,Front,FR,RWD,2.2,Coupe,Coupe
+GMC,Canyon Z71 Off-Road,USA,2006,5,Front,AWD,AWD,8.9,Truck,Truck
+GMC,Syclone,USA,1991,6,Front,AWD,AWD,4.3,Truck,Truck
+GMC,Typhoon,USA,1992,6,Front,AWD,AWD,5.3,SUV,SUV
+GMC,Yukon GT,USA,1996,8,Front,FR,RWD,9.5,SUV,SUV
+Hennessey,Venom GT,USA,2014,8,Mid,MR,RWD,2.7,Coupe,Coupe
+Holden,Commodore SS (VE),Australia,2008,8,Front,FR,RWD,5.1,Sedan,Sedan
+Holden,Commodore SS-V Redline (VF),Australia,2014,8,Front,FR,RWD,5.7,Sedan,Sedan
+Holden,HSV GTS (Gen-F),Australia,2015,8,Front,FR,RWD,3.8,Sedan,Sedan
+Holden,HSV Senator Signature,Australia,2013,8,Front,FR,RWD,4.5,Sedan,Sedan
+Holden,Torana A9X,Australia,1978,8,Front,FR,RWD,6.7,Coupe,Coupe
+Honda,Accord Euro R (CL7),Japan,2004,4,Front,FF,FWD,6.7,Sedan,Sedan
+Honda,Accord Type S (CU2),Japan,2010,4,Front,FF,FWD,7.2,Sedan,Sedan
+Honda,City Turbo II,Japan,1985,4,Front,FF,FWD,7.3,Hatchback,Hatchback
+Honda,Civic Si (EM1),Japan,2000,4,Front,FF,FWD,8.1,Coupe,Coupe
+Honda,Civic Type R (EK9),Japan,1999,4,Front,FF,FWD,6.5,Hatchback,Hatchback
+Honda,Civic Type R (EP3),Japan,2003,4,Front,FF,FWD,6.3,Hatchback,Hatchback
+Honda,Civic Type R (FK2),Japan,2015,4,Front,FF,FWD,5.4,Hatchback,Hatchback
+Honda,Civic Type R (FK8),Japan,2018,4,Front,FF,FWD,5.7,Hatchback,Hatchback
+Honda,Civic Type R (FL5),Japan,2023,4,Front,FF,FWD,5.7,Hatchback,Hatchback
+Honda,Civic Type R (FN2),Japan,2010,4,Front,FF,FWD,6.6,Hatchback,Hatchback
+Honda,Civic VTi EG6,Japan,1994,4,Front,FF,FWD,6.8,Hatchback,Hatchback
+Honda,CR-Z Hybrid (Sport),Japan,2011,4,Front,FF,FWD,8.8,Hatchback,Hatchback
+Honda,CR-Z Mugen,Japan,2013,4,Front,FF,FWD,8.3,Hatchback,Hatchback
+Honda,FIT Hybrid RS,Japan,2018,4,Front,FF,FWD,7.9,Hatchback,Hatchback
+Honda,Fit RS (GE8),Japan,2012,4,Front,FF,FWD,8.2,Hatchback,Hatchback
+Honda,Integra Type R (DC2),Japan,1998,4,Front,FF,FWD,6.2,Coupe,Coupe
+Honda,Integra Type R (DC5),Japan,2004,4,Front,FF,FWD,6.6,Coupe,Coupe
+Honda,Legend KA7,Japan,1994,6,Front,FF,FWD,8.1,Sedan,Sedan
+Honda,NSX (NA1),Japan,1991,6,Mid,MR,RWD,5.6,Coupe,Coupe
+Honda,NSX (NC1),Japan,2017,6,Front,AWD,AWD,2.9,Coupe,Coupe
+Honda,Prelude VTi-R,Japan,1997,4,Front,FF,FWD,7,Coupe,Coupe
+Honda,Ridgeline RTL-E,Japan,2020,6,Front,AWD,AWD,6.9,Truck,Truck
+Honda,S2000 AP1,Japan,2002,4,Front,FR,RWD,5.4,Convertible,Convertible
+Honda,S2000 AP2,Japan,2006,4,Front,FR,RWD,5.4,Convertible,Convertible
+Honda,Stream RSZ,Japan,2008,4,Front,FF,FWD,10.6,Van,Van
+HSV,GTS-R W1,Australia,2017,8,Front,FR,RWD,4.5,Sedan,Sedan
+HSV,Maloo R8,Australia,2014,8,Front,FR,RWD,5,Truck,Truck
+Hummer,H1 Alpha,USA,2006,8,Front,AWD,AWD,13.5,SUV,SUV
+Hummer,H2 SUT,USA,2005,8,Front,AWD,AWD,9.6,Truck,Truck
+Hummer,H3 Alpha 5.3,USA,2008,8,Front,AWD,AWD,8.3,SUV,SUV
+Hyundai,Elantra N,South Korea,2022,4,Front,FF,FWD,5,Sedan,Sedan
+Hyundai,Genesis Coupe 3.8,South Korea,2013,6,Front,FR,RWD,4.8,Coupe,Coupe
+Hyundai,i30 N,South Korea,2019,4,Front,FF,FWD,5.5,Hatchback,Hatchback
+Hyundai,Santa Cruz Limited,South Korea,2022,4,Front,AWD,AWD,6,Truck,Truck
+Hyundai,Veloster N,South Korea,2020,4,Front,FF,FWD,5.6,Hatchback,Hatchback
+Infiniti,FX50 S,Japan,2011,8,Front,AWD,AWD,5.7,SUV,SUV
+Infiniti,G20t,Japan,2001,4,Front,FF,FWD,8.4,Sedan,Sedan
+Infiniti,G35 Coupe,Japan,2005,6,Front,FR,RWD,5.5,Coupe,Coupe
+Infiniti,G37 Coupe,Japan,2012,6,Front,FR,RWD,5.5,Coupe,Coupe
+Infiniti,M56 Sport,Japan,2012,8,Front,FR,RWD,4.3,Sedan,Sedan
+Infiniti,Q50 Red Sport 400,Japan,2018,6,Front,FR,RWD,4.4,Sedan,Sedan
+Infiniti,Q60 Red Sport 400,Japan,2019,6,Front,FR,RWD,4.5,Coupe,Coupe
+Infiniti,QX70 Sport,Japan,2017,6,Front,AWD,AWD,6,SUV,SUV
+Isuzu,D-Max V-Cross,Japan,2021,4,Front,AWD,AWD,9.5,Truck,Truck
+Jaguar,F-Type R,UK,2016,8,Front,AWD,AWD,3.9,Coupe,Coupe
+Jaguar,XFR-S,UK,2014,8,Front,FR,RWD,4.4,Sedan,Sedan
+Jaguar,XJR (X308),UK,2002,8,Front,FR,RWD,5.9,Sedan,Sedan
+Jaguar,XK8,UK,2001,8,Front,FR,RWD,5.1,Coupe,Coupe
+Jaguar,XKR-S,UK,2012,8,Front,FR,RWD,4.2,Coupe,Coupe
+Jeep,Grand Cherokee SRT8,USA,2012,8,Front,AWD,AWD,4.8,SUV,SUV
+Jeep,Grand Cherokee Trackhawk,USA,2018,8,Front,AWD,AWD,3.5,SUV,SUV
+Jeep,Wrangler Rubicon 392,USA,2022,8,Front,AWD,AWD,4.86,SUV,SUV
+Jeep,Wrangler TJ Rubicon,USA,2005,6,Front,AWD,AWD,7.5,SUV,SUV
+Kia,Forte Koup SX,South Korea,2013,4,Front,FF,FWD,7.6,Coupe,Coupe
+Kia,Stinger GT,South Korea,2019,6,Front,FR,RWD,4.7,Sedan,Sedan
+Koenigsegg,Agera R,Sweden,2012,8,Mid,MR,RWD,2.7,Coupe,Coupe
+Koenigsegg,CCR,Sweden,2004,8,Mid,MR,RWD,3.1,Coupe,Coupe
+Koenigsegg,Jesko,Sweden,2023,8,Mid,MR,RWD,2.5,Coupe,Coupe
+Lamborghini,Aventador S,Italy,2018,12,Front,AWD,AWD,2.9,Coupe,Coupe
+Lamborghini,Countach 5000 QV,Italy,1986,12,Mid,MR,RWD,4.2,Coupe,Coupe
+Lamborghini,Diablo VT,Italy,1994,12,Front,AWD,AWD,3.9,Coupe,Coupe
+Lamborghini,Espada Series III,Italy,1976,12,Front,FR,RWD,5.9,Coupe,Coupe
+Lamborghini,Gallardo Superleggera,Italy,2008,10,Front,AWD,AWD,4.8,Coupe,Coupe
+Lamborghini,HuracÃ¡n Performante,Italy,2018,10,Front,AWD,AWD,2.9,Coupe,Coupe
+Lamborghini,Jalpa,Italy,1986,8,Mid,MR,RWD,7.3,Coupe,Coupe
+Lamborghini,MurciÃ©lago LP640,Italy,2007,12,Front,AWD,AWD,3.4,Coupe,Coupe
+Lancia,Delta Integrale HF Evo,Italy,1992,4,Front,AWD,AWD,5.7,Hatchback,Hatchback
+Lancia,Fulvia HF,Italy,1971,4,Front,FF,FWD,9,Coupe,Coupe
+Lexus,GS 350 F Sport,Japan,2017,6,Front,FR,RWD,6.4,Sedan,Sedan
+Lexus,GS F,Japan,2017,8,Front,FR,RWD,4.3,Sedan,Sedan
+Lexus,IS 250C,Japan,2013,6,Front,FR,RWD,8.4,Convertible,Convertible
+Lexus,IS 350 F Sport,Japan,2015,6,Front,FR,RWD,5.7,Sedan,Sedan
+Lexus,IS F,Japan,2011,8,Front,FR,RWD,4.7,Sedan,Sedan
+Lexus,LFA,Japan,2012,10,Front,FR,RWD,3.6,Coupe,Coupe
+Lexus,RC F,Japan,2016,8,Front,FR,RWD,4.2,Coupe,Coupe
+Lexus,RX 450h F Sport,Japan,2018,6,Front,AWD,AWD,7.4,SUV,SUV
+Lincoln,Mark VIII LSC,USA,1998,8,Front,FR,RWD,6.9,Coupe,Coupe
+Lincoln,Town Car Cartier,USA,1999,8,Front,FR,RWD,9.3,Sedan,Sedan
+Lotus,Elise (Series 2),UK,2005,4,Mid,MR,RWD,3.7,Convertible,Convertible
+Lotus,Esprit V8,UK,1998,8,Mid,MR,RWD,4.8,Coupe,Coupe
+Lotus,Europa S,UK,2007,4,Mid,MR,RWD,5.4,Coupe,Coupe
+Lotus,Evora S,UK,2013,6,Mid,MR,RWD,4.4,Coupe,Coupe
+Lotus,Exige S,UK,2008,4,Mid,MR,RWD,4,Coupe,Coupe
+Lucid,Air Grand Touring,USA,2022,0,Front,AWD,AWD,3,Sedan,Sedan
+Maserati,3200GT,Italy,2001,8,Front,FR,RWD,5.6,Coupe,Coupe
+Maserati,Biturbo S,Italy,1985,6,Front,FR,RWD,6.2,Coupe,Coupe
+Maserati,GranTurismo S,Italy,2011,8,Front,FR,RWD,4.9,Coupe,Coupe
+Maserati,Quattroporte GTS,Italy,2015,8,Front,FR,RWD,4.9,Sedan,Sedan
+Mazda,323 GTX,Japan,1989,4,Front,AWD,AWD,8.6,Hatchback,Hatchback
+Mazda,6 Atenza Sport,Japan,2012,4,Front,FF,FWD,5.5,Sedan,Sedan
+Mazda,Cosmo Sport,Japan,1968,Rotary,Front,FR,RWD,8.6,Coupe,Coupe
+Mazda,Mazda 6 MPS,Japan,2008,4,Front,AWD,AWD,4.2,Sedan,Sedan
+Mazda,Mazda3 MPS,Japan,2008,4,Front,FF,FWD,5.4,Hatchback,Hatchback
+Mazda,Mazdaspeed3,Japan,2010,4,Front,FF,FWD,5.2,Hatchback,Hatchback
+Mazda,Mazdaspeed6,Japan,2006,4,Front,AWD,AWD,5.7,Sedan,Sedan
+Mazda,MX-5 Miata (NA),Japan,1994,4,Front,FR,RWD,8.8,Convertible,Convertible
+Mazda,MX-5 Miata (NB),Japan,2001,4,Front,FR,RWD,7.9,Convertible,Convertible
+Mazda,MX-5 Miata (NC),Japan,2008,4,Front,FR,RWD,8.6,Convertible,Convertible
+Mazda,MX-5 Miata (ND),Japan,2019,4,Front,FR,RWD,5.7,Convertible,Convertible
+Mazda,Protege Mazdaspeed,Japan,2003,4,Front,FF,FWD,7.7,Sedan,Sedan
+Mazda,Protege MP3,Japan,2002,4,Front,FF,FWD,8.9,Sedan,Sedan
+Mazda,RX-3 Coupe,Japan,1973,Rotary,Front,FR,RWD,10.6,Coupe,Coupe
+Mazda,RX-7 (FC3S),Japan,1989,Rotary,Front,FR,RWD,6.5,Coupe,Coupe
+Mazda,RX-7 (FD3S),Japan,1993,Rotary,Front,FR,RWD,5,Coupe,Coupe
+Mazda,RX-7 Spirit R Type A,Japan,2002,Rotary,Front,FR,RWD,4.8,Coupe,Coupe
+Mazda,RX-8,Japan,2005,Rotary,Front,FR,RWD,5.9,Coupe,Coupe
+Mazda,Speed MX-5 (NB Mazdaspeed),Japan,2004,4,Front,FR,RWD,6.9,Convertible,Convertible
+McLaren,600LT,UK,2020,8,Mid,MR,RWD,2.8,Coupe,Coupe
+McLaren,650S,UK,2015,8,Mid,MR,RWD,2.9,Coupe,Coupe
+McLaren,720S,UK,2019,8,Mid,MR,RWD,2.7,Coupe,Coupe
+McLaren,F1 (Base),UK,1994,12,Mid,MR,RWD,3.2,Coupe,Coupe
+McLaren,MP4-12C,UK,2012,8,Mid,MR,RWD,3,Coupe,Coupe
+Mercedes-Benz,A45 AMG,Germany,2016,4,Front,AWD,AWD,3.2,Hatchback,Hatchback
+Mercedes-Benz,AMG GT S,Germany,2016,8,Front,FR,RWD,3.2,Coupe,Coupe
+Mercedes-Benz,C32 AMG,Germany,2003,6,Front,FR,RWD,5.1,Sedan,Sedan
+Mercedes-Benz,C43 AMG (W205),Germany,2018,6,Front,AWD,AWD,4.6,Sedan,Sedan
+Mercedes-Benz,C63 AMG (W204),Germany,2011,8,Front,FR,RWD,3.9,Sedan,Sedan
+Mercedes-Benz,C63 AMG (W205),Germany,2017,8,Front,FR,RWD,3.8,Sedan,Sedan
+Mercedes-Benz,CLA45 AMG,Germany,2017,4,Front,AWD,AWD,4.2,Sedan,Sedan
+Mercedes-Benz,CLK63 AMG Black Series,Germany,2008,8,Front,FR,RWD,4.3,Coupe,Coupe
+Mercedes-Benz,E55 AMG (W211),Germany,2004,8,Front,FR,RWD,4.9,Sedan,Sedan
+Mercedes-Benz,E63 AMG (W212),Germany,2012,8,Front,FR,RWD,3.2,Sedan,Sedan
+Mercedes-Benz,G63 AMG,Germany,2019,8,Front,AWD,AWD,3.9,SUV,SUV
+Mercedes-Benz,GLA45 AMG,Germany,2016,4,Front,AWD,AWD,2.6,SUV,SUV
+Mercedes-Benz,S65 AMG (V12 Biturbo),Germany,2008,12,Front,FR,RWD,3.9,Sedan,Sedan
+Mercedes-Benz,SL55 AMG (R230),Germany,2003,8,Front,FR,RWD,4.5,Convertible,Convertible
+Mercedes-Benz,SLK55 AMG,Germany,2012,8,Front,FR,RWD,4.5,Convertible,Convertible
+Mercedes-Benz,SLS AMG,Germany,2012,8,Front,FR,RWD,3.6,Coupe,Coupe
+Mercury,Capri XR2 Turbo,USA,1991,4,Front,FF,FWD,7.5,Convertible,Convertible
+Mercury,Cougar XR7 Supercharged,USA,1990,6,Front,FR,RWD,7.5,Coupe,Coupe
+Mercury,Marauder,USA,2004,8,Front,FR,RWD,6.9,Sedan,Sedan
+Mercury,Monterey Custom Brougham,USA,1969,8,Front,FR,RWD,8.5,Sedan,Sedan
+Mini,Cooper S (R53),UK,2005,4,Front,FF,FWD,6.8,Hatchback,Hatchback
+Mini,Cooper S GP (F56),UK,2021,4,Front,FF,FWD,5.8,Hatchback,Hatchback
+Mini,John Cooper Works GP (R56),UK,2013,4,Front,FF,FWD,5.9,Hatchback,Hatchback
+Mitsubishi,3000GT VR-4,Japan,1994,6,Front,AWD,AWD,4.9,Coupe,Coupe
+Mitsubishi,Colt Ralliart Version-R,Japan,2010,4,Front,FF,FWD,7.4,Hatchback,Hatchback
+Mitsubishi,FTO GP Version R,Japan,1997,6,Front,FF,FWD,5.9,Coupe,Coupe
+Mitsubishi,Galant VR-4,Japan,1991,4,Front,AWD,AWD,7.5,Sedan,Sedan
+Mitsubishi,Lancer Evolution IX,Japan,2006,4,Front,AWD,AWD,3.9,Sedan,Sedan
+Mitsubishi,Lancer Evolution V,Japan,1998,4,Front,AWD,AWD,6.5,Sedan,Sedan
+Mitsubishi,Lancer Evolution VI,Japan,1999,4,Front,AWD,AWD,6.5,Sedan,Sedan
+Mitsubishi,Lancer Evolution VII,Japan,2002,4,Front,AWD,AWD,4.8,Sedan,Sedan
+Mitsubishi,Lancer Evolution VIII,Japan,2004,4,Front,AWD,AWD,4.1,Sedan,Sedan
+Mitsubishi,Lancer Evolution X,Japan,2013,4,Front,AWD,AWD,5.1,Sedan,Sedan
+Mitsubishi,Outlander PHEV Sport,Japan,2019,4,Front,AWD,AWD,9.8,SUV,SUV
+Mitsubishi,Pajero Evolution,Japan,1997,6,Front,AWD,AWD,6.5,SUV,SUV
+Nissan,240SX SE (S13 USDM),Japan,1993,4,Front,FR,RWD,8.6,Coupe,Coupe
+Nissan,240SX SE (S14 USDM),Japan,1996,4,Front,FR,RWD,7.5,Coupe,Coupe
+Nissan,300ZX Twin Turbo (Z32),Japan,1994,6,Front,FR,RWD,4.9,Coupe,Coupe
+Nissan,350Z Nismo,Japan,2007,6,Front,FR,RWD,5.2,Coupe,Coupe
+Nissan,350Z,Japan,2005,6,Front,FR,RWD,5.5,Coupe,Coupe
+Nissan,370Z,Japan,2010,6,Front,FR,RWD,5.1,Coupe,Coupe
+Nissan,Altima SE-R,Japan,2005,6,Front,FF,FWD,6.1,Sedan,Sedan
+Nissan,Bluebird SSS Turbo,Japan,1987,4,Front,FF,FWD,8.9,Sedan,Sedan
+Nissan,Frontier Pro-4X,Japan,2022,6,Front,AWD,AWD,7.8,Truck,Truck
+Nissan,Gloria Gran Turismo Ultima,Japan,1995,6,Front,FR,RWD,7.5,Sedan,Sedan
+Nissan,GT-R (R35),Japan,2009,6,Front,AWD,AWD,3.3,Coupe,Coupe
+Nissan,GT-R Nismo (R35),Japan,2017,6,Front,AWD,AWD,2.9,Coupe,Coupe
+Nissan,Laurel Medalist Club S,Japan,1995,6,Front,FR,RWD,7.5,Sedan,Sedan
+Nissan,Maxima SE (VQ35),Japan,2002,6,Front,FF,FWD,5.9,Sedan,Sedan
+Nissan,NX2000,Japan,1992,4,Front,FF,FWD,8.1,Hatchback,Hatchback
+Nissan,Patrol Y61,Japan,2004,6,Front,AWD,AWD,14.6,SUV,SUV
+Nissan,Pulsar GTI-R,Japan,1991,4,Front,AWD,AWD,,Hatchback,Hatchback
+Nissan,Sentra SE-R Spec V,Japan,2004,4,Front,FF,FWD,7.1,Sedan,Sedan
+Nissan,Silvia (S13),Japan,1991,4,Front,FR,RWD,7.8,Coupe,Coupe
+Nissan,Silvia (S14),Japan,1996,4,Front,FR,RWD,5.5,Coupe,Coupe
+Nissan,Silvia (S15 Spec-R),Japan,2002,4,Front,FR,RWD,5.4,Coupe,Coupe
+Nissan,Skyline GT-R (R32),Japan,1990,6,Front,AWD,AWD,5.1,Coupe,Coupe
+Nissan,Skyline GT-R (R33),Japan,1995,6,Front,AWD,AWD,4.1,Coupe,Coupe
+Nissan,Skyline GT-R (R34),Japan,1999,6,Front,AWD,AWD,4.9,Coupe,Coupe
+Nissan,Stagea 260RS Autech,Japan,1998,6,Front,AWD,AWD,4.5,Wagon,Wagon
+Noble,M400,UK,2005,6,Mid,MR,RWD,3.2,Coupe,Coupe
+Oldsmobile,442 W-30,USA,1970,8,Front,FR,RWD,7.5,Coupe,Coupe
+Oldsmobile,Achieva SCX W41,USA,1992,4,Front,FF,FWD,7.5,Sedan,Sedan
+Oldsmobile,Alero GLS,USA,2003,6,Front,FF,FWD,8.6,Coupe,Coupe
+Oldsmobile,Cutlass 442,USA,1969,8,Front,FR,RWD,5.9,Coupe,Coupe
+Opel,Astra OPC (H),Germany,2007,4,Front,FF,FWD,6.2,Hatchback,Hatchback
+Opel,Calibra Turbo 4x4,Germany,1994,4,Front,AWD,AWD,6.5,Coupe,Coupe
+Opel,Corsa OPC,Germany,2010,4,Front,FF,FWD,6.6,Hatchback,Hatchback
+Opel,Kadett GSi 16V,Germany,1989,4,Front,FF,FWD,6.5,Hatchback,Hatchback
+Opel,Speedster Turbo,Germany,2004,4,Mid,MR,RWD,6,Coupe,Coupe
+Pagani,Huayra,Italy,2014,12,Mid,MR,RWD,3.1,Coupe,Coupe
+Pagani,Zonda F,Italy,2006,12,Mid,MR,RWD,3.4,Coupe,Coupe
+Peugeot,106 Rallye,France,1995,4,Front,FF,FWD,9.7,Hatchback,Hatchback
+Peugeot,205 GTI 1.9,France,1991,4,Front,FF,FWD,7.5,Hatchback,Hatchback
+Peugeot,208 GTI 30th,France,2015,4,Front,FF,FWD,6.9,Hatchback,Hatchback
+Peugeot,306 GTI-6,France,1999,4,Front,FF,FWD,8.3,Hatchback,Hatchback
+Peugeot,308 GTI 270,France,2017,4,Front,FF,FWD,6,Hatchback,Hatchback
+Plymouth,Barracuda HEMI 'Cuda,USA,1970,8,Front,FR,RWD,5.7,Coupe,Coupe
+Plymouth,Belvedere GTX 440,USA,1968,8,Front,FR,RWD,11,Coupe,Coupe
+Plymouth,Duster 340,USA,1971,8,Front,FR,RWD,7.5,Coupe,Coupe
+Plymouth,Road Runner 440,USA,1969,8,Front,FR,RWD,6.5,Coupe,Coupe
+Plymouth,Superbird 426 Hemi,USA,1970,8,Front,FR,RWD,5.5,Coupe,Coupe
+Pontiac,Bonneville SSE,USA,1995,6,Front,FF,FWD,9.2,Sedan,Sedan
+Pontiac,Bonneville SSEi,USA,2003,6,Front,FF,FWD,7.7,Sedan,Sedan
+Pontiac,Firebird Trans Am WS6,USA,2000,8,Front,FR,RWD,5.8,Coupe,Coupe
+Pontiac,Firehawk (SLP),USA,2002,8,Front,FR,RWD,5.2,Coupe,Coupe
+Pontiac,G6 GTP Coupe,USA,2006,6,Front,FF,FWD,6.1,Coupe,Coupe
+Pontiac,G8 GXP,USA,2009,8,Front,FR,RWD,4.6,Sedan,Sedan
+Pontiac,Grand Prix GXP (V8),USA,2006,8,Front,FF,FWD,5.6,Sedan,Sedan
+Pontiac,GTO (Monaro),USA,2005,8,Front,FR,RWD,5.1,Coupe,Coupe
+Pontiac,GTO Judge,USA,1969,8,Front,FR,RWD,5.1,Coupe,Coupe
+Pontiac,Safari Wagon 400,USA,1974,8,Front,FR,RWD,9.2,Wagon,Wagon
+Pontiac,Sunfire GT,USA,2004,4,Front,FF,FWD,8.8,Coupe,Coupe
+Pontiac,Trans Am GTA,USA,1989,8,Front,FR,RWD,4.6,Coupe,Coupe
+Porsche,911 Carrera (964),Germany,1991,6,Rear,RR,RWD,5.8,Coupe,Coupe
+Porsche,911 Carrera (993),Germany,1996,6,Rear,RR,RWD,5.3,Coupe,Coupe
+Porsche,911 Carrera S (996),Germany,2003,6,Rear,RR,RWD,4.5,Coupe,Coupe
+Porsche,911 Carrera S (997),Germany,2006,6,Rear,RR,RWD,4.7,Coupe,Coupe
+Porsche,911 GT3 (991),Germany,2015,6,Rear,RR,RWD,3,Coupe,Coupe
+Porsche,911 GT3 (997),Germany,2007,6,Rear,RR,RWD,3.8,Coupe,Coupe
+Porsche,911 GT3 RS (991.2),Germany,2018,6,Rear,RR,RWD,3.1,Coupe,Coupe
+Porsche,911 Turbo (996),Germany,2002,6,Front,AWD,AWD,4.2,Coupe,Coupe
+Porsche,911 Turbo S (992),Germany,2021,6,Front,AWD,AWD,2.24,Coupe,Coupe
+Porsche,911 Turbo S (997),Germany,2010,6,Front,AWD,AWD,3.2,Coupe,Coupe
+Porsche,928 GTS,Germany,1995,8,Front,FR,RWD,5.1,Coupe,Coupe
+Porsche,944 Turbo,Germany,1988,4,Front,FR,RWD,7.7,Coupe,Coupe
+Porsche,959,Germany,1988,6,Front,AWD,AWD,3.7,Coupe,Coupe
+Porsche,968 Sport,Germany,1994,4,Front,FR,RWD,6.3,Coupe,Coupe
+Porsche,Cayman GT4 (718),Germany,2021,6,Mid,MR,RWD,3.4,Coupe,Coupe
+Porsche,Cayman GT4 (981),Germany,2016,6,Mid,MR,RWD,4.2,Coupe,Coupe
+Porsche,Cayman S (987),Germany,2006,6,Mid,MR,RWD,5.1,Coupe,Coupe
+Porsche,Panamera Turbo,Germany,2014,8,Front,AWD,AWD,3.3,Sedan,Sedan
+Ram,1500 TRX,USA,2021,8,Front,AWD,AWD,3.7,Truck,Truck
+Ram,2500 Power Wagon,USA,2020,8,Front,AWD,AWD,8.3,Truck,Truck
+Renault,5 Turbo 2,France,1984,4,Mid,MR,RWD,6.7,Hatchback,Hatchback
+Renault,Clio RS (197),France,2007,4,Front,FF,FWD,4.2,Hatchback,Hatchback
+Renault,Clio RS (200),France,2010,4,Front,FF,FWD,5.9,Hatchback,Hatchback
+Renault,Clio V6,France,2004,6,Mid,MR,RWD,5.5,Hatchback,Hatchback
+Renault,Megane RS 265,France,2012,4,Front,FF,FWD,5.9,Hatchback,Hatchback
+Renault,Megane RS 275 Trophy-R,France,2015,4,Front,FF,FWD,2.9,Hatchback,Hatchback
+Renault,Twingo RS,France,2012,4,Front,FF,FWD,8.2,Hatchback,Hatchback
+Rimac,Nevera,Croatia,2022,0,Front,AWD,AWD,1.66,Coupe,Coupe
+Rivian,R1S Quad Motor,USA,2022,0,Front,AWD,AWD,3.1,SUV,SUV
+Rivian,R1T Quad Motor,USA,2022,0,Front,AWD,AWD,3.2,Truck,Truck
+Rolls-Royce,Ghost Black Badge,UK,2020,12,Front,FR,RWD,4.6,Sedan,Sedan
+Rolls-Royce,Wraith,UK,2018,12,Front,FR,RWD,4.4,Coupe,Coupe
+Roush,Mustang 427R,USA,2008,8,Front,FR,RWD,4.7,Coupe,Coupe
+Roush,Mustang Stage 3,USA,2012,8,Front,FR,RWD,4.5,Coupe,Coupe
+Saab,900 Turbo,Sweden,1991,4,Front,FF,FWD,7.5,Hatchback,Hatchback
+Saab,9000 Aero,Sweden,1997,4,Front,FF,FWD,6.5,Sedan,Sedan
+Saab,9-3 Viggen,Sweden,2001,4,Front,FF,FWD,6.5,Convertible,Convertible
+Saleen,Mustang S281 Supercharged,USA,2003,8,Front,FR,RWD,4.6,Coupe,Coupe
+Saleen,S7 Twin Turbo,USA,2005,8,Mid,MR,RWD,2.8,Coupe,Coupe
+Saturn,ION Red Line,USA,2005,4,Front,FF,FWD,6.1,Coupe,Coupe
+Saturn,Sky Red Line,USA,2008,4,Front,FR,RWD,4.2,Convertible,Convertible
+Seat,Ibiza Cupra,Spain,2002,4,Front,FF,FWD,6.6,Hatchback,Hatchback
+Seat,Leon Cupra 300,Spain,2017,4,Front,FF,FWD,5.1,Hatchback,Hatchback
+Skoda,Octavia vRS,Czech Republic,2016,4,Front,FF,FWD,6.6,Sedan,Sedan
+SSC,Ultimate Aero,USA,2009,8,Mid,MR,RWD,2.78,Coupe,Coupe
+Subaru,B RZ tS STI Version,Japan,2020,4,Front,FR,RWD,6.7,Coupe,Coupe
+Subaru,Baja Turbo,Japan,2005,4,Front,AWD,AWD,7.3,Truck,Truck
+Subaru,BRZ,Japan,2017,4,Front,FR,RWD,6.2,Coupe,Coupe
+Subaru,Forester XT,Japan,2004,4,Front,AWD,AWD,6.4,SUV,SUV
+Subaru,Impreza 22B STi,Japan,1998,4,Front,AWD,AWD,4.6,Coupe,Coupe
+Subaru,Impreza WRX (Blobeye),Japan,2005,4,Front,AWD,AWD,5.5,Sedan,Sedan
+Subaru,Impreza WRX STI (GC8),Japan,1998,4,Front,AWD,AWD,4.5,Sedan,Sedan
+Subaru,Impreza WRX STI (GD),Japan,2004,4,Front,AWD,AWD,4.4,Sedan,Sedan
+Subaru,Impreza WRX STI S203,Japan,2005,4,Front,AWD,AWD,4.6,Sedan,Sedan
+Subaru,Impreza WRX STI S206,Japan,2012,4,Front,AWD,AWD,4.5,Sedan,Sedan
+Subaru,Legacy GT Spec.B,Japan,2007,4,Front,AWD,AWD,6.4,Sedan,Sedan
+Subaru,Legacy GT Wagon,Japan,2008,4,Front,AWD,AWD,6.3,Wagon,Wagon
+Subaru,Levorg 2.0 GT-S,Japan,2016,4,Front,AWD,AWD,5.3,Wagon,Wagon
+Subaru,Outback XT,Japan,2020,4,Front,AWD,AWD,8.7,Wagon,Wagon
+Subaru,SVX,Japan,1994,6,Front,AWD,AWD,7.6,Coupe,Coupe
+Subaru,WRX STI (GR),Japan,2011,4,Front,AWD,AWD,5.3,Hatchback,Hatchback
+Subaru,WRX STI Type RA,Japan,2018,4,Front,AWD,AWD,5.5,Sedan,Sedan
+Subaru,WRX STI,Japan,2018,4,Front,AWD,AWD,5.3,Sedan,Sedan
+Suzuki,Cappuccino,Japan,1993,3,Front,FR,RWD,9,Convertible,Convertible
+Suzuki,Ignis Sport,Japan,2004,4,Front,FF,FWD,8.6,Hatchback,Hatchback
+Suzuki,Swift Sport (ZC31S),Japan,2007,4,Front,FF,FWD,8.5,Hatchback,Hatchback
+Suzuki,Swift Sport,Japan,2018,4,Front,FF,FWD,7.8,Hatchback,Hatchback
+Tesla,Cybertruck Tri-Motor,USA,2024,0,Front,AWD,AWD,2.6,Truck,Truck
+Tesla,Model 3 Performance,USA,2022,0,Front,AWD,AWD,2.9,Sedan,Sedan
+Tesla,Model S P85D,USA,2015,0,Front,AWD,AWD,3.1,Sedan,Sedan
+Tesla,Model S Plaid,USA,2022,0,Front,AWD,AWD,1.98,Sedan,Sedan
+Tesla,Model X P100D,USA,2018,0,Front,AWD,AWD,3.3,SUV,SUV
+Tesla,Model Y Performance,USA,2021,0,Front,AWD,AWD,3.1,SUV,SUV
+Tesla,Roadster (1st Gen),USA,2010,0,Mid,MR,RWD,3.7,Convertible,Convertible
+Toyota,4Runner TRD Pro,Japan,2021,6,Front,AWD,AWD,7.5,SUV,SUV
+Toyota,AE86 Corolla Levin,Japan,1985,4,Front,FR,RWD,8.5,Coupe,Coupe
+Toyota,Altezza RS200,Japan,1999,4,Front,FR,RWD,2.2,Sedan,Sedan
+Toyota,Aristo V300 Vertex Edition,Japan,2001,6,Front,FR,RWD,6.5,Sedan,Sedan
+Toyota,Camry TRD V6,Japan,2020,6,Front,FF,FWD,5.6,Sedan,Sedan
+Toyota,Celica GT-Four (ST205),Japan,1994,4,Front,AWD,AWD,5.9,Coupe,Coupe
+Toyota,Celica GT-S (ZZT231),Japan,2002,4,Front,FF,FWD,7.3,Coupe,Coupe
+Toyota,Celsior (UCF20),Japan,1996,8,Front,FR,RWD,5.9,Sedan,Sedan
+Toyota,Century V12,Japan,2000,12,Front,FR,RWD,6.5,Sedan,Sedan
+Toyota,Chaser Tourer V (JZX100),Japan,1998,6,Front,FR,RWD,6.5,Sedan,Sedan
+Toyota,Corolla XRS (E120),Japan,2005,4,Front,FF,FWD,7.1,Sedan,Sedan
+Toyota,Cresta Tourer V,Japan,1996,6,Front,FR,RWD,7.5,Sedan,Sedan
+Toyota,Crown Athlete 2.0T,Japan,2015,4,Front,FR,RWD,7.6,Sedan,Sedan
+Toyota,Crown Athlete G,Japan,2012,6,Front,FR,RWD,5.1,Sedan,Sedan
+Toyota,Crown Athlete,Japan,2005,6,Front,FR,RWD,6.2,Sedan,Sedan
+Toyota,GR Corolla,Japan,2023,3,Front,AWD,AWD,4.99,Hatchback,Hatchback
+Toyota,GR Supra,Japan,2021,6,Front,FR,RWD,3.9,Coupe,Coupe
+Toyota,GR86,Japan,2022,4,Front,FR,RWD,6,Coupe,Coupe
+Toyota,Highlander Hybrid Sport,Japan,2008,6,Front,AWD,AWD,7.5,SUV,SUV
+Toyota,IS 300 SportCross,Japan,2003,6,Front,FR,RWD,7.3,Wagon,Wagon
+Toyota,Mark II Tourer V,Japan,1996,6,Front,FR,RWD,5.3,Sedan,Sedan
+Toyota,Mark X 350S,Japan,2010,6,Front,FR,RWD,8.3,Sedan,Sedan
+Toyota,MR2 Turbo (SW20),Japan,1993,4,Mid,MR,RWD,5.7,Coupe,Coupe
+Toyota,MR-S (ZZW30),Japan,2003,4,Mid,MR,RWD,7.9,Convertible,Convertible
+Toyota,Starlet Glanza V,Japan,1998,4,Front,FF,FWD,11.9,Hatchback,Hatchback
+Toyota,Supra (A70),Japan,1988,6,Front,FR,RWD,6.5,Coupe,Coupe
+Toyota,Supra Turbo (A80),Japan,1998,6,Front,FR,RWD,5.1,Coupe,Coupe
+Toyota,Tacoma X-Runner,Japan,2008,6,Front,FR,RWD,6.8,Truck,Truck
+Toyota,Vitz RS Turbo,Japan,2003,4,Front,FF,FWD,6.5,Hatchback,Hatchback
+Toyota,Yaris GR Four (JDM),Japan,2021,3,Front,AWD,AWD,4.6,Hatchback,Hatchback
+Toyota,Yaris GRMN,Japan,2018,4,Front,FF,FWD,5.3,Hatchback,Hatchback
+TVR,Cerbera Speed Six,UK,2003,6,Front,FR,RWD,3.9,Coupe,Coupe
+TVR,Griffith 500,UK,1998,8,Front,FR,RWD,4.1,Convertible,Convertible
+TVR,Tuscan Speed Six,UK,2004,6,Front,FR,RWD,4.9,Coupe,Coupe
+Vauxhall,Monaro VXR,UK,2005,8,Front,FR,RWD,4.5,Coupe,Coupe
+Volkswagen,Amarok V6 TDI,Germany,2018,6,Front,AWD,AWD,7.4,Truck,Truck
+Volkswagen,Beetle RSI,Germany,2001,6,Front,AWD,AWD,6.4,Coupe,Coupe
+Volkswagen,Corrado VR6,Germany,1993,6,Front,FF,FWD,6.4,Coupe,Coupe
+Volkswagen,Golf GTI (Mk5),Germany,2006,4,Front,FF,FWD,6.5,Hatchback,Hatchback
+Volkswagen,Golf GTI (Mk6),Germany,2012,4,Front,FF,FWD,5.9,Hatchback,Hatchback
+Volkswagen,Golf GTI (Mk7),Germany,2017,4,Front,FF,FWD,6.7,Hatchback,Hatchback
+Volkswagen,Golf R (Mk6),Germany,2012,4,Front,AWD,AWD,5.7,Hatchback,Hatchback
+Volkswagen,Golf R (Mk7),Germany,2017,4,Front,AWD,AWD,4.7,Hatchback,Hatchback
+Volkswagen,Jetta GLI,Germany,2019,4,Front,FF,FWD,5.8,Sedan,Sedan
+Volkswagen,Lupo GTI,Germany,2003,4,Front,FF,FWD,7.7,Hatchback,Hatchback
+Volkswagen,Passat W8 4Motion,Germany,2003,8,Front,AWD,AWD,6.5,Sedan,Sedan
+Volkswagen,Phaeton W12,Germany,2005,12,Front,AWD,AWD,5.5,Sedan,Sedan
+Volkswagen,Polo GTI (6R),Germany,2012,4,Front,FF,FWD,6.1,Hatchback,Hatchback
+Volkswagen,Scirocco R,Germany,2013,4,Front,FF,FWD,5.1,Coupe,Coupe
+Volvo,850 T-5R,Sweden,1995,5,Front,FF,FWD,6.7,Wagon,Wagon
+Volvo,850R,Sweden,1996,5,Front,FF,FWD,6,Wagon,Wagon
+Volvo,C30 T5 R-Design,Sweden,2011,5,Front,FF,FWD,6.2,Hatchback,Hatchback
+Volvo,C70 T5 (1st Gen),Sweden,2006,5,Front,FF,FWD,7.3,Convertible,Convertible
+Volvo,S40 T5 AWD,Sweden,2005,5,Front,AWD,AWD,6.3,Sedan,Sedan
+Volvo,S60R,Sweden,2005,5,Front,AWD,AWD,5.4,Sedan,Sedan
+Volvo,V60 Polestar,Sweden,2016,4,Front,AWD,AWD,4.8,Wagon,Wagon

@@ -1,0 +1,19 @@
+brand,model,from_year,car_class,reason
+Chevrolet,Trailblazer SS,2007,SUV,low-confidence cylinders/drivetrain
+Dodge,Dart GT (1968),1968,Coupe,low-confidence cylinders/drivetrain
+GMC,Envoy XUV,2005,SUV,low-confidence cylinders/drivetrain
+GMC,Jimmy Cyclone Concept (Tribute),1999,SUV,low-confidence cylinders/drivetrain
+GMC,Yukon Denali,2020,SUV,low-confidence cylinders/drivetrain
+Jeep,Cherokee XJ 4.0 HO,1999,SUV,low-confidence cylinders/drivetrain
+Jeep,Comanche Eliminator,1991,Truck,low-confidence cylinders/drivetrain
+Jeep,Commander HEMI Limited,2008,SUV,low-confidence cylinders/drivetrain
+Kia,Telluride SX,2021,SUV,low-confidence cylinders/drivetrain
+Lincoln,Navigator L,2018,SUV,low-confidence cylinders/drivetrain
+Nissan,Juke Nismo RS,2015,SUV,low-confidence cylinders/drivetrain
+Oldsmobile,Starfire GT,1976,Coupe,low-confidence cylinders/drivetrain
+Plymouth,Valiant Scamp,1971,Coupe,low-confidence cylinders/drivetrain
+Renault,Laguna Coupe GT,2010,Coupe,low-confidence cylinders/drivetrain
+Saturn,VUE Red Line,2007,SUV,low-confidence cylinders/drivetrain
+Toyota,Hilux Surf SSR-X,1996,SUV,low-confidence cylinders/drivetrain
+Toyota,Land Cruiser 70 Series,1994,SUV,low-confidence cylinders/drivetrain
+Toyota,Soarer (Z30),1994,Coupe,low-confidence cylinders/drivetrain
