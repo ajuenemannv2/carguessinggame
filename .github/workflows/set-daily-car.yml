@@ -10,18 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
 
+      # The script only needs @supabase/supabase-js (a prod dependency), so skip
+      # devDependencies. npm ci also fails loudly if the lockfile drifts from
+      # package.json, instead of silently re-resolving like npm install.
       - name: Install dependencies
-        run: npm install
+        run: npm ci --omit=dev
 
       - name: Run setDailyCar.js
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SERVICE_ROLE_KEY: ${{ secrets.SERVICE_ROLE_KEY }}
-        run: node setDailyCar.js 
+        run: node scripts/setDailyCar.js
