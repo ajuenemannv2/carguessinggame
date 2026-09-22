@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;112,800;112,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,32 +6,32 @@
 
 @layer base {
   :root {
-    /* Midnight Garage palette */
-    --background: 240 6% 4%;       /* #0a0a0c cabin black */
-    --foreground: 220 8% 92%;
-    --card: 240 5% 7%;
-    --card-foreground: 220 8% 92%;
-    --popover: 240 5% 7%;
-    --popover-foreground: 220 8% 92%;
-    --primary: 36 95% 55%;         /* racing amber */
-    --primary-foreground: 240 6% 4%;
-    --secondary: 240 4% 12%;
-    --secondary-foreground: 220 8% 92%;
-    --muted: 240 4% 14%;
-    --muted-foreground: 220 5% 55%;
-    --accent: 36 95% 55%;
-    --accent-foreground: 240 6% 4%;
-    --destructive: 0 72% 55%;
+    /* Surfaces: cool graphite, three steps so layers read clearly */
+    --background: 224 22% 6%;
+    --foreground: 220 20% 96%;
+    --card: 224 18% 10%;
+    --card-foreground: 220 20% 96%;
+    --popover: 224 18% 12%;
+    --popover-foreground: 220 20% 96%;
+    --primary: 14 100% 57%;         /* signal orange — actions + brand only */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 224 16% 15%;
+    --secondary-foreground: 220 20% 96%;
+    --muted: 224 16% 15%;
+    --muted-foreground: 220 12% 66%;
+    --accent: 14 100% 57%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 62%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 4% 14%;
-    --input: 240 4% 14%;
-    --ring: 36 95% 55%;
-    --radius: 0.625rem;
+    --border: 224 14% 20%;
+    --input: 224 14% 20%;
+    --ring: 14 100% 57%;
+    --radius: 0.75rem;
 
     /* Game tile states */
-    --tile-correct: 145 65% 42%;   /* dash green */
-    --tile-close: 36 95% 55%;      /* amber */
-    --tile-wrong: 240 4% 16%;      /* dead gauge */
+    --tile-correct: 142 71% 45%;
+    --tile-close: 45 96% 56%;
+    --tile-wrong: 224 14% 18%;
 
     /* Motion system — one vocabulary, used everywhere */
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* playful overshoot */
@@ -46,11 +46,9 @@
     @apply bg-background text-foreground antialiased overflow-x-hidden;
     font-family: 'Inter', system-ui, sans-serif;
     min-height: 100dvh;
-    /* Night-road horizon: faint amber glow low on the hill, cool dark above */
     background:
-      radial-gradient(ellipse 90% 40% at 50% 108%, hsl(28 70% 12% / 0.55) 0%, transparent 60%),
-      radial-gradient(ellipse 120% 80% at 50% -10%, hsl(240 6% 8%) 0%, hsl(240 6% 4%) 55%),
-      hsl(240 6% 4%);
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(14 100% 57% / 0.10) 0%, transparent 60%),
+      hsl(var(--background));
   }
 
   ::selection {
@@ -60,8 +58,9 @@
 
 @layer components {
   .font-display {
-    font-family: 'Chakra Petch', 'Inter', sans-serif;
-    letter-spacing: 0.02em;
+    font-family: 'Archivo', 'Inter', sans-serif;
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
   }
   .font-mono-dash {
     font-family: 'JetBrains Mono', monospace;
@@ -69,73 +68,8 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* CRT / night-film atmosphere (toggleable — class lives on app root)  */
-  /* ------------------------------------------------------------------ */
-
-  /* Film grain: animated SVG turbulence, barely there */
-  .crt::before {
-    content: '';
-    position: fixed;
-    inset: -8px;
-    z-index: 70;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain-shift 0.9s steps(3) infinite;
-  }
-  @keyframes grain-shift {
-    0%   { transform: translate(0, 0); }
-    33%  { transform: translate(-4px, 3px); }
-    66%  { transform: translate(3px, -4px); }
-    100% { transform: translate(0, 0); }
-  }
-
-  /* Scanlines + vignette in one layer */
-  .crt::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 71;
-    pointer-events: none;
-    background:
-      repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 2px,
-        hsl(240 10% 2% / 0.13) 3px
-      ),
-      radial-gradient(ellipse 110% 95% at 50% 50%, transparent 62%, hsl(240 10% 2% / 0.5) 100%);
-  }
-
-  /* Halation: soft phosphor bloom on amber accents */
-  .halate {
-    text-shadow:
-      0 0 6px hsl(var(--primary) / 0.55),
-      0 0 18px hsl(var(--primary) / 0.25);
-  }
-  .halate-white {
-    text-shadow:
-      0 0 5px hsl(0 0% 100% / 0.35),
-      0 0 16px hsl(0 0% 100% / 0.12);
-  }
-
-  /* ------------------------------------------------------------------ */
   /* Motion system                                                       */
   /* ------------------------------------------------------------------ */
-
-  /* Idle breathing — Balatro cards never sit perfectly still */
-  .idle-drift {
-    animation: drift 6.5s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-  @keyframes drift {
-    from { transform: translateY(0) rotate(0.0deg); }
-    to   { transform: translateY(-2px) rotate(0.25deg); }
-  }
-  .idle-drift-slow {
-    animation: drift 9s ease-in-out infinite alternate-reverse;
-    will-change: transform;
-  }
 
   /* Hover/press life for interactive things */
   .live {
@@ -185,63 +119,6 @@
     to   { transform: translateY(0); opacity: 1; }
   }
 
-  /* Empty slot: enters with the stagger, then breathes forever.
-     (One class because multiple classes setting `animation` don't merge.) */
-  .slot-breathe {
-    animation:
-      rise 0.5s var(--ease-glide) both,
-      drift 7s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-
-  /* Redline pulse on last guess */
-  .redline-pulse {
-    animation: redline 1.1s ease-in-out infinite;
-  }
-  @keyframes redline {
-    0%, 100% { box-shadow: 0 0 0 0 hsl(0 72% 55% / 0); }
-    50%      { box-shadow: 0 0 14px 1px hsl(0 72% 55% / 0.45); }
-  }
-
-  /* Corner sparkle (the old Cartexto wordmark twinkle, reborn) */
-  .sparkle {
-    animation: twinkle 2.8s ease-in-out infinite;
-    transform-origin: center;
-    will-change: transform, opacity;
-  }
-  @keyframes twinkle {
-    0%, 100% { transform: scale(0.7) rotate(0deg);  opacity: 0.5; }
-    45%      { transform: scale(1.15) rotate(18deg); opacity: 1; }
-    60%      { transform: scale(0.95) rotate(24deg); opacity: 0.85; }
-  }
-
-  /* Subtle carbon weave for header strip only */
-  .carbon-strip {
-    background-image:
-      linear-gradient(45deg, hsl(240 5% 8%) 25%, transparent 25%, transparent 75%, hsl(240 5% 8%) 75%),
-      linear-gradient(45deg, hsl(240 5% 8%) 25%, hsl(240 5% 6%) 25%, hsl(240 5% 6%) 75%, hsl(240 5% 8%) 75%);
-    background-size: 8px 8px;
-    background-position: 0 0, 4px 4px;
-  }
-
-  /* Touge horizon: thin neon gradient under the header — the night road */
-  .touge-line {
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      hsl(var(--primary) / 0.7) 30%,
-      hsl(330 80% 60% / 0.55) 70%,
-      transparent 100%
-    );
-    filter: blur(0.4px);
-    animation: touge-shimmer 7s ease-in-out infinite alternate;
-  }
-  @keyframes touge-shimmer {
-    from { opacity: 0.55; background-position: 0% 0; }
-    to   { opacity: 0.95; }
-  }
-
   /* Odometer-style number roll */
   .odo-roll {
     animation: odo 0.5s var(--ease-glide) both;
@@ -257,7 +134,6 @@
 
   /* Winning row: one big green pulse once every tile has landed */
   .win-row {
-    border-radius: 0.5rem;
     animation: win-pulse 1.4s var(--ease-glide) both;
   }
   @keyframes win-pulse {
@@ -338,14 +214,40 @@
     100%    { transform: translateX(100%); }
   }
 
+  /* New guess row slides in at the top of the list */
+  .row-in {
+    animation: row-drop 0.45s var(--ease-glide) both;
+  }
+  @keyframes row-drop {
+    from { transform: translateY(-8px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Before the first guess the input gently pulses to say "start here" */
+  .input-attention {
+    animation: attention 2.4s ease-in-out 0.8s infinite;
+  }
+  .input-attention:focus-within {
+    animation: none;
+  }
+  @keyframes attention {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); border-color: hsl(var(--border)); }
+    50%      { box-shadow: 0 0 0 4px hsl(var(--primary) / 0.18); border-color: hsl(var(--primary) / 0.7); }
+  }
+
+  /* Answer photo develops in when the round ends */
+  .reveal-in {
+    animation: develop 1.1s var(--ease-glide) both;
+  }
+  @keyframes develop {
+    from { filter: blur(14px) brightness(0.4); transform: scale(1.06); }
+    to   { filter: blur(0) brightness(1); transform: scale(1); }
+  }
+
   /* Motion is decoration, never a requirement */
   @media (prefers-reduced-motion: reduce) {
-    .idle-drift, .idle-drift-slow, .sparkle, .touge-line, .redline-pulse,
-    .crt::before {
-      animation: none !important;
-    }
-    .slot-breathe, .streak-ember, .milestone-glow, .share-shine::after { animation: none !important; }
-    .win-row, .delta-pop, .modal-rise, .badge-pop, .bar-grow {
+    .input-attention, .streak-ember, .milestone-glow, .share-shine::after { animation: none !important; }
+    .win-row, .row-in, .reveal-in, .delta-pop, .modal-rise, .badge-pop, .bar-grow {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
     }

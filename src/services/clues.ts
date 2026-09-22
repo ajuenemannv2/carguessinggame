@@ -37,6 +37,9 @@ export interface Clue {
   status: ClueStatus;
 }
 
+/** "Not Ford" for one, "3 ruled out" for more, so it fits a small slot. */
+const notList = (items: string[]) => (items.length === 1 ? `Not ${items[0]}` : `${items.length} ruled out`);
+
 /** Summarises what the player has learned so far into one readable line per attribute. */
 export function deriveClues(guesses: CarGuess[]): Clue[] {
   const textClue = (
@@ -48,7 +51,7 @@ export function deriveClues(guesses: CarGuess[]): Clue[] {
     if (hit) return { label, value: pick(hit.car) ?? '—', status: 'known' };
     const ruledOut = [...new Set(guesses.map((g) => pick(g.car)).filter(Boolean))];
     return ruledOut.length
-      ? { label, value: `not ${ruledOut.join(', ')}`, status: 'narrowed' }
+      ? { label, value: notList(ruledOut as string[]), status: 'narrowed' }
       : { label, value: '?', status: 'unknown' };
   };
 
@@ -85,10 +88,10 @@ export function deriveClues(guesses: CarGuess[]): Clue[] {
     const hit = guesses.find((g) => g.feedback.drivetrain.state === 'correct');
     if (hit) return { label: 'Layout', value: hit.car.drivetrain ?? '—', status: 'known' };
     const close = guesses.find((g) => g.feedback.drivetrain.state === 'close');
-    if (close) return { label: 'Layout', value: `${close.car.drivetrain_simple}, not ${close.car.drivetrain}`, status: 'narrowed' };
+    if (close) return { label: 'Layout', value: `${close.car.drivetrain_simple}`, status: 'narrowed' };
     const ruledOut = [...new Set(guesses.map((g) => g.car.drivetrain_simple).filter(Boolean))];
     return ruledOut.length
-      ? { label: 'Layout', value: `not ${ruledOut.join(', ')}`, status: 'narrowed' }
+      ? { label: 'Layout', value: notList(ruledOut as string[]), status: 'narrowed' }
       : { label: 'Layout', value: '?', status: 'unknown' };
   };
 
@@ -99,7 +102,7 @@ export function deriveClues(guesses: CarGuess[]): Clue[] {
     textClue('Country', (c) => c.country, (g) => g.feedback.country),
     rangeClue('Year', (c) => c.from_year, (g) => g.feedback.year, 5, (c) => (c.from_year ? String(c.from_year) : null)),
     layoutClue(),
-    rangeClue('Cyl', cyl, (g) => g.feedback.cylinders, 2, (c) => c.cylinders),
+    rangeClue('Cylinders', cyl, (g) => g.feedback.cylinders, 2, (c) => c.cylinders),
     textClue('Class', (c) => c.car_class, (g) => g.feedback.carClass),
   ];
 }

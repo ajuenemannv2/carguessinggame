@@ -17,8 +17,7 @@ import { useCountdown } from '@/hooks/use-countdown';
 import { Flame } from 'lucide-react';
 import GuessRow from './GuessRow';
 import GuessInput from './GuessInput';
-import TachCounter from './TachCounter';
-import ClueBoard from './ClueBoard';
+import MysteryCard from './MysteryCard';
 import ResultModal from './ResultModal';
 
 /** Time for the six tiles to finish flipping before we react to the result */
@@ -140,116 +139,111 @@ export default function GameBoard({ onStatsChanged, onShowStats }: Props) {
   if (error) {
     return (
       <div className="text-center py-16 px-6">
-        <p className="font-display text-destructive mb-2">Couldn't load today's puzzle</p>
-        <p className="text-sm text-muted-foreground">{error}</p>
+        <p className="font-display font-bold text-destructive mb-2">Couldn't load today's puzzle</p>
+        <p className="text-sm text-muted-foreground mb-4">{error}</p>
+        <button
+          onClick={() => window.location.reload()}
+          className="rounded-xl bg-secondary px-5 py-2.5 text-sm font-semibold"
+        >
+          Try again
+        </button>
       </div>
     );
   }
 
   if (!target) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 gap-3" aria-busy="true">
-        <div className="w-8 h-8 rounded-full border-2 border-border border-t-primary animate-spin" />
-        <p className="text-xs uppercase tracking-widest text-muted-foreground">Loading</p>
+      <div className="flex flex-col gap-3" aria-busy="true">
+        <div className="h-[19rem] rounded-2xl border border-border bg-card animate-pulse" />
+        <div className="h-[3.75rem] rounded-xl border-2 border-border bg-card animate-pulse" />
       </div>
     );
   }
 
+  const newestFirst = guesses.map((g, i) => ({ g, i })).reverse();
+
   return (
-    <div className="flex flex-col gap-4">
-      {/* Status bar: date + streak + tach */}
-      <div className="rise-in flex items-center justify-between px-0.5">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="font-mono-dash text-[11px] text-muted-foreground uppercase tracking-wider">
-            Daily · {todayKey()}
-          </span>
-          {streak > 0 && (
-            <span
-              className={`flex items-center gap-0.5 rounded-full border px-1.5 py-0.5 font-mono-dash text-[10px] font-bold ${
-                finished
-                  ? 'border-primary/40 text-primary'
-                  : 'border-primary/60 text-primary streak-ember'
-              }`}
-              title={finished ? `${streak}-day streak` : `Win today to keep your ${streak}-day streak`}
-            >
-              <Flame className="w-3 h-3" />
-              {streak}
-            </span>
-          )}
-        </div>
-        <TachCounter used={guesses.length} />
-      </div>
+    <div className="flex flex-col gap-3">
+      <MysteryCard
+        clues={clues}
+        remaining={finished ? 1 : remaining}
+        previous={finished ? 1 : previousRemaining}
+        total={cars.length}
+        results={guesses.map((g) => g.feedback.isWin)}
+        finished={finished}
+        won={won}
+        target={target}
+      />
 
-      {!finished && guesses.length === 0 && streak > 0 && (
-        <p className="rise-in -mt-2 px-0.5 text-[11px] text-primary/80">
-          Your {streak}-day streak is on the line. Win today to keep it.
-        </p>
-      )}
-
-      {/* Guess rows */}
-      <div className="space-y-3">
-        {guesses.map((g) => (
-          <GuessRow key={g.car.id} guess={g} animate={g.car.id === lastAnimated} />
-        ))}
-
-        {/* Empty slots */}
-        {!finished &&
-          Array.from({ length: MAX_GUESSES - guesses.length }).map((_, i) => (
-            <div
-              key={`empty-${i}`}
-              className={`grid grid-cols-6 gap-1 ${
-                i === 0 && guesses.length === MAX_GUESSES - 1 ? 'redline-pulse rounded-md' : ''
-              }`}
-            >
-              {Array.from({ length: 6 }).map((_, j) => (
-                <div
-                  key={j}
-                  className="slot-breathe rounded-md min-h-[3.4rem] border border-border/50 bg-card/40"
-                  style={{ animationDelay: `${(i * 6 + j) * 40}ms, ${(i * 5 + j) * 300}ms` }}
-                />
-              ))}
-            </div>
-          ))}
-      </div>
-
-      {!finished && guesses.length > 0 && (
-        <ClueBoard
-          clues={clues}
-          remaining={remaining}
-          previous={previousRemaining}
-          total={cars.length}
-          pulseKey={guesses.length}
+      {!finished && (
+        <GuessInput
+          cars={cars}
+          disabledIds={guessedIds}
+          disabled={finished}
+          attention={guesses.length === 0}
+          guessNumber={guesses.length + 1}
+          onGuess={handleGuess}
         />
       )}
 
-      {/* Input pinned under the board */}
-      {!finished && (
-        <GuessInput cars={cars} disabledIds={guessedIds} disabled={finished} onGuess={handleGuess} />
+      {!finished && guesses.length === 0 && (
+        <div className="rise-in rounded-xl border border-border bg-card/50 p-4 space-y-3" style={{ animationDelay: '120ms' }}>
+          {streak > 0 && (
+            <p className="flex items-center gap-2 text-sm font-semibold text-primary">
+              <Flame className="w-4 h-4" /> Win today to keep your {streak}-day streak
+            </p>
+          )}
+          <p className="text-sm text-muted-foreground">
+            You have 6 guesses. Each one is compared with the mystery car on six specs:
+          </p>
+          <div className="grid grid-cols-3 gap-1.5 text-xs font-semibold">
+            <span className="rounded-lg px-2 py-2 text-center" style={{ background: 'hsl(var(--tile-correct))', color: 'hsl(150 60% 7%)' }}>
+              Match
+            </span>
+            <span className="rounded-lg px-2 py-2 text-center" style={{ background: 'hsl(var(--tile-close))', color: 'hsl(40 60% 8%)' }}>
+              Close
+            </span>
+            <span className="rounded-lg px-2 py-2 text-center" style={{ background: 'hsl(var(--tile-wrong))' }}>
+              No match
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Close means within 5 years, within 2 cylinders, or the same driven wheels. Arrows point toward the answer.
+          </p>
+        </div>
       )}
 
       {finished && !showResult && (
-        <div className="rise-in rounded-lg border border-border/70 bg-card/50 p-4 flex flex-col items-center gap-3">
+        <div className="rise-in rounded-xl border border-border bg-card p-4 flex items-center justify-between gap-3">
           {countdown.done ? (
             <button
               onClick={() => window.location.reload()}
-              className="live w-full rounded-lg bg-primary text-primary-foreground font-display py-3 text-sm"
+              className="w-full rounded-xl bg-primary text-primary-foreground font-display font-bold py-3.5"
             >
-              A new car is ready — play now
+              Play today's car
             </button>
           ) : (
             <>
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground">Next car in</span>
-              <span className="font-mono-dash text-3xl font-bold text-foreground halate-white">{countdown.label}</span>
+              <div>
+                <div className="text-xs font-semibold text-muted-foreground">Next car in</div>
+                <div className="font-mono-dash text-2xl font-bold">{countdown.label}</div>
+              </div>
               <button
                 onClick={() => setShowResult(true)}
-                className="live w-full rounded-lg bg-secondary text-foreground font-display py-3 text-sm"
+                className="rounded-xl bg-primary text-primary-foreground font-display font-bold px-5 py-3 text-sm"
               >
-                Show result
+                Results
               </button>
             </>
           )}
         </div>
       )}
+
+      <div className="flex flex-col gap-2">
+        {newestFirst.map(({ g, i }) => (
+          <GuessRow key={g.car.id} guess={g} index={i} animate={g.car.id === lastAnimated} />
+        ))}
+      </div>
 
       <ResultModal
         open={showResult}

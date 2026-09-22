@@ -2,7 +2,7 @@
 
 **A daily car-guessing game for car people — one mystery car, six guesses, new puzzle at midnight.**
 
-Guess by attributes, Wordle-style: brand, country, year, drivetrain layout, cylinders, and class each light up green (match), orange (close — e.g. within 5 years, or FR vs MR both being RWD), or black. Build a streak, climb the leaderboard, share your grid.
+Guess by attributes, Wordle-style: brand, country, year, drivetrain layout, cylinders, and class each light up green (match), yellow (close — e.g. within 5 years, or FR vs MR both being RWD), or grey. A mystery-car card fills in as you learn specs and counts how many cars could still be the answer. Build a streak, climb the leaderboard, share your grid.
 
 > 🎮 **Play it:** _(deployment URL goes here after launch — see `SETUP.md`)_
 
@@ -13,7 +13,8 @@ Guess by attributes, Wordle-style: brand, country, year, drivetrain layout, cyli
 - **Accounts, friends & leaderboards** (Supabase auth + RLS) — global and friends-only boards
 - **Streaks & stats** with local-first persistence that syncs when signed in
 - **Wordle-style share grid** with streak and flavor lines — the viral loop
-- **"Midnight Garage" UI** — a dark, gauge-lit visual theme built with Tailwind + shadcn/ui, PWA-installable
+- **Reward loop** — mystery-car card with a shrinking "cars possible" count, synced sound + haptics, confetti scaled to the win, streaks, 11 badges, live countdown to the next car
+- **Clean dark UI** — graphite + signal orange, Archivo display type, built with Tailwind + shadcn/ui, PWA-installable
 - **Tasteful, policy-safe ad slots** that activate purely by config (`docs/ADSENSE_SETUP.md`)
 
 ## The fun part: a self-optimizing marketing robot 🤖

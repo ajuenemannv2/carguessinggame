@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import type { CarRow, GuessFeedback } from '@/types/car';
-import { MAX_GUESSES, WIN_FLAVOR, buildShareText } from '@/services/game';
+import { MAX_GUESSES, buildShareText, puzzleNumber } from '@/services/game';
 import { loadStats } from '@/services/stats';
 import { useCountdown } from '@/hooks/use-countdown';
 import { useCountUp } from '@/hooks/use-count-up';
-import { Share2, Check, BarChart3, Flame } from 'lucide-react';
+import { Share2, Check, BarChart3, Flame, X } from 'lucide-react';
 import AdSlot from '@/components/layout/AdSlot';
 import BadgeIcon from './BadgeIcon';
 import type { RoundSummary } from './GameBoard';
@@ -27,8 +27,8 @@ function MiniStat({ label, value, from, delay }: { label: string; value: number;
   const bumped = value > from;
   return (
     <div className="flex flex-col items-center gap-0.5">
-      <span className={`font-mono-dash text-xl font-bold ${bumped ? 'text-primary halate' : 'text-foreground'}`}>{shown}</span>
-      <span className="text-[9px] uppercase tracking-widest text-muted-foreground text-center">{label}</span>
+      <span className={`font-mono-dash text-xl font-bold ${bumped ? 'text-primary' : 'text-foreground'}`}>{shown}</span>
+      <span className="text-[11px] font-semibold text-muted-foreground text-center">{label}</span>
     </div>
   );
 }
@@ -63,28 +63,33 @@ export default function ResultModal({ open, won, car, feedbacks, summary, onClos
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onClick={onClose}>
       <div
-        className="modal-rise w-full sm:max-w-md bg-card border border-border rounded-t-2xl sm:rounded-2xl overflow-hidden safe-bottom max-h-[92dvh] overflow-y-auto scrollbar-none"
+        className="modal-rise relative w-full sm:max-w-md bg-card border border-border rounded-t-2xl sm:rounded-2xl overflow-hidden safe-bottom max-h-[92dvh] overflow-y-auto scrollbar-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Verdict strip */}
         <div
-          className="px-5 py-4"
+          className="relative px-5 py-4"
           style={{
             background: won ? 'hsl(var(--tile-correct) / 0.15)' : 'hsl(0 72% 55% / 0.12)',
             color: won ? 'hsl(var(--tile-correct))' : 'hsl(0 72% 65%)',
           }}
         >
-          <div className="font-display text-lg tracking-wide">
-            {won ? `Got it in ${feedbacks.length}/${MAX_GUESSES}` : 'Out of guesses'}
+          <div className="text-xs font-semibold opacity-80">No. {puzzleNumber()}</div>
+          <div className="font-display font-extrabold text-2xl leading-tight mt-0.5">
+            {won ? `Solved in ${feedbacks.length}/${MAX_GUESSES}` : 'Not solved'}
           </div>
-          <div className="text-xs opacity-80 mt-0.5">
-            {won
-              ? WIN_FLAVOR[feedbacks.length - 1]
-              : best >= 4
-                ? `So close — your best guess matched ${best} of 6.`
-                : 'Not today. New car at midnight.'}
-          </div>
+          {!won && best > 0 && (
+            <div className="text-sm opacity-90 mt-1">Your closest guess matched {best} of 6 specs.</div>
+          )}
         </div>
+
+        <button
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-3 top-3 rounded-full p-2 text-muted-foreground hover:text-foreground"
+        >
+          <X className="w-5 h-5" />
+        </button>
 
         <div className="p-5 space-y-4">
           {/* Streak callout */}
@@ -96,13 +101,13 @@ export default function ResultModal({ open, won, car, feedbacks, summary, onClos
             >
               <Flame className="w-6 h-6 text-primary streak-ember shrink-0" />
               <div className="min-w-0">
-                <div className="font-display text-sm text-foreground">
-                  {summary?.milestone ? `${summary.milestone}-day streak!` : `${after.currentStreak}-day streak`}
+                <div className="font-display font-bold text-sm text-foreground">
+                  {after.currentStreak}-day streak
                 </div>
                 <div className="text-[11px] text-muted-foreground">
                   {after.currentStreak > before.maxStreak && after.currentStreak > 1
-                    ? 'New personal best. Come back tomorrow to push it further.'
-                    : 'Come back tomorrow to keep it going.'}
+                    ? 'Your longest streak so far.'
+                    : 'Play tomorrow to keep it going.'}
                 </div>
               </div>
             </div>
@@ -111,7 +116,7 @@ export default function ResultModal({ open, won, car, feedbacks, summary, onClos
             <div className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5">
               <Flame className="w-6 h-6 text-muted-foreground shrink-0" />
               <div className="text-[11px] text-muted-foreground">
-                Your {before.currentStreak}-day streak ended. Start a new one tomorrow.
+                Your {before.currentStreak}-day streak ended.
               </div>
             </div>
           )}
@@ -119,7 +124,7 @@ export default function ResultModal({ open, won, car, feedbacks, summary, onClos
           {/* New badges */}
           {summary && summary.badges.length > 0 && (
             <div className="space-y-1.5">
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Badge unlocked</div>
+              <div className="text-xs font-semibold text-muted-foreground">Badge unlocked</div>
               <div className="flex flex-wrap gap-2">
                 {summary.badges.map((b, i) => (
                   <div
@@ -129,7 +134,7 @@ export default function ResultModal({ open, won, car, feedbacks, summary, onClos
                   >
                     <BadgeIcon icon={b.icon} className="w-4 h-4 text-primary" />
                     <div>
-                      <div className="font-display text-xs text-foreground leading-tight">{b.name}</div>
+                      <div className="font-display font-bold text-xs text-foreground leading-tight">{b.name}</div>
                       <div className="text-[10px] text-muted-foreground leading-tight">{b.hint}</div>
                     </div>
                   </div>
@@ -148,9 +153,9 @@ export default function ResultModal({ open, won, car, feedbacks, summary, onClos
           )}
 
           <div>
-            <h2 className="font-display text-xl text-foreground">
+            <h2 className="font-display font-extrabold text-xl text-foreground">
               {car.brand} {car.model}
-              {car.generation && <span className="text-primary ml-2 text-base">{car.generation}</span>}
+              {car.generation && <span className="text-muted-foreground font-bold ml-2 text-base">{car.generation}</span>}
             </h2>
             <p className="font-mono-dash text-xs text-muted-foreground mt-1">
               {car.country} · {car.from_year}
@@ -202,14 +207,14 @@ export default function ResultModal({ open, won, car, feedbacks, summary, onClos
           <div className="flex gap-2 pt-1">
             <button
               onClick={share}
-              className="share-shine flex-1 flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-foreground font-display py-3 text-sm active:scale-[0.98] transition-transform"
+              className="share-shine flex-1 flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-foreground font-display font-bold py-3.5 active:scale-[0.98] transition-transform"
             >
               {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
               {copied ? 'Copied' : 'Share result'}
             </button>
             <button
               onClick={onShowStats}
-              className="flex items-center justify-center gap-2 rounded-lg bg-secondary text-foreground font-display px-4 py-3 text-sm active:scale-[0.98] transition-transform"
+              className="flex items-center justify-center gap-2 rounded-lg bg-secondary text-foreground font-display font-bold px-4 py-3.5 text-sm active:scale-[0.98] transition-transform"
             >
               <BarChart3 className="w-4 h-4" />
               Stats
@@ -217,7 +222,7 @@ export default function ResultModal({ open, won, car, feedbacks, summary, onClos
           </div>
 
           <div className="text-center pt-1">
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Next car in</div>
+            <div className="text-xs font-semibold text-muted-foreground">Next car in</div>
             <div className="font-mono-dash text-2xl font-bold text-foreground">{countdown.label}</div>
           </div>
 

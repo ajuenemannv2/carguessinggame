@@ -107,29 +107,25 @@ export function saveGameState(state: DailyGameState): void {
   localStorage.setItem(GAME_KEY, JSON.stringify(state));
 }
 
-/** Bragging line per winning guess count — the share text should make people ask "in TWO?" */
-export const WIN_FLAVOR = [
-  'First guess. Absurd. 🎯',
-  'Got it in two. Showing off.',
-  'Three guesses. Knows their cars.',
-  'Four. Solid.',
-  'Five — cut it close.',
-  'Saved it on the last guess. 😮‍💨',
-];
-const LOSS_FLAVOR = 'Not today. New car at midnight.';
+/** Day 1 of the daily puzzle. Puzzle numbers count up from here. */
+const LAUNCH_DATE = '2026-06-11';
 
-/** Builds the shareable emoji grid (like Wordle share) with streak + flavor lines */
+export function puzzleNumber(date = todayKey()): number {
+  const day = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
+  return Math.max(1, Math.round((day(date) - day(LAUNCH_DATE)) / 86_400_000) + 1);
+}
+
+/** Builds the shareable emoji grid (like Wordle share) with an optional streak line */
 export function buildShareText(guesses: GuessFeedback[], won: boolean, streak = 0): string {
   const n = won ? String(guesses.length) : 'X';
   const rows = guesses
     .map((f) =>
       [f.brand, f.country, f.year, f.drivetrain, f.cylinders, f.carClass]
-        .map((i) => (i.state === 'correct' ? '🟩' : i.state === 'close' ? '🟧' : '⬛'))
+        .map((i) => (i.state === 'correct' ? '🟩' : i.state === 'close' ? '🟨' : '⬛'))
         .join('')
     )
     .join('\n');
-  const flavor = won ? WIN_FLAVOR[guesses.length - 1] ?? '' : LOSS_FLAVOR;
-  const streakLine = won && streak >= 2 ? `\n🔥 ${streak}-day streak` : '';
-  const site = typeof window !== 'undefined' ? `\n🏁 ${window.location.origin}` : '';
-  return `Wheels of Fortune ${todayKey()} ${n}/${MAX_GUESSES}\n\n${rows}\n\n${flavor}${streakLine}${site}`;
+  const streakLine = won && streak >= 2 ? `\n🔥 ${streak}` : '';
+  const site = typeof window !== 'undefined' ? `\n${window.location.host}` : '';
+  return `Wheels of Fortune #${puzzleNumber()} ${n}/${MAX_GUESSES}\n\n${rows}\n${streakLine}${site}`;
 }

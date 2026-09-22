@@ -1,6 +1,4 @@
 import { useCallback, useState } from 'react';
-
-const CRT_KEY = 'wof_crt';
 import Header from '@/components/layout/Header';
 import AdSlot from '@/components/layout/AdSlot';
 import GameBoard from '@/components/game/GameBoard';
@@ -8,27 +6,18 @@ import StatsModal from '@/components/game/StatsModal';
 import LeaderboardModal from '@/components/game/LeaderboardModal';
 import AuthModal from '@/components/game/AuthModal';
 import HowToPlay from '@/components/game/HowToPlay';
-import { loadStats } from '@/services/stats';
+import { liveStreak, loadStats } from '@/services/stats';
+import { todayKey } from '@/services/game';
 import { isMuted, setMuted } from '@/services/feel';
 import { Volume2, VolumeX } from 'lucide-react';
-
-const HELP_SEEN_KEY = 'wof_help_seen';
 
 export default function Index() {
   const [stats, setStats] = useState(loadStats);
   const [showStats, setShowStats] = useState(false);
   const [showBoard, setShowBoard] = useState(false);
   const [showAuth, setShowAuth] = useState(false);
-  const [showHelp, setShowHelp] = useState(() => !localStorage.getItem(HELP_SEEN_KEY));
+  const [showHelp, setShowHelp] = useState(false);
   const [muted, setMutedState] = useState(isMuted);
-  const [crt, setCrt] = useState(() => localStorage.getItem(CRT_KEY) !== 'off');
-
-  const toggleCrt = useCallback(() => {
-    setCrt((v) => {
-      localStorage.setItem(CRT_KEY, v ? 'off' : 'on');
-      return !v;
-    });
-  }, []);
 
   const toggleSound = useCallback(() => {
     setMutedState((m) => {
@@ -37,55 +26,39 @@ export default function Index() {
     });
   }, []);
 
-  const closeHelp = useCallback(() => {
-    localStorage.setItem(HELP_SEEN_KEY, '1');
-    setShowHelp(false);
-  }, []);
+  const closeHelp = useCallback(() => setShowHelp(false), []);
 
   return (
-    <div className={`min-h-dvh flex flex-col ${crt ? 'crt' : ''}`}>
+    <div className="min-h-dvh flex flex-col">
       <Header
+        streak={liveStreak(stats, todayKey())}
         onStats={() => setShowStats(true)}
         onHelp={() => setShowHelp(true)}
         onLeaderboard={() => setShowBoard(true)}
         onAuth={() => setShowAuth(true)}
       />
 
-      <main className="flex-1 w-full max-w-lg mx-auto px-3 py-4 flex flex-col gap-4">
-        <AdSlot variant="banner" slot={import.meta.env.VITE_AD_SLOT_TOP} />
-
+      <main className="flex-1 w-full max-w-lg mx-auto px-3 py-3 flex flex-col gap-4">
         <GameBoard
           onStatsChanged={() => setStats(loadStats())}
           onShowStats={() => setShowStats(true)}
         />
 
-        <AdSlot variant="rect" slot={import.meta.env.VITE_AD_SLOT_BOTTOM} className="mt-2" />
+        {/* Ads live below the game so the puzzle is always the first thing you see */}
+        <AdSlot variant="banner" slot={import.meta.env.VITE_AD_SLOT_TOP} className="mt-2" />
+        <AdSlot variant="rect" slot={import.meta.env.VITE_AD_SLOT_BOTTOM} />
       </main>
 
-      <footer className="py-4 flex items-center justify-center gap-3">
-        <p className="text-[10px] uppercase tracking-widest text-muted-foreground/60">
-          A new mystery car every day
-        </p>
-        <button
-          onClick={toggleCrt}
-          aria-pressed={crt}
-          title="Toggle CRT filter"
-          className={`live font-mono-dash text-[9px] uppercase tracking-widest border rounded px-1.5 py-0.5 transition-colors ${
-            crt ? 'border-primary/50 text-primary/80' : 'border-border text-muted-foreground/50'
-          }`}
-        >
-          CRT
-        </button>
+      <footer className="py-5 flex items-center justify-center gap-3 text-xs text-muted-foreground">
+        <span>New car every day at midnight</span>
+        <span aria-hidden="true">·</span>
         <button
           onClick={toggleSound}
           aria-pressed={!muted}
-          aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-          title={muted ? 'Sound off' : 'Sound on'}
-          className={`live border rounded px-1.5 py-0.5 transition-colors ${
-            muted ? 'border-border text-muted-foreground/50' : 'border-primary/50 text-primary/80'
-          }`}
+          className="flex items-center gap-1 hover:text-foreground transition-colors"
         >
-          {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+          {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+          {muted ? 'Sound off' : 'Sound on'}
         </button>
       </footer>
 

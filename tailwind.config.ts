@@ -72,7 +72,7 @@ export default {
 			},
 			fontFamily: {
 				sans: ['Inter', 'sans-serif'],
-				display: ['Orbitron', 'sans-serif'], // Kept for logo but used overwhelmingly less
+				display: ['Archivo', 'Inter', 'sans-serif'],
 				mono: ['JetBrains Mono', 'monospace'],
 			},
 			boxShadow: {

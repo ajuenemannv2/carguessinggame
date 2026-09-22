@@ -7,10 +7,13 @@ interface Props {
   cars: CarRow[];
   disabledIds: Set<string>;
   disabled: boolean;
+  /** Draw the eye to the input before the first guess */
+  attention?: boolean;
+  guessNumber: number;
   onGuess: (car: CarRow) => void;
 }
 
-export default function GuessInput({ cars, disabledIds, disabled, onGuess }: Props) {
+export default function GuessInput({ cars, disabledIds, disabled, attention, guessNumber, onGuess }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0);
@@ -33,46 +36,16 @@ export default function GuessInput({ cars, disabledIds, disabled, onGuess }: Pro
   };
 
   return (
-    <div className="relative">
-      {/* Suggestion list opens UPWARD so the keyboard doesn't hide it on mobile */}
-      {open && matches.length > 0 && (
-        <ul
-          className="absolute bottom-full mb-2 left-0 right-0 z-30 rounded-lg border border-border bg-popover shadow-2xl overflow-hidden"
-          role="listbox"
-        >
-          {matches.map((c, i) => (
-            <li key={c.id}>
-              <button
-                type="button"
-                role="option"
-                aria-selected={i === highlight}
-                className={`w-full text-left px-4 py-3 text-sm flex items-baseline justify-between gap-2 transition-colors ${
-                  i === highlight ? 'bg-secondary text-foreground' : 'text-foreground/80'
-                }`}
-                onMouseEnter={() => setHighlight(i)}
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  pick(c);
-                }}
-              >
-                <span className="font-display truncate">{carLabel(c)}</span>
-                <span className="text-[10px] text-muted-foreground shrink-0 font-mono-dash">
-                  {c.from_year ?? ''}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-
+    <div className="relative z-30">
       <div
-        className={`flex items-center gap-2 rounded-lg border bg-card px-3 transition-colors ${
-          disabled ? 'opacity-50' : 'border-border focus-within:border-primary/70'
-        }`}
+        className={`flex items-center gap-3 rounded-xl border-2 bg-card px-4 transition-colors ${
+          disabled ? 'opacity-50 border-border' : 'border-border focus-within:border-primary'
+        } ${attention ? 'input-attention' : ''}`}
       >
-        <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+        <Search className="w-5 h-5 text-muted-foreground shrink-0" />
         <input
           ref={inputRef}
+          data-testid="guess-input"
           type="text"
           inputMode="search"
           autoComplete="off"
@@ -80,8 +53,9 @@ export default function GuessInput({ cars, disabledIds, disabled, onGuess }: Pro
           spellCheck={false}
           disabled={disabled}
           value={query}
-          placeholder="Name that car…"
-          className="w-full bg-transparent py-3.5 text-base outline-none placeholder:text-muted-foreground font-display"
+          aria-label={`Guess ${guessNumber}: type a car name`}
+          placeholder={guessNumber === 1 ? 'Type any car to start' : `Guess ${guessNumber} of 6`}
+          className="w-full bg-transparent py-4 text-base font-semibold outline-none placeholder:text-muted-foreground placeholder:font-medium"
           onChange={(e) => {
             setQuery(e.target.value);
             setOpen(true);
@@ -105,6 +79,39 @@ export default function GuessInput({ cars, disabledIds, disabled, onGuess }: Pro
           }}
         />
       </div>
+
+      {open && query.trim().length > 0 && (
+        <ul
+          className="absolute top-full mt-2 left-0 right-0 rounded-xl border border-border bg-popover shadow-2xl shadow-black/60 overflow-hidden"
+          role="listbox"
+        >
+          {matches.length === 0 && (
+            <li className="px-4 py-3.5 text-sm text-muted-foreground">No cars match “{query.trim()}”</li>
+          )}
+          {matches.map((c, i) => (
+            <li key={c.id}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={i === highlight}
+                className={`w-full text-left px-4 py-3 flex items-center justify-between gap-3 transition-colors ${
+                  i === highlight ? 'bg-secondary' : ''
+                }`}
+                onMouseEnter={() => setHighlight(i)}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  pick(c);
+                }}
+              >
+                <span className="font-semibold truncate">{carLabel(c)}</span>
+                <span className="text-xs text-muted-foreground shrink-0 font-mono-dash">
+                  {c.from_year ?? ''}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

@@ -51,9 +51,6 @@ const context = await browser.newContext({
   recordVideo: { dir, size: { width: 1080, height: 1920 } },
 });
 const page = await context.newPage();
-// skip the first-visit help modal
-await page.addInitScript(() => localStorage.setItem('wof_help_seen', '1'));
-
 const events = [];
 const t0 = Date.now();
 const at = () => (Date.now() - t0) / 1000;
@@ -61,7 +58,7 @@ const at = () => (Date.now() - t0) / 1000;
 try {
   // 'domcontentloaded' not 'networkidle': analytics beacons keep the network busy forever
   await page.goto(GAME_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  const input = page.getByPlaceholder('Name that car…');
+  const input = page.getByTestId('guess-input');
   await input.waitFor({ timeout: 30000 });
   await page.waitForTimeout(2500); // let the board settle for the intro shot
 
