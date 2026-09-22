@@ -27,6 +27,15 @@ function yesterdayOf(date: string): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+/**
+ * The streak as it stands right now: a streak only survives if the last
+ * finished game was today or yesterday.
+ */
+export function liveStreak(s: PlayerStats, today: string): number {
+  if (!s.lastPlayed) return 0;
+  return s.lastPlayed === today || s.lastPlayed === yesterdayOf(today) ? s.currentStreak : 0;
+}
+
 /** Record a finished game locally. Returns updated stats. */
 export function recordResult(date: string, won: boolean, guesses: number): PlayerStats {
   const s = loadStats();

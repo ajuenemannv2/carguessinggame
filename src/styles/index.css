@@ -251,13 +251,104 @@
     to   { transform: translateY(0); opacity: 1; }
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Reward moments                                                      */
+  /* ------------------------------------------------------------------ */
+
+  /* Winning row: one big green pulse once every tile has landed */
+  .win-row {
+    border-radius: 0.5rem;
+    animation: win-pulse 1.4s var(--ease-glide) both;
+  }
+  @keyframes win-pulse {
+    0%   { transform: scale(1);    box-shadow: 0 0 0 0 hsl(var(--tile-correct) / 0); }
+    20%  { transform: scale(1.04); box-shadow: 0 0 28px 6px hsl(var(--tile-correct) / 0.55); }
+    100% { transform: scale(1);    box-shadow: 0 0 10px 0 hsl(var(--tile-correct) / 0.2); }
+  }
+
+  /* Live streak flame: gentle flicker */
+  .streak-ember {
+    animation: ember 1.8s ease-in-out infinite;
+  }
+  @keyframes ember {
+    0%, 100% { filter: drop-shadow(0 0 2px hsl(var(--primary) / 0.4)); }
+    50%      { filter: drop-shadow(0 0 6px hsl(var(--primary) / 0.8)); }
+  }
+
+  /* "−N cars" chip after a guess */
+  .delta-pop {
+    animation: delta 1.6s var(--ease-spring) 0.7s both;
+  }
+  @keyframes delta {
+    0%   { transform: translateY(6px) scale(0.6); opacity: 0; }
+    25%  { transform: translateY(-2px) scale(1.25); opacity: 1; }
+    45%  { transform: translateY(0) scale(1); }
+    100% { opacity: 1; }
+  }
+
+  .modal-rise {
+    animation: modal-in 0.45s var(--ease-spring) both;
+  }
+  @keyframes modal-in {
+    from { transform: translateY(24px) scale(0.97); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  .badge-pop {
+    animation: badge 0.6s var(--ease-spring) both;
+  }
+  @keyframes badge {
+    0%   { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+    70%  { transform: scale(1.08) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  .milestone-glow {
+    animation: amber-pulse 1.6s ease-in-out 3;
+  }
+  @keyframes amber-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+    50%      { box-shadow: 0 0 18px 2px hsl(var(--primary) / 0.5); }
+  }
+
+  .bar-grow {
+    transform-origin: left;
+    animation: bar 0.7s var(--ease-glide) both;
+  }
+  @keyframes bar {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  /* Share button: a light sweep every few seconds invites the tap */
+  .share-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .share-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, hsl(0 0% 100% / 0.35) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: shine 3.2s ease-in-out 1.2s infinite;
+  }
+  @keyframes shine {
+    0%, 60% { transform: translateX(-100%); }
+    100%    { transform: translateX(100%); }
+  }
+
   /* Motion is decoration, never a requirement */
   @media (prefers-reduced-motion: reduce) {
     .idle-drift, .idle-drift-slow, .sparkle, .touge-line, .redline-pulse,
     .crt::before {
       animation: none !important;
     }
-    .slot-breathe { animation: none !important; }
+    .slot-breathe, .streak-ember, .milestone-glow, .share-shine::after { animation: none !important; }
+    .win-row, .delta-pop, .modal-rise, .badge-pop, .bar-grow {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
     .tile-reveal, .tile-hit, .tile-warm, .rise-in, .odo-roll {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;

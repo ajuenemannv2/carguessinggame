@@ -9,6 +9,8 @@ import LeaderboardModal from '@/components/game/LeaderboardModal';
 import AuthModal from '@/components/game/AuthModal';
 import HowToPlay from '@/components/game/HowToPlay';
 import { loadStats } from '@/services/stats';
+import { isMuted, setMuted } from '@/services/feel';
+import { Volume2, VolumeX } from 'lucide-react';
 
 const HELP_SEEN_KEY = 'wof_help_seen';
 
@@ -18,12 +20,20 @@ export default function Index() {
   const [showBoard, setShowBoard] = useState(false);
   const [showAuth, setShowAuth] = useState(false);
   const [showHelp, setShowHelp] = useState(() => !localStorage.getItem(HELP_SEEN_KEY));
+  const [muted, setMutedState] = useState(isMuted);
   const [crt, setCrt] = useState(() => localStorage.getItem(CRT_KEY) !== 'off');
 
   const toggleCrt = useCallback(() => {
     setCrt((v) => {
       localStorage.setItem(CRT_KEY, v ? 'off' : 'on');
       return !v;
+    });
+  }, []);
+
+  const toggleSound = useCallback(() => {
+    setMutedState((m) => {
+      setMuted(!m);
+      return !m;
     });
   }, []);
 
@@ -65,6 +75,17 @@ export default function Index() {
           }`}
         >
           CRT
+        </button>
+        <button
+          onClick={toggleSound}
+          aria-pressed={!muted}
+          aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+          title={muted ? 'Sound off' : 'Sound on'}
+          className={`live border rounded px-1.5 py-0.5 transition-colors ${
+            muted ? 'border-border text-muted-foreground/50' : 'border-primary/50 text-primary/80'
+          }`}
+        >
+          {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
         </button>
       </footer>
 

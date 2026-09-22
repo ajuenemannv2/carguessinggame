@@ -108,7 +108,7 @@ export function saveGameState(state: DailyGameState): void {
 }
 
 /** Bragging line per winning guess count — the share text should make people ask "in TWO?" */
-const WIN_FLAVOR = [
+export const WIN_FLAVOR = [
   'First guess. Absurd. 🎯',
   'Got it in two. Showing off.',
   'Three guesses. Knows their cars.',

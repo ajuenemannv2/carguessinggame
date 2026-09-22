@@ -59,8 +59,13 @@ export default function HowToPlay({ open, onClose }: { open: boolean; onClose: (
             <span className="text-xs text-muted-foreground">miss</span>
           </div>
 
+          <p className="text-xs">
+            After each guess, <span className="font-display text-foreground">What you know</span> sums up your clues
+            and counts how many cars could still be the answer.
+          </p>
+
           <p className="text-xs text-muted-foreground pt-1">
-            Sign in to keep your streak across devices and compare with friends on the leaderboard.
+            Win on consecutive days to build a streak and unlock badges. Sign in to keep your streak across devices and compare with friends on the leaderboard.
           </p>
         </div>
       </div>

@@ -43,7 +43,7 @@ export default function GuessRow({ guess, animate }: { guess: CarGuess; animate:
   const { car, feedback } = guess;
   const d = (i: number) => (animate ? i * 120 : 0);
   return (
-    <div className="space-y-1">
+    <div className={`space-y-1 ${feedback.isWin ? 'win-row' : ''}`} style={feedback.isWin && animate ? { animationDelay: `${d(6)}ms` } : undefined}>
       <div className="font-display text-sm text-foreground/90 px-0.5 truncate">
         {car.brand} {car.model}
         {car.generation && !car.model.toLowerCase().includes(car.generation.toLowerCase()) && (
