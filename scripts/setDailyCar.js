@@ -31,9 +31,13 @@ async function setDailyCar() {
   const lastBrand = lastSelection ? lastSelection.brand : null;
 
   // 3. Fetch all cars, filter out lastBrand
-  const { data: allCars } = await supabase
+  const { data: allCars, error: carsError } = await supabase
     .from('cars')
-    .select('id, brand, model, production_years, from_year, "Class", cylinders, "Country", "Drivetrain", body_style, image_urls');
+    .select('id, brand, model');
+  if (carsError || !allCars || allCars.length === 0) {
+    console.error('Could not load cars:', carsError);
+    process.exit(1);
+  }
   let filteredCars = allCars;
   if (lastBrand) {
     filteredCars = allCars.filter(car => car.brand !== lastBrand);
@@ -50,6 +54,7 @@ async function setDailyCar() {
 
   if (insertError) {
     console.error('Supabase insert error:', insertError);
+    process.exit(1);
   } else {
     console.log('Supabase insert result:', insertData);
     console.log(`Set car of the day: ${randomCar.brand} ${randomCar.model}`);
